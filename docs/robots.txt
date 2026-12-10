@@ -2,7 +2,6 @@
 # Arama motorlarına ve yapay zekâ yanıt motorlarına açıktır.
 User-agent: *
 Allow: /fayans/
-Disallow: /fayans/sepet/
 Disallow: /fayans/ara/
 
 User-agent: GPTBot

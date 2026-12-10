@@ -215,7 +215,7 @@ def ust_html(kok, aktif):
     </nav>
     <div class="ust-eylem">
       <a class="gizle-mobil" href="{kok}ara/">Ara</a>
-      <a href="{kok}sepet/">Sepet (<span data-sepet-sayi>0</span>)</a>
+      <a href="{kok}iletisim/#form">Bize ulaşın</a>
       <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
     </div>
   </div>
@@ -468,7 +468,7 @@ def anasayfa():
       <div><span class="mono">01</span><h3 class="h-3">Döşenmiş hâlini gör</h3><p>Her ürün sayfasında karoyu gerçek ölçüsüyle bir duvara döşüyoruz. Derz rengini, genişliğini ve döşeme düzenini siz değiştirin.</p></div>
       <div><span class="mono">02</span><h3 class="h-3">Kutuyu doğru hesapla</h3><p>Ölçülerinizi girin, kapı ve pencereleri düşün, fire payını ekleyin. Kaç kutu gerektiği anında çıkar.</p></div>
       <div><span class="mono">03</span><h3 class="h-3">Malzemeyi doğru seç</h3><p>Duvar seramiği mi porselen mi, parlak mı mat mı? Rehberlerimiz kararı kısa ve net cevaplarla verir.</p></div>
-      <div><span class="mono">04</span><h3 class="h-3">Teklifi tek mesajla al</h3><p>Sepetinizi oluşturun; ürünler ve kutu sayıları hazır bir mesajla WhatsApp ya da e-posta üzerinden bize gelsin.</p></div>
+      <div><span class="mono">04</span><h3 class="h-3">Bize ulaşın</h3><p>Ürün sayfasından iletişim formunu açın; seçtiğiniz ürün, ebat ve kutu sayısı forma kendiliğinden eklensin. Size teklifle dönelim.</p></div>
     </div>
   </div>
 </section>
@@ -668,10 +668,10 @@ def urun_sayfalari():
         <div><span>Kutu</span><strong class="vurgu" data-sonuc="kutu">{kutu_sayisi}</strong></div>
       </div>
       <div class="eylem-satir">
-        <button type="button" class="dugme" data-sepete-ekle data-js-gerekli><span>Sepete ekle · <span data-adet>{kutu_sayisi}</span> kutu</span></button>
-        <a class="dugme dugme-cizgi" href="{kok}iletisim/?konu=numune">Numune iste</a>
+        <a class="dugme" href="{kok}iletisim/?konu=teklif&amp;urun={u["slug"]}#form" data-ulas="teklif">Bize ulaşın</a>
+        <a class="dugme dugme-cizgi" href="{kok}iletisim/?konu=numune&amp;urun={u["slug"]}#form" data-ulas="numune">Numune iste</a>
       </div>
-      <p class="duyuru" data-duyuru role="status"></p>
+      <p class="mono soluk" style="margin:0" data-js-gerekli>Ürün, ebat ve kutu sayısı iletişim formuna eklenir.</p>
     </form>
   </div>
 </section>
@@ -941,6 +941,7 @@ def kurumsal():
     # İletişim
     def iletisim_govde(kok):
         saatler = "".join(f'<tr><th scope="row">{e(s["gunler"])}</th><td>{e(s["saat"])}</td></tr>' for s in AYAR["calisma_saatleri"])
+        urun_secenek = "".join(f'<option value="{u["slug"]}">{e(u["ad"])}</option>' for u in sorted(URUNLER, key=lambda x: x["ad"]))
         return f'''
 <section class="sayfa-bas"><div class="kap">
   <p class="mono">İletişim</p>
@@ -958,9 +959,11 @@ def kurumsal():
     <h2 class="h-3" style="margin:36px 0 14px">Çalışma saatleri</h2>
     <div class="tablo-kutu"><table class="teknik"><caption class="gizli">Çalışma saatleri</caption><tbody>{saatler}</tbody></table></div>
   </div>
-  <form class="form" data-eposta-form data-eposta="{e(AYAR["eposta"])}">
-    <h2 class="h-3">Bize yazın</h2>
+  <form class="form" id="form" data-eposta-form data-eposta="{e(AYAR["eposta"])}">
+    <h2 class="h-3">Bize ulaşın</h2>
     <label>Konu<select name="konu"><option value="teklif">Fiyat teklifi</option><option value="numune">Numune talebi</option><option value="uygulama">Uygulama sorusu</option><option value="diger">Diğer</option></select></label>
+    <label>Ürün<select name="urun"><option value="">Ürün seçmedim</option>{urun_secenek}</select></label>
+    <label>Ebat ve miktar<input name="miktar" type="text" autocomplete="off" placeholder="ör. 60×120 cm, 12 kutu"></label>
     <label>Ad soyad<input name="ad" type="text" autocomplete="name" required></label>
     <label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
     <label>E-posta<input name="eposta" type="email" autocomplete="email"></label>
@@ -1038,7 +1041,7 @@ def kurumsal():
 <h2 id="veriler">İşlenen veriler ve amaç</h2>
 <p>Teklif ya da iletişim talebinde bulunduğunuzda paylaştığınız ad soyad, telefon, e-posta ve mesaj içeriği, yalnızca talebinize yanıt vermek amacıyla işlenir. Hukuki sebep: [HUKUKİ SEBEP].</p>
 <h2 id="tarayici">Tarayıcınızda kalan bilgiler</h2>
-<p>Sepetiniz yalnızca tarayıcınızın yerel depolamasında (localStorage) tutulur ve bize gönderilmez. Bu site çerez kullanmaz. Yazı tipleri ve diğer tüm dosyalar bu sitenin kendi sunucusundan yüklenir; sayfalar üçüncü taraf hizmetlere bağlanmaz.</p>
+<p>Bu site çerez kullanmaz ve tarayıcınızda veri saklamaz. İletişim formu, doldurduğunuz bilgilerle e-posta uygulamanızı açar; bilgiler bu siteye kaydedilmez. Yazı tipleri ve diğer tüm dosyalar bu sitenin kendi sunucusundan yüklenir; sayfalar üçüncü taraf hizmetlere bağlanmaz.</p>
 <h2 id="aktarim">Aktarım</h2>
 <p>[AKTARIM BİLGİSİ]</p>
 <h2 id="haklar">Haklarınız</h2>
@@ -1046,47 +1049,8 @@ def kurumsal():
 ''', taslak=True)
 
 
-# ——— Sepet, arama, 404 ———
-def sepet_ve_arama():
-    katalog = {u["slug"]: {"ad": u["ad"], "url": f"urun/{u['slug']}/", "gorsel": gorsel(u["doku"], 320), "ozet": f"{u['malzeme']} · {u['yuzey']}",
-                           "kutu": {x["ebat"]: kutu_m2(x["ebat"], x["kutu_adet"]) for x in u["ebatlar"]}} for u in URUNLER}
-    eksik = bos(AYAR["whatsapp"]) or bos(AYAR["eposta"])
-
-    def sepet_govde(kok):
-        return f'''
-<section class="sayfa-bas"><div class="kap">
-  <p class="mono">Sepet</p>
-  <h1 class="h-1">Teklif sepeti</h1>
-  <p class="giris">Ürünleri ve kutu sayılarını kontrol edin, ardından teklifinizi tek mesajla isteyin.</p>
-</div></section>
-<div class="kap" style="padding-top:32px" data-sepet-sayfa data-whatsapp="{e(AYAR["whatsapp"])}" data-eposta="{e(AYAR["eposta"])}">
-  <div data-sepet-dolu hidden>
-    <div class="sepet-duzen">
-      <ul class="sepet-liste" data-sepet-liste></ul>
-      <aside class="ozet-kutu" aria-labelledby="ozet-baslik">
-        <h2 id="ozet-baslik">Özet</h2>
-        <div class="satir"><span>Ürün</span><span data-ozet="urun">0</span></div>
-        <div class="satir"><span>Kutu</span><span data-ozet="kutu">0</span></div>
-        <div class="satir"><span>Toplam alan</span><strong data-ozet="m2">0,00 m²</strong></div>
-        <p class="soluk" style="margin:6px 0 0;font-size:14px">Fiyat, ürünler ve teslimat bölgesine göre teklifle verilir.</p>
-        <a class="dugme" data-teklif="whatsapp" href="#" aria-disabled="true">WhatsApp ile teklif iste</a>
-        <a class="dugme dugme-cizgi" data-teklif="eposta" href="#" aria-disabled="true">E-posta ile teklif iste</a>
-        {'<p class="mono soluk" style="margin:0">İletişim bilgileri eklenince düğmeler etkinleşir.</p>' if eksik else ""}
-        <p class="mono soluk" style="margin:0">Sepetiniz yalnızca bu tarayıcıda saklanır.</p>
-      </aside>
-    </div>
-  </div>
-  <div class="sonuc-yok" data-sepet-bos>
-    <p class="h-3">Sepetiniz boş.</p>
-    <p class="soluk" style="margin:0">Ürün sayfalarında kutu sayısını hesaplayıp sepete ekleyebilirsiniz.</p>
-    <a class="dugme" href="{kok}koleksiyonlar/">Koleksiyonlara git</a>
-  </div>
-</div>
-<script type="application/json" id="katalog">{json.dumps(katalog, ensure_ascii=False)}</script>'''
-
-    sayfa("sepet/", "Teklif sepeti", "Seçtiğiniz karoları ve kutu sayılarını gözden geçirin, teklifinizi WhatsApp ya da e-posta ile isteyin.",
-          sepet_govde, konum=[("Anasayfa", ""), ("Sepet", "sepet/")], noindex=True)
-
+# ——— Arama, 404 ———
+def arama_ve_404():
     def ara_govde(kok):
         return f'''
 <section class="sayfa-bas"><div class="kap">
@@ -1133,7 +1097,6 @@ def seo_dosyalari():
 # Arama motorlarına ve yapay zekâ yanıt motorlarına açıktır.
 User-agent: *
 Allow: {TEMEL}
-Disallow: {TEMEL}sepet/
 Disallow: {TEMEL}ara/
 
 User-agent: GPTBot
@@ -1165,7 +1128,7 @@ Sitemap: {mutlak('sitemap.xml')}
 
     satirlar = [f"# {AYAR['ad']}", "", f"> {AYAR['aciklama']}", "",
                 "- Ürünler: duvar seramiği, mermer/terrazzo/beton ve taş görünümlü porselen karo, desenli karo, mozaik, pişmiş toprak.",
-                "- Fiyatlar teklif ile verilir; teklif sepet sayfasından WhatsApp ya da e-posta ile istenir.",
+                "- Online satış yoktur; fiyatlar teklif ile verilir. Teklif ve numune iletişim formundan istenir; ürün sayfalarındaki \"Bize ulaşın\" düğmesi ürünü, ebadı ve kutu sayısını forma ekler.",
                 "- Her ürün sayfasında ebat, yüzey, kullanım alanı, kutu içeriği (m²) ve kutu hesaplayıcı bulunur.",
                 f"- Son güncelleme: {YAYIN}", "", "## Ürünler", ""]
     for u in sirali_urunler():
@@ -1290,7 +1253,7 @@ def main():
     hesaplama()
     ilham()
     kurumsal()
-    sepet_ve_arama()
+    arama_ve_404()
     seo_dosyalari()
     print(f"{len(SAYFALAR)} sayfa üretildi → {CIKTI.relative_to(KOK_DIZIN)}/  ({AYAR['site_url']})")
 

@@ -26,7 +26,7 @@ Köşeli parantezli her değer bir yer tutucudur. Doldurulmayan değerler sayfad
 
 - `fiyat` girildiğinde ürün şemasına teklif (`Offer`) eklenir. Google'ın ürün zengin sonuçları için fiyat gerekir.
 - Adres doldurulunca iletişim sayfasına yerel işletme (`HomeGoodsStore`) şeması eklenir.
-- WhatsApp ve e-posta doldurulunca sepetteki "Teklif iste" düğmeleri etkinleşir.
+- Sitede sepet ve online satış yoktur; tek dönüşüm noktası iletişim formudur. E-posta doldurulunca form, ürün, ebat ve kutu sayısıyla hazırlanmış bir e-postayı açar.
 - Teslimat, iade ve KVKK sayfaları şablondur; yer tutucular kaldıkça sayfada "Taslak" uyarısı görünür. Yayından önce bir hukukçuya kontrol ettirin.
 - Doku görselleri `dokular/` klasöründedir. Gerçek ürün fotoğrafı eklerken aynı adla 640×640 JPG koyup `python3 site/build.py --gorseller` çalıştırın.
 

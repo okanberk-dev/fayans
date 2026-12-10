@@ -97,6 +97,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; letter-spacing: -.03em; line-heigh
 .hap-renk span { display: block; width: 100%; height: 100%; }
 
 /* ——— Üst bölüm ——— */
+[id] { scroll-margin-top: calc(var(--ust-h) + 24px); }
 .ust { position: sticky; top: 0; z-index: 40; background: var(--kirec); border-bottom: 1px solid var(--derz); }
 .ust-ic { min-height: var(--ust-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--is); }
@@ -316,19 +317,6 @@ tbody th { font-weight: 500; }
 .yuzey-satir .sil { min-height: 44px; border: 1px solid var(--derz); background: transparent; cursor: pointer; font-size: 20px; }
 @media (max-width: 560px) { .yuzey-satir { grid-template-columns: 1fr 1fr 44px; } .yuzey-satir label:first-child { grid-column: 1 / -1; } }
 
-/* ——— Sepet ——— */
-.sepet-duzen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 40px; padding-block: 0 80px; align-items: start; }
-@media (min-width: 1000px) { .sepet-duzen { grid-template-columns: 2fr 1fr; } }
-.sepet-liste { list-style: none; margin: 0; padding: 0; }
-.sepet-satir { display: flex; flex-wrap: wrap; gap: 20px 24px; padding: 24px 0; border-bottom: 1px solid var(--derz); }
-.sepet-satir .doku { width: 112px; height: 112px; flex: none; }
-.sepet-satir-bilgi { flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; }
-.adet { display: inline-flex; align-items: center; border: 1px solid var(--is); margin-top: 10px; }
-.adet button { width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; font-size: 18px; }
-.adet span { min-width: 76px; text-align: center; }
-.kaldir { min-height: 44px; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 0; font-size: 14px; }
-.ozet-kutu { border: 1px solid var(--is); background: var(--beyaz); padding: 28px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: calc(var(--ust-h) + 24px); }
-.ozet-kutu h2 { font-size: 22px; }
 .satir { display: flex; justify-content: space-between; gap: 16px; }
 .satir span:first-child { color: var(--tas); }
 

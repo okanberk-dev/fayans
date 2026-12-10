@@ -44,7 +44,7 @@
     </nav>
     <div class="ust-eylem">
       <a class="gizle-mobil" href="../ara/">Ara</a>
-      <a href="../sepet/">Sepet (<span data-sepet-sayi>0</span>)</a>
+      <a href="../iletisim/#form">Bize ulaşın</a>
       <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
     </div>
   </div>
@@ -68,9 +68,11 @@
     <h2 class="h-3" style="margin:36px 0 14px">Çalışma saatleri</h2>
     <div class="tablo-kutu"><table class="teknik"><caption class="gizli">Çalışma saatleri</caption><tbody><tr><th scope="row">Pazartesi–Cuma</th><td>[SAAT]</td></tr><tr><th scope="row">Cumartesi</th><td>[SAAT]</td></tr></tbody></table></div>
   </div>
-  <form class="form" data-eposta-form data-eposta="[E-POSTA]">
-    <h2 class="h-3">Bize yazın</h2>
+  <form class="form" id="form" data-eposta-form data-eposta="[E-POSTA]">
+    <h2 class="h-3">Bize ulaşın</h2>
     <label>Konu<select name="konu"><option value="teklif">Fiyat teklifi</option><option value="numune">Numune talebi</option><option value="uygulama">Uygulama sorusu</option><option value="diger">Diğer</option></select></label>
+    <label>Ürün<select name="urun"><option value="">Ürün seçmedim</option><option value="antrasit">Antrasit</option><option value="beton-gri">Beton Gri</option><option value="damar-beyaz">Damar Beyaz</option><option value="damar-gece">Damar Gece</option><option value="derin-mavi">Derin Mavi</option><option value="kirec-sir">Kireç Sır</option><option value="kobalt-sir">Kobalt Sır</option><option value="micir-acik">Mıcır Açık</option><option value="pergel">Pergel</option><option value="toprak">Toprak</option><option value="traverten-kum">Traverten Kum</option><option value="zumrut-sir">Zümrüt Sır</option></select></label>
+    <label>Ebat ve miktar<input name="miktar" type="text" autocomplete="off" placeholder="ör. 60×120 cm, 12 kutu"></label>
     <label>Ad soyad<input name="ad" type="text" autocomplete="name" required></label>
     <label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
     <label>E-posta<input name="eposta" type="email" autocomplete="email"></label>

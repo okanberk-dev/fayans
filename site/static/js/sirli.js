@@ -32,22 +32,6 @@
     window.matchMedia('(min-width: 901px)').addEventListener('change', function (m) { if (m.matches) kapat(); });
   }
 
-  /* ——— Sepet (tarayıcıda saklanır, sunucuya gitmez) ——— */
-  var ANAHTAR = 'sirli-sepet-v1';
-  function sepetOku() { try { return JSON.parse(localStorage.getItem(ANAHTAR)) || {}; } catch (e) { return {}; } }
-  function sepetYaz(s) { try { localStorage.setItem(ANAHTAR, JSON.stringify(s)); } catch (e) { /* gizli mod */ } sayacGuncelle(); }
-  function sayacGuncelle() {
-    var n = Object.keys(sepetOku()).length;
-    $$('[data-sepet-sayi]').forEach(function (el) { el.textContent = n; });
-  }
-  function sepeteEkle(slug, ebat, adet) {
-    var s = sepetOku(), k = slug + '|' + ebat;
-    s[k] = { slug: slug, ebat: ebat, adet: (s[k] ? s[k].adet : 0) + adet };
-    sepetYaz(s);
-  }
-  sayacGuncelle();
-  window.addEventListener('storage', sayacGuncelle);
-
   /* ——— Anasayfa: karo duvarını karıştır ——— */
   $$('[data-karistir]').forEach(function (d) {
     var izgara = $('.duvar-izgara', d.closest('[data-duvar]'));
@@ -153,7 +137,7 @@
     ciz();
   });
 
-  /* ——— Ürün: ölçü seçimi, kutu hesabı, sepete ekle ——— */
+  /* ——— Ürün: ölçü seçimi, kutu hesabı, iletişim bağlantısı ——— */
   var urun = json('urun-veri');
   if (urun) {
     var ebat = urun.varsayilan;
@@ -169,7 +153,10 @@
       $('[data-sonuc="fireli"]', hesap).textContent = SAYI.format(fireli) + ' m²';
       $('[data-sonuc="kutu"]', hesap).textContent = TAM.format(kutu);
       $$('[data-kutu-m2]').forEach(function (el) { el.textContent = SAYI.format(kutuM2); });
-      $$('[data-sepete-ekle] [data-adet]').forEach(function (el) { el.textContent = TAM.format(kutu); });
+      $$('[data-ulas]').forEach(function (a) {
+        var miktar = ebat + ' cm' + (a.dataset.ulas === 'teklif' && kutu ? ', ' + TAM.format(kutu) + ' kutu (' + SAYI.format(kutu * kutuM2) + ' m²)' : '');
+        a.href = KOK + 'iletisim/?konu=' + a.dataset.ulas + '&urun=' + encodeURIComponent(urun.slug) + '&miktar=' + encodeURIComponent(miktar) + '#form';
+      });
       return kutu;
     };
     $$('[data-ebat-sec]').forEach(function (b, i, grup) {
@@ -186,14 +173,6 @@
       fireGrup.forEach(function (b) { b.addEventListener('click', function () { fire = sayi(b.dataset.fire); bas(fireGrup, b); hesapla(); }); });
       hesap.addEventListener('submit', function (e) { e.preventDefault(); });
     }
-    var duyuru = $('[data-duyuru]');
-    $$('[data-sepete-ekle]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var kutu = hesapla() || 1;
-        sepeteEkle(urun.slug, ebat, kutu);
-        if (duyuru) duyuru.textContent = urun.ad + ' (' + ebat + ' cm), ' + kutu + ' kutu sepete eklendi.';
-      });
-    });
     hesapla();
   }
 
@@ -235,56 +214,18 @@
     hesapla2();
   }
 
-  /* ——— Sepet sayfası ——— */
-  var sepetKok = $('[data-sepet-sayfa]');
-  if (sepetKok) {
-    var katalog = json('katalog') || {};
-    var listeEl = $('[data-sepet-liste]', sepetKok), doluEl = $('[data-sepet-dolu]', sepetKok), bosEl = $('[data-sepet-bos]', sepetKok);
-    var wa = sepetKok.dataset.whatsapp, ep = sepetKok.dataset.eposta;
-    var mesajOlustur = function (s) {
-      var satirlar = Object.keys(s).map(function (k) { var o = s[k], u = katalog[o.slug] || { ad: o.slug }; return '- ' + u.ad + ' ' + o.ebat + ' cm: ' + o.adet + ' kutu'; });
-      return 'Merhaba, aşağıdaki ürünler için fiyat teklifi almak istiyorum:\n' + satirlar.join('\n');
+  /* ——— İletişim formu: ürün sayfasından gelen bilgiyi doldur ——— */
+  var iletisimForm = $('[data-eposta-form]');
+  if (iletisimForm) {
+    var q = new URLSearchParams(location.search);
+    var secSelect = function (ad, deger) {
+      var el = $('select[name="' + ad + '"]', iletisimForm);
+      if (el && deger && $$('option', el).some(function (o) { return o.value === deger; })) el.value = deger;
     };
-    var ciz2 = function () {
-      var s = sepetOku(), anahtarlar = Object.keys(s).filter(function (k) { return katalog[s[k].slug]; });
-      listeEl.replaceChildren();
-      var topM2 = 0, topKutu = 0;
-      anahtarlar.forEach(function (k) {
-        var o = s[k], u = katalog[o.slug], m2 = (u.kutu[o.ebat] || 0) * o.adet;
-        topM2 += m2; topKutu += o.adet;
-        var li = document.createElement('li'); li.className = 'sepet-satir';
-        li.innerHTML = '<a class="doku" href="' + KOK + u.url + '"><img src="' + KOK + u.gorsel + '" alt="" width="112" height="112" loading="lazy"></a>' +
-          '<div class="sepet-satir-bilgi"><a href="' + KOK + u.url + '" style="font-size:18px;font-weight:500;text-decoration:none"></a>' +
-          '<span class="mono soluk"></span><div><span class="adet"><button type="button" data-a="-">−</button><span aria-live="polite"></span><button type="button" data-a="+">+</button></span></div></div>' +
-          '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span>' + SAYI.format(m2) + ' m²</span><button type="button" class="kaldir">Kaldır</button></div>';
-        $('.sepet-satir-bilgi a', li).textContent = u.ad;
-        $('.mono', li).textContent = o.ebat + ' cm · ' + u.ozet;
-        $('.adet span', li).textContent = o.adet + ' kutu';
-        $('[data-a="-"]', li).setAttribute('aria-label', u.ad + ': bir kutu azalt');
-        $('[data-a="+"]', li).setAttribute('aria-label', u.ad + ': bir kutu ekle');
-        $('.kaldir', li).setAttribute('aria-label', u.ad + ' ürününü sepetten kaldır');
-        $('[data-a="-"]', li).addEventListener('click', function () { var t = sepetOku(); if (t[k]) { t[k].adet = Math.max(1, t[k].adet - 1); sepetYaz(t); ciz2(); } });
-        $('[data-a="+"]', li).addEventListener('click', function () { var t = sepetOku(); if (t[k]) { t[k].adet += 1; sepetYaz(t); ciz2(); } });
-        $('.kaldir', li).addEventListener('click', function () { var t = sepetOku(); delete t[k]; sepetYaz(t); ciz2(); });
-        listeEl.appendChild(li);
-      });
-      doluEl.hidden = anahtarlar.length === 0; bosEl.hidden = anahtarlar.length > 0;
-      $('[data-ozet="urun"]', sepetKok).textContent = anahtarlar.length;
-      $('[data-ozet="kutu"]', sepetKok).textContent = TAM.format(topKutu);
-      $('[data-ozet="m2"]', sepetKok).textContent = SAYI.format(topM2) + ' m²';
-      var mesaj = mesajOlustur(s), waBtn = $('[data-teklif="whatsapp"]', sepetKok), epBtn = $('[data-teklif="eposta"]', sepetKok);
-      if (!yerTutucu(wa)) { waBtn.href = 'https://wa.me/' + wa.replace(/\D/g, '') + '?text=' + encodeURIComponent(mesaj); waBtn.removeAttribute('aria-disabled'); }
-      if (!yerTutucu(ep)) { epBtn.href = 'mailto:' + ep + '?subject=' + encodeURIComponent('Fiyat teklifi talebi') + '&body=' + encodeURIComponent(mesaj); epBtn.removeAttribute('aria-disabled'); }
-    };
-    $$('[aria-disabled="true"]', sepetKok).forEach(function (a) { a.addEventListener('click', function (e) { if (a.getAttribute('aria-disabled') === 'true') e.preventDefault(); }); });
-    ciz2();
-  }
-
-  /* ——— İletişim: ?konu= ile konu ön seçimi ——— */
-  var konuSec = $('select[name="konu"]');
-  if (konuSec) {
-    var konu = new URLSearchParams(location.search).get('konu');
-    if (konu && $('option[value="' + konu.replace(/[^a-z-]/g, '') + '"]', konuSec)) konuSec.value = konu;
+    secSelect('konu', q.get('konu'));
+    secSelect('urun', q.get('urun'));
+    var miktarEl = $('[name="miktar"]', iletisimForm);
+    if (miktarEl && q.get('miktar')) miktarEl.value = q.get('miktar').slice(0, 120);
   }
 
   /* ——— E-posta ile iletişim formu (sunucu gerekmez) ——— */
@@ -294,9 +235,17 @@
       e.preventDefault();
       var ep = f.dataset.eposta;
       if (yerTutucu(ep)) { durumEl.textContent = 'İletişim e-postası henüz eklenmedi. Lütfen telefonla ulaşın.'; return; }
-      var veri = new FormData(f), govde = [];
-      veri.forEach(function (v, k) { if (k !== 'konu') govde.push(k.charAt(0).toUpperCase() + k.slice(1) + ': ' + v); });
-      location.href = 'mailto:' + ep + '?subject=' + encodeURIComponent(veri.get('konu') || 'Web sitesi iletişim') + '&body=' + encodeURIComponent(govde.join('\n'));
+      var satirlar = [], konuYazi = '', urunYazi = '';
+      $$('[name]', f).forEach(function (el) {
+        var deger = el.tagName === 'SELECT' ? (el.value ? el.selectedOptions[0].textContent : '') : el.value.trim();
+        if (!deger) return;
+        var etiket = el.closest('label') ? el.closest('label').firstChild.textContent.trim() : el.name;
+        if (el.name === 'konu') { konuYazi = deger; return; }
+        if (el.name === 'urun') urunYazi = deger;
+        satirlar.push(el.name === 'mesaj' ? '\n' + deger : etiket + ': ' + deger);
+      });
+      var konu = (konuYazi || 'Web sitesi iletişim') + (urunYazi ? ' – ' + urunYazi : '');
+      location.href = 'mailto:' + ep + '?subject=' + encodeURIComponent(konu) + '&body=' + encodeURIComponent(satirlar.join('\n'));
       durumEl.textContent = 'E-posta uygulamanız açılıyor…';
     });
   });

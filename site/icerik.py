@@ -388,7 +388,7 @@ GENEL_SSS = [
         ("Aynı üründen sonradan ek alırsam renk farkı olur mu?", "Karolar üretim partisine göre ton ve kalibre farkı gösterebilir. İhtiyacın tamamını aynı partiden almak ve onarım için bir kutu fazladan saklamak önerilir."),
     ]),
     ("Sipariş ve teslimat", [
-        ("Nasıl sipariş verebilirim?", "Ürünleri sepetinize ekleyin ve sepet sayfasından WhatsApp ya da e-posta ile fiyat teklifi isteyin. Teklifinizi onayladığınızda ödeme ve teslimat ayrıntılarını sizinle paylaşırız."),
+        ("Nasıl sipariş verebilirim?", "Sitede online satış yok; siparişler teklifle ilerler. Ürün sayfasında kutu sayısını hesaplayın ve \"Bize ulaşın\" düğmesine basın: ürün, ebat ve kutu sayısı iletişim formuna kendiliğinden eklenir. Formu gönderdiğinizde size fiyat teklifiyle dönüyoruz; teklifi onayladığınızda ödeme ve teslimat ayrıntılarını paylaşıyoruz."),
         ("Teslimat ne kadar sürer?", "Stoktaki ürünlerde teslimat süresi [TESLİMAT SÜRESİ] iş günüdür. Ayrıntılar için teslimat sayfasına bakın."),
         ("Artan kutuları iade edebilir miyim?", "Açılmamış ve hasarsız kutular için iade koşulları: [İADE KOŞULLARI]. Ayrıntılar için iade ve değişim sayfasına bakın."),
     ]),
