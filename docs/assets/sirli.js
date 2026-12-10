@@ -158,7 +158,8 @@
   if (urun) {
     var ebat = urun.varsayilan;
     var hesap = $('[data-hesap]');
-    var fire = 10;
+    var basiliFire = hesap && $('[data-fire][aria-pressed="true"]', hesap);
+    var fire = basiliFire ? sayi(basiliFire.dataset.fire) : 10;
     var hesapla = function () {
       if (!hesap) return 0;
       var en = sayi($('[name="en"]', hesap).value), boy = sayi($('[name="boy"]', hesap).value);
