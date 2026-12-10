@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sırlı — Sepet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F1}
+a{color:#121417;text-decoration:none}a:hover{color:#2140B0}
+footer a{color:#F4F4F1}footer a:hover{color:#AFC0F5}
+.tx{background-size:cover;background-position:center;background-color:#E4E3DD}
+.rep{background-size:300px;background-repeat:repeat}
+.tx-kobalt-sir{background-image:url(/_blob/d132d25a19011ba91c93923a8616446d)}
+.tx-damar-beyaz{background-image:url(/_blob/6bc0f13dc1a1bea387c85ddd0aa74280)}
+.tx-micir{background-image:url(/_blob/69bcc251ee07c8c821fa1cf5da3ddddf)}
+.tx-mozaik{background-image:url(/_blob/6a7134bc0c579d6acadca50f8e50c399)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; color: #121417; background: #F4F4F1">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 20px clamp(16px, 3vw, 40px); border-bottom: 1px solid #D6D5CF">
+<a href="Main.dc.html" aria-label="Sırlı ana sayfa" style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="display: grid; grid-template-columns: repeat(2, 10px); gap: 2px">
+<span style="width: 10px; height: 10px; background: #121417"></span>
+<span style="width: 10px; height: 10px; background: {{accent}}"></span>
+<span style="width: 10px; height: 10px; background: #121417"></span>
+<span style="width: 10px; height: 10px; background: #121417"></span>
+</span>
+<span style="font-size: 22px; font-weight: 600; font-stretch: 125%; letter-spacing: -0.01em">Sırlı</span>
+</a>
+<nav aria-label="Ana menü" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px">
+<a href="Kategori.dc.html">Koleksiyonlar</a>
+<a href="#">Malzeme</a>
+<a href="#">Projeler</a>
+<a href="#">Showroom</a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px">
+<a href="#">Ara</a>
+<a href="#">Hesabım</a>
+<a href="Sepet.dc.html" aria-current="page" style="text-decoration: underline; text-underline-offset: 6px">Sepet ({{lineCount}})</a>
+</div>
+</header>
+
+<section style="padding: 56px clamp(16px, 3vw, 40px) 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid #D6D5CF">
+<h1 style="margin: 0; font-size: clamp(44px, 4.4vw, 64px); line-height: 1; font-weight: 500; font-stretch: 125%; letter-spacing: -0.03em">Sepet</h1>
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.04em; color: #5A5F66">{{lineCount}} ürün · {{boxes}} kutu · {{m2}} m²</p>
+</section>
+
+<sc-if value="{{hasLines}}" hint-placeholder-val="{{ true }}">
+<section style="padding: 0 clamp(16px, 3vw, 40px) 80px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px">
+<ul style="flex: 2 1 640px; min-width: 0; margin: 0; padding: 0; list-style: none">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
+<li style="display: flex; flex-wrap: wrap; gap: 20px 24px; padding: 24px 0; border-bottom: 1px solid #D6D5CF">
+<a href="Urun.dc.html" class="tx {{l.tx}}" aria-label="{{l.name}}" style="flex: none; width: 120px; height: 120px"></a>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px">
+<a href="Urun.dc.html" style="font-size: 18px; font-weight: 500">{{l.name}}</a>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5A5F66">{{l.spec}}</span>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<div style="display: flex; align-items: center; border: 1px solid #121417">
+<button type="button" aria-label="{{l.decLabel}}" onClick="{{l.dec}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: #121417; font: inherit; font-size: 18px; cursor: pointer">−</button>
+<span aria-live="polite" style="min-width: 72px; text-align: center; font-size: 15px">{{l.qty}} kutu</span>
+<button type="button" aria-label="{{l.incLabel}}" onClick="{{l.inc}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: #121417; font: inherit; font-size: 18px; cursor: pointer">+</button>
+</div>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: #5A5F66">= {{l.m2}} m²</span>
+</div>
+</div>
+<div style="flex: none; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 12px">
+<span style="font-size: 16px">₺ [TUTAR]</span>
+<button type="button" onClick="{{l.remove}}" style="height: 44px; padding: 0; border: 0; background: transparent; color: #121417; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer">Kaldır</button>
+</div>
+</li>
+</sc-for>
+</ul>
+
+<aside aria-label="Sipariş özeti" style="flex: 1 1 340px; margin-top: 24px; padding: 28px; border: 1px solid #121417; background: #FFFFFF; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0 0 4px; font-size: 22px; font-weight: 500; font-stretch: 112%">Sipariş özeti</h2>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 15px"><span style="color: #5A5F66">Toplam alan</span><span>{{m2}} m²</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 15px"><span style="color: #5A5F66">Kutu</span><span>{{boxes}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 15px"><span style="color: #5A5F66">Ara toplam</span><span>₺ [TUTAR]</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 15px"><span style="color: #5A5F66">Teslimat</span><span>[TESLİMAT ÜCRETİ]</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 16px; border-top: 1px solid #D6D5CF"><span style="font-size: 16px">Toplam</span><span style="font-size: 26px; font-stretch: 112%">₺ [TUTAR]</span></div>
+<a href="#" style="margin-top: 8px; height: 56px; display: flex; align-items: center; justify-content: center; gap: 12px; background: {{accent}}; color: #FFFFFF; font-size: 16px; font-weight: 500">Ödemeye geç <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+<a href="Kategori.dc.html" style="align-self: center; font-size: 14px; text-decoration: underline; text-underline-offset: 4px">Alışverişe devam et</a>
+<p style="margin: 4px 0 0; padding-top: 16px; border-top: 1px solid #D6D5CF; font-size: 13px; line-height: 1.5; color: #5A5F66">Fire payını eklemeyi unutma. Ürün sayfasındaki “Kaç kutu lazım?” hesaplayıcısı %10 fireyle hesaplar.</p>
+</aside>
+</section>
+</sc-if>
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<section style="padding: 96px clamp(16px, 3vw, 40px); display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+<p style="margin: 0; font-size: 32px; font-stretch: 112%; letter-spacing: -0.02em">Sepetin boş.</p>
+<a href="Kategori.dc.html" style="height: 52px; display: inline-flex; align-items: center; padding: 0 24px; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 500">Ürünlere göz at</a>
+</section>
+</sc-if>
+
+<footer style="margin-top: auto; background: #121417; color: #F4F4F1">
+<div class="tx tx-mozaik rep" aria-hidden="true" style="height: 40px"></div>
+<div style="padding: 32px clamp(16px, 3vw, 40px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px">
+<span style="font-size: 22px; font-weight: 600; font-stretch: 125%">Sırlı</span>
+<nav aria-label="Alt menü" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px">
+<a href="#">Teslimat</a>
+<a href="#">İade ve değişim</a>
+<a href="#">Showroom</a>
+<a href="#">İletişim</a>
+</nav>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; color: #9A9FA8">© 2026 Sırlı Seramik</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2140B0","options":["#2140B0","#1C6B53","#A8482A","#121417"]},"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { qty: { kobalt: 14, micir: 12, damar: 8 } };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#2140B0';
+    const qty = (this.state && this.state.qty) || {};
+    const fmt = (n) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const BASE = [
+      { id: 'kobalt', name: 'Kobalt Sır', spec: '10×10 cm · Parlak · Seramik', per: 0.5, tx: 'tx-kobalt-sir' },
+      { id: 'micir', name: 'Mıcır Açık', spec: '40×40 cm · Mat · Porselen', per: 1.44, tx: 'tx-micir' },
+      { id: 'damar', name: 'Damar Beyaz', spec: '60×120 cm · Mat · Porselen', per: 1.44, tx: 'tx-damar-beyaz' }
+    ];
+    const set = (id, n) => this.setState({ qty: { ...qty, [id]: n } });
+    const lines = BASE.filter((b) => (qty[b.id] || 0) > 0).map((b) => {
+      const n = qty[b.id];
+      return {
+        ...b, qty: n, m2: fmt(n * b.per),
+        dec: () => set(b.id, Math.max(1, n - 1)),
+        inc: () => set(b.id, n + 1),
+        remove: () => set(b.id, 0),
+        decLabel: b.name + ': bir kutu azalt',
+        incLabel: b.name + ': bir kutu ekle'
+      };
+    });
+    const boxes = lines.reduce((s, l) => s + l.qty, 0);
+    const m2 = BASE.reduce((s, b) => s + (qty[b.id] || 0) * b.per, 0);
+    return {
+      accent, lines,
+      hasLines: lines.length > 0,
+      isEmpty: lines.length === 0,
+      lineCount: lines.length,
+      boxes,
+      m2: fmt(m2)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sırlı — Kartvizit ön yüz</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.strip{background-image:url(/_blob/8f94f500a5cfe1b64de922818240bdfd);background-size:72px;background-repeat:repeat-y;background-position:center top}
+</style>
+</helmet>
+<div style="position: relative; width: 321px; height: 208px; overflow: hidden; box-sizing: border-box; padding: 40px 104px 40px 40px; display: flex; flex-direction: column; justify-content: space-between; background: {{accent}}; color: #FFFFFF; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="display: grid; grid-template-columns: repeat(2, 14px); gap: 3px">
+<span style="height: 14px; background: #FFFFFF"></span>
+<span style="height: 14px; background: #121417"></span>
+<span style="height: 14px; background: #FFFFFF"></span>
+<span style="height: 14px; background: #FFFFFF"></span>
+</span>
+<span style="font-size: 34px; line-height: 1; font-weight: 600; font-stretch: 125%; letter-spacing: -0.01em">Sırlı</span>
+</div>
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.5; letter-spacing: 0.06em">SERAMİK<br>PORSELEN<br>MOZAİK</p>
+<div class="strip" aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 72px; height: 208px"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2140B0","options":["#2140B0","#1C6B53","#A8482A","#121417"]},"$preview":{"width":321,"height":208}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#2140B0' };
+  }
+}
+</script>
+</body>
+</html>

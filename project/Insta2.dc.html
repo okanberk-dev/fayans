@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sırlı — Instagram 2: Kobalt Sır</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.k{background-image:url(/_blob/d132d25a19011ba91c93923a8616446d);background-size:cover;background-position:center}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1080px; overflow: hidden; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; color: #121417; background: #F4F4F1">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; align-items: center; gap: 14px">
+<span aria-hidden="true" style="display: grid; grid-template-columns: repeat(2, 16px); gap: 4px">
+<span style="height: 16px; background: #121417"></span>
+<span style="height: 16px; background: {{accent}}"></span>
+<span style="height: 16px; background: #121417"></span>
+<span style="height: 16px; background: #121417"></span>
+</span>
+<span style="font-size: 36px; font-weight: 600; font-stretch: 125%">Sırlı</span>
+</div>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 22px; letter-spacing: 0.08em; color: #5A5F66">DUVAR SERAMİĞİ</span>
+</div>
+<div role="img" aria-label="Kobalt Sır karolar, 2 mm derzle döşenmiş" style="align-self: center; width: 600px; height: 600px; box-sizing: border-box; padding: 6px; background: #D6D5CF; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px">
+<span class="k"></span>
+<span class="k" style="transform: rotate(90deg)"></span>
+<span class="k" style="transform: rotate(180deg)"></span>
+<span class="k" style="transform: rotate(270deg)"></span>
+<span class="k"></span>
+<span class="k" style="transform: rotate(90deg)"></span>
+<span class="k" style="transform: rotate(180deg)"></span>
+<span class="k" style="transform: rotate(270deg)"></span>
+<span class="k" style="transform: rotate(90deg)"></span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
+<h1 style="margin: 0; font-size: 96px; line-height: 0.95; font-weight: 500; font-stretch: 125%; letter-spacing: -0.035em">Kobalt Sır</h1>
+<p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 24px; line-height: 1.4; letter-spacing: 0.04em; text-align: right; color: #5A5F66">10×10 CM<br>PARLAK</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2140B0","options":["#2140B0","#1C6B53","#A8482A","#121417"]},"$preview":{"width":1080,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#2140B0' };
+  }
+}
+</script>
+</body>
+</html>

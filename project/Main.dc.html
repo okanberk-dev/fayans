@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sırlı — Anasayfa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F1}
+a{color:#121417;text-decoration:none}a:hover{color:#2140B0}
+footer a{color:#F4F4F1}footer a:hover{color:#AFC0F5}
+.tx{background-size:cover;background-position:center;background-color:#E4E3DD}
+.rep{background-size:300px;background-repeat:repeat}
+.tx-kobalt-sir{background-image:url(/_blob/d132d25a19011ba91c93923a8616446d)}
+.tx-zumrut-sir{background-image:url(/_blob/d4868cac4998536499402ab021977887)}
+.tx-kirec-sir{background-image:url(/_blob/eb30bf7dd2d05886ff5fa6512e4ff48b)}
+.tx-damar-beyaz{background-image:url(/_blob/6bc0f13dc1a1bea387c85ddd0aa74280)}
+.tx-damar-gece{background-image:url(/_blob/25569ebe0cdf4d983885cdff9ed7c9af)}
+.tx-micir{background-image:url(/_blob/69bcc251ee07c8c821fa1cf5da3ddddf)}
+.tx-beton{background-image:url(/_blob/7ffa3be5ba7c3bf081aa0af1ca43c597)}
+.tx-antrasit{background-image:url(/_blob/ccd485c7fdff2f598d7ef224e4f11a3c)}
+.tx-terrakota{background-image:url(/_blob/46476bddf7560747aa91bdf726d43d59)}
+.tx-kum{background-image:url(/_blob/6ec189af731f2a389927b1fb20816d3c)}
+.tx-traverten{background-image:url(/_blob/6b2bf685cac4bf66f86c8d5a38576dc2)}
+.tx-pergel{background-image:url(/_blob/8f94f500a5cfe1b64de922818240bdfd)}
+.tx-mozaik{background-image:url(/_blob/6a7134bc0c579d6acadca50f8e50c399)}
+</style>
+</helmet>
+<div style="font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; color: #121417; background: #F4F4F1">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 20px clamp(16px, 3vw, 40px); border-bottom: 1px solid #D6D5CF">
+<a href="Main.dc.html" aria-label="Sırlı ana sayfa" style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="display: grid; grid-template-columns: repeat(2, 10px); gap: 2px">
+<span style="width: 10px; height: 10px; background: #121417"></span>
+<span style="width: 10px; height: 10px; background: {{accent}}"></span>
+<span style="width: 10px; height: 10px; background: #121417"></span>
+<span style="width: 10px; height: 10px; background: #121417"></span>
+</span>
+<span style="font-size: 22px; font-weight: 600; font-stretch: 125%; letter-spacing: -0.01em">Sırlı</span>
+</a>
+<nav aria-label="Ana menü" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px">
+<a href="Kategori.dc.html">Koleksiyonlar</a>
+<a href="#">Malzeme</a>
+<a href="#">Projeler</a>
+<a href="#">Showroom</a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px">
+<a href="#">Ara</a>
+<a href="#">Hesabım</a>
+<a href="Sepet.dc.html">Sepet (0)</a>
+</div>
+</header>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); border-bottom: 1px solid #D6D5CF">
+<div style="padding: clamp(32px, 5vw, 72px) clamp(16px, 3vw, 40px); display: flex; flex-direction: column; justify-content: space-between; gap: 48px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5F66">Seramik · Porselen · Mozaik</p>
+<div>
+<h1 style="margin: 0; font-size: clamp(52px, 6.4vw, 96px); line-height: 0.95; font-weight: 500; font-stretch: 125%; letter-spacing: -0.035em">Sırrı yüzeyinde.</h1>
+<p style="margin: 28px 0 0; max-width: 470px; font-size: 18px; line-height: 1.5; color: #5A5F66">Duvar ve yer seramiği, porselen karo, mozaik ve desenli karo. Mutfak, banyo ve zemin için dokusu, rengi ve derziyle birlikte seçilmiş yüzeyler.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="Urun.dc.html" style="display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 24px; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 500">Koleksiyonları keşfet <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+<a href="#" style="font-size: 15px; text-decoration: underline; text-underline-offset: 5px">Showroom randevusu al</a>
+</div>
+</div>
+<div aria-hidden="true" style="background: #D6D5CF; padding: 6px; min-height: clamp(320px, 42vw, 600px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; grid-auto-flow: dense; gap: 6px">
+<div class="tx tx-kobalt-sir" style="grid-column: span 2; grid-row: span 2; position: relative">
+<span style="position: absolute; left: 16px; bottom: 14px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; color: #FFFFFF">KOBALT SIR · 10×10</span>
+</div>
+<div class="tx tx-damar-beyaz"></div>
+<div class="tx tx-micir"></div>
+<div class="tx tx-terrakota"></div>
+<div class="tx tx-zumrut-sir"></div>
+<div class="tx tx-beton"></div>
+<div class="tx tx-kirec-sir"></div>
+<div class="tx tx-pergel"></div>
+<div class="tx tx-damar-gece"></div>
+</div>
+</section>
+
+<section style="padding: 72px clamp(16px, 3vw, 40px) 80px; border-bottom: 1px solid #D6D5CF">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">
+<h2 style="margin: 0; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; font-weight: 500; font-stretch: 125%; letter-spacing: -0.03em">Malzemeye göre</h2>
+<a href="Kategori.dc.html" style="font-size: 15px; text-decoration: underline; text-underline-offset: 5px">Tüm ürünler</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 28px 16px">
+<sc-for list="{{categories}}" as="c" hint-placeholder-count="6">
+<a href="Kategori.dc.html" style="display: flex; flex-direction: column; gap: 12px">
+<span class="tx {{c.tx}}" style="display: block; aspect-ratio: 1 / 1"></span>
+<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+<span style="font-size: 17px; font-weight: 500">{{c.name}}</span>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: #5A5F66">{{c.no}}</span>
+</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 72px clamp(16px, 3vw, 40px) 80px; border-bottom: 1px solid #D6D5CF">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">
+<h2 style="margin: 0; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; font-weight: 500; font-stretch: 125%; letter-spacing: -0.03em">Yeni gelenler</h2>
+<a href="Kategori.dc.html" style="font-size: 15px; text-decoration: underline; text-underline-offset: 5px">Tümünü gör</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 44px 16px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="8">
+<article style="display: flex; flex-direction: column; gap: 14px">
+<a href="Urun.dc.html" class="tx {{p.tx}}" aria-label="{{p.name}}" style="display: block; aspect-ratio: 1 / 1"></a>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 17px; font-weight: 500"><a href="Urun.dc.html">{{p.name}}</a></h3>
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5A5F66">{{p.spec}}</p>
+</div>
+<button type="button" aria-label="{{p.favLabel}}" onClick="{{p.toggle}}" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #D6D5CF; background: transparent; color: #121417; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{p.heartFill}}" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+</div>
+<p style="margin: 0; font-size: 15px">₺ [FİYAT] / m²</p>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section style="background: {{accent}}; color: #FFFFFF; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr))">
+<div style="padding: clamp(40px, 5vw, 72px) clamp(16px, 3vw, 40px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #DCE3FA">Koleksiyon · Pergel</p>
+<div>
+<h2 style="margin: 0; font-size: clamp(40px, 4.6vw, 68px); line-height: 1; font-weight: 500; font-stretch: 125%; letter-spacing: -0.03em">Çeyrek daireler, tam daireye dönüşür.</h2>
+<p style="margin: 24px 0 0; max-width: 480px; font-size: 17px; line-height: 1.55; color: #DCE3FA">Pergel, dört karo yan yana geldiğinde ortaya çıkan bir desen. 20×20 cm desenli seramik karo; mat, çimento karo hissi veren bir yüzey.</p>
+</div>
+<a href="Urun.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 24px; border: 1px solid #FFFFFF; color: #FFFFFF; font-size: 15px; font-weight: 500">Pergel'i incele <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+</div>
+<div class="tx tx-pergel rep" aria-hidden="true" style="min-height: clamp(320px, 40vw, 560px)"></div>
+</section>
+
+<section style="padding: 96px clamp(16px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: 24px 32px; border-bottom: 1px solid #D6D5CF">
+<p style="flex: 1 1 240px; margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5F66">Hakkımızda</p>
+<div style="flex: 3 1 560px; display: flex; flex-direction: column; align-items: flex-start; gap: 28px">
+<p style="margin: 0; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.2; font-stretch: 112%; letter-spacing: -0.02em; text-wrap: pretty">Sırlı, karoyu mekânın dili olarak görür. Renk, doku ve derz birlikte düşünüldüğünde yüzey kendiliğinden konuşur.</p>
+<a href="#" style="font-size: 15px; text-decoration: underline; text-underline-offset: 5px">Hikâyemiz</a>
+</div>
+</section>
+
+<footer style="background: #121417; color: #F4F4F1">
+<div class="tx tx-mozaik rep" aria-hidden="true" style="height: 40px"></div>
+<div style="padding: 56px clamp(16px, 3vw, 40px) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 40px 24px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 22px; font-weight: 600; font-stretch: 125%">Sırlı</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #9A9FA8">[ADRES]<br>[TELEFON]</p>
+</div>
+<nav aria-label="Mağaza" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9A9FA8">Mağaza</span>
+<a href="Kategori.dc.html">Koleksiyonlar</a>
+<a href="#">Yeni gelenler</a>
+<a href="#">Numune iste</a>
+<a href="#">m² hesaplayıcı</a>
+</nav>
+<nav aria-label="Kurumsal" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9A9FA8">Kurumsal</span>
+<a href="#">Hakkımızda</a>
+<a href="#">Projeler</a>
+<a href="#">Showroom</a>
+<a href="#">İletişim</a>
+</nav>
+<nav aria-label="Yardım" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9A9FA8">Yardım</span>
+<a href="#">Teslimat</a>
+<a href="#">İade ve değişim</a>
+<a href="#">Sık sorulanlar</a>
+<a href="#">KVKK</a>
+</nav>
+<form style="display: flex; flex-direction: column; gap: 12px">
+<label for="bulten" style="font-size: 14px; line-height: 1.5">Yeni koleksiyonlardan ilk sen haberdar ol</label>
+<div style="display: flex; border-bottom: 1px solid #F4F4F1">
+<input id="bulten" type="email" placeholder="e-posta adresin" style="flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; color: #F4F4F1; font: inherit; font-size: 14px">
+<button type="button" style="height: 44px; padding: 0 4px 0 12px; border: 0; background: transparent; color: #F4F4F1; font: inherit; font-size: 14px; cursor: pointer">Abone ol</button>
+</div>
+</form>
+</div>
+<div style="margin-top: 56px; padding: 20px clamp(16px, 3vw, 40px); border-top: 1px solid #2A2D33; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; color: #9A9FA8">
+<span>© 2026 Sırlı Seramik</span>
+<span style="display: flex; gap: 20px"><a href="#">Instagram</a><a href="#">Pinterest</a></span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2140B0","options":["#2140B0","#1C6B53","#A8482A","#121417"]},"$preview":{"width":1440,"height":3780}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { favs: {} };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#2140B0';
+    const favs = (this.state && this.state.favs) || {};
+    const list = [
+      { id: 'kobalt', name: 'Kobalt Sır', spec: '10×10 cm · Parlak · Duvar', tx: 'tx-kobalt-sir' },
+      { id: 'damar-beyaz', name: 'Damar Beyaz', spec: '60×120 cm · Mat · Porselen', tx: 'tx-damar-beyaz' },
+      { id: 'micir', name: 'Mıcır Açık', spec: '40×40 cm · Mat · Porselen', tx: 'tx-micir' },
+      { id: 'pergel', name: 'Pergel', spec: '20×20 cm · Mat · Seramik', tx: 'tx-pergel' },
+      { id: 'zumrut', name: 'Zümrüt Sır', spec: '7,5×30 cm · Parlak · Duvar', tx: 'tx-zumrut-sir' },
+      { id: 'damar-gece', name: 'Damar Gece', spec: '60×60 cm · Cilalı · Porselen', tx: 'tx-damar-gece' },
+      { id: 'beton', name: 'Beton Gri', spec: '80×80 cm · Mat · Porselen', tx: 'tx-beton' },
+      { id: 'traverten', name: 'Traverten Kum', spec: '60×120 cm · Mat · Porselen', tx: 'tx-traverten' }
+    ];
+    const products = list.map((p) => ({
+      ...p,
+      heartFill: favs[p.id] ? accent : 'none',
+      favLabel: (favs[p.id] ? 'Favorilerden çıkar: ' : 'Favorilere ekle: ') + p.name,
+      toggle: () => this.setState({ favs: { ...favs, [p.id]: !favs[p.id] } })
+    }));
+    const categories = [
+      { no: '01', name: 'Duvar seramiği', tx: 'tx-kobalt-sir' },
+      { no: '02', name: 'Mermer görünüm', tx: 'tx-damar-beyaz' },
+      { no: '03', name: 'Terrazzo görünüm', tx: 'tx-micir' },
+      { no: '04', name: 'Desenli karo', tx: 'tx-pergel' },
+      { no: '05', name: 'Mozaik', tx: 'tx-mozaik' },
+      { no: '06', name: 'Pişmiş toprak', tx: 'tx-terrakota' }
+    ];
+    return { accent, products, categories };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sırlı — Tüm ürünler</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F1}
+a{color:#121417;text-decoration:none}a:hover{color:#2140B0}
+footer a{color:#F4F4F1}footer a:hover{color:#AFC0F5}
+.tx{background-size:cover;background-position:center;background-color:#E4E3DD}
+.rep{background-size:300px;background-repeat:repeat}
+.tx-kobalt-sir{background-image:url(/_blob/d132d25a19011ba91c93923a8616446d)}
+.tx-zumrut-sir{background-image:url(/_blob/d4868cac4998536499402ab021977887)}
+.tx-kirec-sir{background-image:url(/_blob/eb30bf7dd2d05886ff5fa6512e4ff48b)}
+.tx-damar-beyaz{background-image:url(/_blob/6bc0f13dc1a1bea387c85ddd0aa74280)}
+.tx-damar-gece{background-image:url(/_blob/25569ebe0cdf4d983885cdff9ed7c9af)}
+.tx-micir{background-image:url(/_blob/69bcc251ee07c8c821fa1cf5da3ddddf)}
+.tx-beton{background-image:url(/_blob/7ffa3be5ba7c3bf081aa0af1ca43c597)}
+.tx-antrasit{background-image:url(/_blob/ccd485c7fdff2f598d7ef224e4f11a3c)}
+.tx-terrakota{background-image:url(/_blob/46476bddf7560747aa91bdf726d43d59)}
+.tx-kum{background-image:url(/_blob/6ec189af731f2a389927b1fb20816d3c)}
+.tx-traverten{background-image:url(/_blob/6b2bf685cac4bf66f86c8d5a38576dc2)}
+.tx-pergel{background-image:url(/_blob/8f94f500a5cfe1b64de922818240bdfd)}
+.tx-mozaik{background-image:url(/_blob/6a7134bc0c579d6acadca50f8e50c399)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; color: #121417; background: #F4F4F1">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 20px clamp(16px, 3vw, 40px); border-bottom: 1px solid #D6D5CF">
+<a href="Main.dc.html" aria-label="Sırlı ana sayfa" style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="display: grid; grid-template-columns: repeat(2, 10px); gap: 2px">
+<span style="width: 10px; height: 10px; background: #121417"></span>
+<span style="width: 10px; height: 10px; background: {{accent}}"></span>
+<span style="width: 10px; height: 10px; background: #121417"></span>
+<span style="width: 10px; height: 10px; background: #121417"></span>
+</span>
+<span style="font-size: 22px; font-weight: 600; font-stretch: 125%; letter-spacing: -0.01em">Sırlı</span>
+</a>
+<nav aria-label="Ana menü" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px">
+<a href="Kategori.dc.html" aria-current="page" style="text-decoration: underline; text-underline-offset: 6px">Koleksiyonlar</a>
+<a href="#">Malzeme</a>
+<a href="#">Projeler</a>
+<a href="#">Showroom</a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px">
+<a href="#">Ara</a>
+<a href="#">Hesabım</a>
+<a href="Sepet.dc.html">Sepet (0)</a>
+</div>
+</header>
+
+<nav aria-label="Konum" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 16px clamp(16px, 3vw, 40px); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5A5F66; border-bottom: 1px solid #D6D5CF">
+<a href="Main.dc.html" style="color: #5A5F66">Anasayfa</a><span aria-hidden="true">/</span><span style="color: #121417">Tüm ürünler</span>
+</nav>
+
+<section style="padding: 56px clamp(16px, 3vw, 40px) 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h1 style="margin: 0; font-size: clamp(44px, 4.4vw, 64px); line-height: 1; font-weight: 500; font-stretch: 125%; letter-spacing: -0.03em">Tüm ürünler</h1>
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.04em; color: #5A5F66">{{countLabel}}</p>
+</section>
+
+<section aria-label="Filtreler" style="padding: 20px clamp(16px, 3vw, 40px); border-top: 1px solid #D6D5CF; border-bottom: 1px solid #D6D5CF; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px 40px">
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0; margin-bottom: 8px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5F66">Malzeme</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{matOpts}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 44px; padding: 0 16px; border: 1px solid #121417; font: inherit; font-size: 14px; cursor: pointer; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0; margin-bottom: 8px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5F66">Yüzey</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{yuzOpts}}" as="o" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 44px; padding: 0 16px; border: 1px solid #121417; font: inherit; font-size: 14px; cursor: pointer; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0; margin-bottom: 8px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5F66">Kullanım</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{alanOpts}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 44px; padding: 0 16px; border: 1px solid #121417; font: inherit; font-size: 14px; cursor: pointer; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<label style="margin-left: auto; display: flex; flex-direction: column; gap: 8px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #5A5F66">Sırala
+<select value="{{sort}}" onChange="{{onSort}}" style="height: 44px; min-width: 220px; padding: 0 12px; border: 1px solid #121417; border-radius: 0; background: #FFFFFF; color: #121417; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; letter-spacing: 0; text-transform: none">
+<option value="yeni">En yeni</option>
+<option value="buyuk">Ebat: büyükten küçüğe</option>
+<option value="kucuk">Ebat: küçükten büyüğe</option>
+</select>
+</label>
+</section>
+
+<section style="padding: 40px clamp(16px, 3vw, 40px) 80px">
+<sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 40px 16px">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="12">
+<a href="Urun.dc.html" style="display: flex; flex-direction: column; gap: 12px">
+<span class="tx {{p.tx}}" style="display: block; aspect-ratio: 1 / 1"></span>
+<span style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 17px; font-weight: 500">{{p.name}}</span>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5A5F66">{{p.spec}}</span>
+</span>
+<span style="font-size: 15px">₺ [FİYAT] / m²</span>
+</a>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 80px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<p style="margin: 0; font-size: 28px; font-stretch: 112%; letter-spacing: -0.02em">Bu filtrelere uyan ürün yok.</p>
+<button type="button" onClick="{{clear}}" style="height: 48px; padding: 0 22px; border: 1px solid #121417; background: transparent; color: #121417; font: inherit; font-size: 15px; cursor: pointer">Filtreleri temizle</button>
+</div>
+</sc-if>
+</section>
+
+<footer style="margin-top: auto; background: #121417; color: #F4F4F1">
+<div class="tx tx-mozaik rep" aria-hidden="true" style="height: 40px"></div>
+<div style="padding: 32px clamp(16px, 3vw, 40px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px">
+<span style="font-size: 22px; font-weight: 600; font-stretch: 125%">Sırlı</span>
+<nav aria-label="Alt menü" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px">
+<a href="#">Teslimat</a>
+<a href="#">İade ve değişim</a>
+<a href="#">Showroom</a>
+<a href="#">İletişim</a>
+</nav>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; color: #9A9FA8">© 2026 Sırlı Seramik</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2140B0","options":["#2140B0","#1C6B53","#A8482A","#121417"]},"$preview":{"width":1440,"height":1960}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mat: 'all', yuz: 'all', alan: 'all', sort: 'yeni' };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#2140B0';
+    const st = this.state || {};
+    const ink = '#121417';
+    const paper = '#F4F4F1';
+    const ALL = [
+      { name: 'Kobalt Sır', size: '10×10', yuz: 'Parlak', mat: 'Seramik', alan: ['Duvar'], tx: 'tx-kobalt-sir' },
+      { name: 'Damar Beyaz', size: '60×120', yuz: 'Mat', mat: 'Porselen', alan: ['Duvar', 'Zemin'], tx: 'tx-damar-beyaz' },
+      { name: 'Mıcır Açık', size: '40×40', yuz: 'Mat', mat: 'Porselen', alan: ['Zemin'], tx: 'tx-micir' },
+      { name: 'Pergel', size: '20×20', yuz: 'Mat', mat: 'Seramik', alan: ['Duvar', 'Zemin'], tx: 'tx-pergel' },
+      { name: 'Zümrüt Sır', size: '7,5×30', yuz: 'Parlak', mat: 'Seramik', alan: ['Duvar'], tx: 'tx-zumrut-sir' },
+      { name: 'Damar Gece', size: '60×60', yuz: 'Cilalı', mat: 'Porselen', alan: ['Zemin'], tx: 'tx-damar-gece' },
+      { name: 'Beton Gri', size: '80×80', yuz: 'Mat', mat: 'Porselen', alan: ['Zemin'], tx: 'tx-beton' },
+      { name: 'Traverten Kum', size: '60×120', yuz: 'Mat', mat: 'Porselen', alan: ['Duvar', 'Zemin'], tx: 'tx-traverten' },
+      { name: 'Kireç Sır', size: '10×10', yuz: 'Parlak', mat: 'Seramik', alan: ['Duvar'], tx: 'tx-kirec-sir' },
+      { name: 'Derin Mavi', size: '2,5×2,5', yuz: 'Parlak', mat: 'Seramik', alan: ['Duvar'], tx: 'tx-mozaik' },
+      { name: 'Antrasit', size: '60×120', yuz: 'Mat', mat: 'Porselen', alan: ['Zemin'], tx: 'tx-antrasit' },
+      { name: 'Toprak', size: '20×20', yuz: 'Mat', mat: 'Seramik', alan: ['Zemin'], tx: 'tx-terrakota' }
+    ];
+    const area = (s) => s.split('×').map((x) => parseFloat(x.replace(',', '.'))).reduce((a, b) => a * b, 1);
+    let items = ALL.filter((p) =>
+      (st.mat === 'all' || p.mat === st.mat) &&
+      (st.yuz === 'all' || p.yuz === st.yuz) &&
+      (st.alan === 'all' || p.alan.indexOf(st.alan) !== -1));
+    if (st.sort === 'buyuk') items = items.slice().sort((a, b) => area(b.size) - area(a.size));
+    if (st.sort === 'kucuk') items = items.slice().sort((a, b) => area(a.size) - area(b.size));
+    items = items.map((p) => ({ ...p, spec: p.size + ' cm · ' + p.yuz + ' · ' + p.mat }));
+    const opts = (key, values) => [['all', 'Tümü']].concat(values.map((v) => [v, v])).map(([value, label]) => ({
+      label, on: st[key] === value,
+      bg: st[key] === value ? ink : 'transparent',
+      fg: st[key] === value ? paper : ink,
+      pick: () => this.setState({ [key]: value })
+    }));
+    return {
+      accent,
+      items,
+      hasItems: items.length > 0,
+      isEmpty: items.length === 0,
+      countLabel: items.length + ' ürün',
+      matOpts: opts('mat', ['Seramik', 'Porselen']),
+      yuzOpts: opts('yuz', ['Parlak', 'Mat', 'Cilalı']),
+      alanOpts: opts('alan', ['Duvar', 'Zemin']),
+      sort: st.sort,
+      onSort: (e) => this.setState({ sort: e.target.value }),
+      clear: () => this.setState({ mat: 'all', yuz: 'all', alan: 'all' })
+    };
+  }
+}
+</script>
+</body>
+</html>

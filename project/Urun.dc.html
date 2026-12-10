@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sırlı — Ürün detayı</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F1}
+a{color:#121417;text-decoration:none}a:hover{color:#2140B0}
+footer a{color:#F4F4F1}footer a:hover{color:#AFC0F5}
+.tx{background-size:cover;background-position:center;background-color:#E4E3DD}
+.rep{background-size:300px;background-repeat:repeat}
+.tx-kobalt-sir{background-image:url(/_blob/d132d25a19011ba91c93923a8616446d)}
+.tx-zumrut-sir{background-image:url(/_blob/d4868cac4998536499402ab021977887)}
+.tx-kirec-sir{background-image:url(/_blob/eb30bf7dd2d05886ff5fa6512e4ff48b)}
+.tx-damar-beyaz{background-image:url(/_blob/6bc0f13dc1a1bea387c85ddd0aa74280)}
+.tx-micir{background-image:url(/_blob/69bcc251ee07c8c821fa1cf5da3ddddf)}
+.tx-pergel{background-image:url(/_blob/8f94f500a5cfe1b64de922818240bdfd)}
+.tx-mozaik{background-image:url(/_blob/6a7134bc0c579d6acadca50f8e50c399)}
+input[type=number]{-moz-appearance:textfield}
+</style>
+</helmet>
+<div style="font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; color: #121417; background: #F4F4F1">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 20px clamp(16px, 3vw, 40px); border-bottom: 1px solid #D6D5CF">
+<a href="Main.dc.html" aria-label="Sırlı ana sayfa" style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="display: grid; grid-template-columns: repeat(2, 10px); gap: 2px">
+<span style="width: 10px; height: 10px; background: #121417"></span>
+<span style="width: 10px; height: 10px; background: {{accent}}"></span>
+<span style="width: 10px; height: 10px; background: #121417"></span>
+<span style="width: 10px; height: 10px; background: #121417"></span>
+</span>
+<span style="font-size: 22px; font-weight: 600; font-stretch: 125%; letter-spacing: -0.01em">Sırlı</span>
+</a>
+<nav aria-label="Ana menü" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px">
+<a href="Kategori.dc.html">Koleksiyonlar</a>
+<a href="#">Malzeme</a>
+<a href="#">Projeler</a>
+<a href="#">Showroom</a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px">
+<a href="#">Ara</a>
+<a href="#">Hesabım</a>
+<a href="Sepet.dc.html">Sepet ({{cart}})</a>
+</div>
+</header>
+
+<nav aria-label="Konum" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 16px clamp(16px, 3vw, 40px); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5A5F66; border-bottom: 1px solid #D6D5CF">
+<a href="Main.dc.html" style="color: #5A5F66">Anasayfa</a><span aria-hidden="true">/</span><a href="Kategori.dc.html" style="color: #5A5F66">Duvar seramiği</a><span aria-hidden="true">/</span><span style="color: #121417">{{v.name}}</span>
+</nav>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); border-bottom: 1px solid #D6D5CF">
+<div style="padding: clamp(16px, 2vw, 24px); display: flex; flex-direction: column; gap: 16px; border-right: 1px solid #D6D5CF">
+<sc-if value="{{isLaid}}" hint-placeholder-val="{{ true }}">
+<div aria-label="{{laidLabel}}" role="img" style="aspect-ratio: 1 / 1; background: #D6D5CF; padding: 3px; display: grid; grid-template-columns: repeat({{cols}}, minmax(0, 1fr)); grid-template-rows: repeat({{rows}}, minmax(0, 1fr)); gap: 3px; overflow: hidden">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="36">
+<span class="tx {{c.cls}}" style="transform: rotate({{c.rot}}deg)"></span>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isSingle}}" hint-placeholder-val="{{ false }}">
+<div class="tx {{v.tx}}" role="img" aria-label="{{singleLabel}}" style="aspect-ratio: 1 / 1"></div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<div style="display: flex; border: 1px solid #121417">
+<button type="button" aria-pressed="{{isLaid}}" onClick="{{showLaid}}" style="height: 44px; padding: 0 18px; border: 0; font: inherit; font-size: 14px; cursor: pointer; background: {{laidBg}}; color: {{laidFg}}">Döşenmiş</button>
+<button type="button" aria-pressed="{{isSingle}}" onClick="{{showSingle}}" style="height: 44px; padding: 0 18px; border: 0; font: inherit; font-size: 14px; cursor: pointer; background: {{singleBg}}; color: {{singleFg}}">Tek karo</button>
+</div>
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; color: #5A5F66">{{caption}}</p>
+</div>
+</div>
+
+<div style="padding: clamp(32px, 4vw, 56px) clamp(16px, 3vw, 40px); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #5A5F66">Duvar seramiği · Kobalt koleksiyonu</p>
+<h1 style="margin: 0; font-size: clamp(40px, 4vw, 60px); line-height: 1; font-weight: 500; font-stretch: 125%; letter-spacing: -0.03em">{{v.name}}</h1>
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #5A5F66">{{size}} cm · Parlak · Seramik duvar karosu</p>
+<p style="margin: 8px 0 0; font-size: 22px">₺ [FİYAT] / m²</p>
+</div>
+
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 12px">
+<legend style="padding: 0; margin-bottom: 12px; font-size: 14px">Renk: <strong style="font-weight: 600">{{v.short}}</strong></legend>
+<div style="display: flex; gap: 12px">
+<sc-for list="{{variants}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-label="{{o.name}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="width: 56px; height: 56px; padding: 3px; border: 1px solid {{o.ring}}; background: transparent; cursor: pointer"><span class="tx {{o.tx}}" style="display: block; width: 100%; height: 100%"></span></button>
+</sc-for>
+</div>
+</fieldset>
+
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0; margin-bottom: 12px; font-size: 14px">Ölçü (cm)</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{sizes}}" as="s" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="height: 44px; padding: 0 18px; border: 1px solid #121417; font: inherit; font-size: 14px; cursor: pointer; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+
+<div style="border: 1px solid #D6D5CF; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 500; font-stretch: 112%">Kaç kutu lazım?</h2>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: #5A5F66">1 kutu = 0,50 m²</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5A5F66">Duvar eni (m)
+<input type="number" min="0" step="0.1" inputmode="decimal" value="{{en}}" onChange="{{onEn}}" style="height: 48px; padding: 0 12px; border: 1px solid #121417; background: #FFFFFF; color: #121417; font: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5A5F66">Duvar yüksekliği (m)
+<input type="number" min="0" step="0.1" inputmode="decimal" value="{{boy}}" onChange="{{onBoy}}" style="height: 48px; padding: 0 12px; border: 1px solid #121417; background: #FFFFFF; color: #121417; font: inherit; font-size: 16px"></label>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 13px; color: #5A5F66">Fire payı</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{fires}}" as="f" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}" style="height: 44px; min-width: 64px; padding: 0 14px; border: 1px solid #121417; font: inherit; font-size: 14px; cursor: pointer; background: {{f.bg}}; color: {{f.fg}}">{{f.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 16px; border-top: 1px solid #D6D5CF">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5A5F66">Alan</span><span style="font-size: 22px; font-stretch: 112%">{{area}} m²</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5A5F66">Fire dahil</span><span style="font-size: 22px; font-stretch: 112%">{{total}} m²</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5A5F66">Kutu</span><span style="font-size: 22px; font-stretch: 112%; color: {{accent}}">{{boxes}}</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" onClick="{{addToCart}}" style="height: 56px; border: 0; background: {{accent}}; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer">{{ctaLabel}}</button>
+<a href="#" style="height: 52px; display: flex; align-items: center; justify-content: center; border: 1px solid #121417; font-size: 15px">Numune iste</a>
+</div>
+</div>
+</section>
+
+<section style="padding: 72px clamp(16px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: 24px 32px; border-bottom: 1px solid #D6D5CF">
+<h2 style="flex: 1 1 260px; margin: 0; font-size: clamp(28px, 3vw, 44px); line-height: 1; font-weight: 500; font-stretch: 125%; letter-spacing: -0.03em">Teknik bilgiler</h2>
+<dl style="flex: 2 1 560px; margin: 0; display: grid; grid-template-columns: minmax(140px, 1fr) 2fr; font-size: 15px">
+<dt style="padding: 14px 0; border-top: 1px solid #D6D5CF; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5A5F66">Malzeme</dt><dd style="margin: 0; padding: 14px 0; border-top: 1px solid #D6D5CF">Sırlı seramik duvar karosu</dd>
+<dt style="padding: 14px 0; border-top: 1px solid #D6D5CF; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5A5F66">Yüzey</dt><dd style="margin: 0; padding: 14px 0; border-top: 1px solid #D6D5CF">Parlak sır, el yapımı görünüm; karodan karoya ton farkı doğaldır</dd>
+<dt style="padding: 14px 0; border-top: 1px solid #D6D5CF; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5A5F66">Ölçü</dt><dd style="margin: 0; padding: 14px 0; border-top: 1px solid #D6D5CF">{{size}} cm</dd>
+<dt style="padding: 14px 0; border-top: 1px solid #D6D5CF; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5A5F66">Kalınlık</dt><dd style="margin: 0; padding: 14px 0; border-top: 1px solid #D6D5CF">[KALINLIK] mm</dd>
+<dt style="padding: 14px 0; border-top: 1px solid #D6D5CF; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5A5F66">Kullanım</dt><dd style="margin: 0; padding: 14px 0; border-top: 1px solid #D6D5CF">Mutfak tezgâh arası, banyo duvarı, ıslak hacim</dd>
+<dt style="padding: 14px 0; border-top: 1px solid #D6D5CF; border-bottom: 1px solid #D6D5CF; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5A5F66">Derz</dt><dd style="margin: 0; padding: 14px 0; border-top: 1px solid #D6D5CF; border-bottom: 1px solid #D6D5CF">2 mm, açık gri derz dolgusu önerilir</dd>
+</dl>
+</section>
+
+<section style="padding: 72px clamp(16px, 3vw, 40px) 80px">
+<h2 style="margin: 0 0 32px; font-size: clamp(28px, 3vw, 44px); line-height: 1; font-weight: 500; font-stretch: 125%; letter-spacing: -0.03em">Birlikte iyi gider</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 40px 16px">
+<sc-for list="{{pairs}}" as="p" hint-placeholder-count="4">
+<a href="Urun.dc.html" style="display: flex; flex-direction: column; gap: 12px">
+<span class="tx {{p.tx}}" style="display: block; aspect-ratio: 1 / 1"></span>
+<span style="font-size: 17px; font-weight: 500">{{p.name}}</span>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5A5F66">{{p.spec}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<footer style="background: #121417; color: #F4F4F1">
+<div class="tx tx-mozaik rep" aria-hidden="true" style="height: 40px"></div>
+<div style="padding: 32px clamp(16px, 3vw, 40px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px">
+<span style="font-size: 22px; font-weight: 600; font-stretch: 125%">Sırlı</span>
+<nav aria-label="Alt menü" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px">
+<a href="#">Teslimat</a>
+<a href="#">İade ve değişim</a>
+<a href="#">Showroom</a>
+<a href="#">İletişim</a>
+</nav>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; color: #9A9FA8">© 2026 Sırlı Seramik</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2140B0","options":["#2140B0","#1C6B53","#A8482A","#121417"]},"$preview":{"width":1440,"height":2320}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { variant: 'kobalt', size: '10×10', view: 'laid', en: '3', boy: '2.4', fire: 10, cart: 0, added: false };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#2140B0';
+    const st = this.state || {};
+    const ink = '#121417';
+    const paper = '#F4F4F1';
+    const VARS = [
+      { id: 'kobalt', name: 'Kobalt Sır', short: 'Kobalt', tx: 'tx-kobalt-sir' },
+      { id: 'zumrut', name: 'Zümrüt Sır', short: 'Zümrüt', tx: 'tx-zumrut-sir' },
+      { id: 'kirec', name: 'Kireç Sır', short: 'Kireç', tx: 'tx-kirec-sir' }
+    ];
+    const SIZES = [
+      { id: '7,5×15', cols: 4, rows: 8, rect: true },
+      { id: '10×10', cols: 6, rows: 6, rect: false },
+      { id: '15×15', cols: 4, rows: 4, rect: false }
+    ];
+    const v = VARS.find((x) => x.id === st.variant) || VARS[0];
+    const sz = SIZES.find((x) => x.id === st.size) || SIZES[1];
+    const cells = [];
+    for (let i = 0; i < sz.cols * sz.rows; i++) {
+      const rot = sz.rect ? [0, 180][(i * 5 + 1) % 2] : [0, 90, 180, 270][(i * 7 + 3) % 4];
+      cells.push({ cls: v.tx, rot: rot });
+    }
+    const num = (x) => { const n = parseFloat(String(x).replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; };
+    const fmt = (n) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const area = num(st.en) * num(st.boy);
+    const total = area * (1 + (st.fire || 0) / 100);
+    const boxes = Math.ceil(total / 0.5 - 1e-9);
+    const isLaid = st.view !== 'single';
+    return {
+      accent, v, cells, cols: sz.cols, rows: sz.rows, size: sz.id,
+      isLaid, isSingle: !isLaid,
+      laidBg: isLaid ? ink : 'transparent', laidFg: isLaid ? paper : ink,
+      singleBg: isLaid ? 'transparent' : ink, singleFg: isLaid ? ink : paper,
+      showLaid: () => this.setState({ view: 'laid' }),
+      showSingle: () => this.setState({ view: 'single' }),
+      laidLabel: v.name + ', ' + sz.id + ' cm karolarla döşenmiş 60×60 cm alan',
+      singleLabel: v.name + ', tek karo yakın görünüm',
+      caption: isLaid ? '60×60 cm alan · ' + sz.id + ' cm karo · 2 mm derz' : 'Tek karo · ' + sz.id + ' cm',
+      variants: VARS.map((o) => ({ ...o, on: o.id === v.id, ring: o.id === v.id ? ink : 'transparent', pick: () => this.setState({ variant: o.id, added: false }) })),
+      sizes: SIZES.map((s) => ({ label: s.id, on: s.id === sz.id, bg: s.id === sz.id ? ink : 'transparent', fg: s.id === sz.id ? paper : ink, pick: () => this.setState({ size: s.id, added: false }) })),
+      fires: [5, 10, 15].map((f) => ({ label: '%' + f, on: st.fire === f, bg: st.fire === f ? ink : 'transparent', fg: st.fire === f ? paper : ink, pick: () => this.setState({ fire: f }) })),
+      en: st.en, boy: st.boy,
+      onEn: (e) => this.setState({ en: e.target.value, added: false }),
+      onBoy: (e) => this.setState({ boy: e.target.value, added: false }),
+      area: fmt(area), total: fmt(total), boxes: boxes,
+      cart: st.cart || 0,
+      ctaLabel: st.added ? 'Sepete eklendi · ' + boxes + ' kutu' : 'Sepete ekle · ' + boxes + ' kutu',
+      addToCart: () => this.setState({ cart: (st.cart || 0) + 1, added: true }),
+      pairs: [
+        { name: 'Kireç Sır', spec: '10×10 cm · Parlak · Duvar', tx: 'tx-kirec-sir' },
+        { name: 'Mıcır Açık', spec: '40×40 cm · Mat · Porselen', tx: 'tx-micir' },
+        { name: 'Damar Beyaz', spec: '60×120 cm · Mat · Porselen', tx: 'tx-damar-beyaz' },
+        { name: 'Pergel', spec: '20×20 cm · Mat · Seramik', tx: 'tx-pergel' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
