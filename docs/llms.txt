@@ -1,0 +1,48 @@
+# Sırlı Seramik
+
+> Sırlı Seramik; duvar seramiği, porselen karo, mozaik ve desenli karoyu dokusu, rengi ve derziyle birlikte seçmenize yardım eden bir karo markasıdır.
+
+- Ürünler: duvar seramiği, mermer/terrazzo/beton ve taş görünümlü porselen karo, desenli karo, mozaik, pişmiş toprak.
+- Fiyatlar teklif ile verilir; teklif sepet sayfasından WhatsApp ya da e-posta ile istenir.
+- Her ürün sayfasında ebat, yüzey, kullanım alanı, kutu içeriği (m²) ve kutu hesaplayıcı bulunur.
+- Son güncelleme: 2026-12-10
+
+## Ürünler
+
+- [Kobalt Sır](https://okanberk-dev.github.io/fayans/urun/kobalt-sir/): Kobalt Sır, parlak yüzeyli bir duvar seramiğidir. 7,5×15, 10×10 ve 15×15 cm ölçülerinde üretilir. Duvarda kullanılır.
+- [Damar Beyaz](https://okanberk-dev.github.io/fayans/urun/damar-beyaz/): Damar Beyaz, mat yüzeyli bir mermer görünümlü porselen karodur. 60×120 cm ölçüsünde üretilir. Duvarda ve zeminde kullanılabilir.
+- [Mıcır Açık](https://okanberk-dev.github.io/fayans/urun/micir-acik/): Mıcır Açık, mat yüzeyli bir terrazzo görünümlü porselen karodur. 40×40 cm ölçüsünde üretilir. Zeminde kullanılır.
+- [Pergel](https://okanberk-dev.github.io/fayans/urun/pergel/): Pergel, mat yüzeyli bir desenli seramik karodur. 20×20 cm ölçüsünde üretilir. Duvarda ve zeminde kullanılabilir.
+- [Zümrüt Sır](https://okanberk-dev.github.io/fayans/urun/zumrut-sir/): Zümrüt Sır, parlak yüzeyli bir duvar seramiğidir. 7,5×30 ve 10×10 cm ölçülerinde üretilir. Duvarda kullanılır.
+- [Damar Gece](https://okanberk-dev.github.io/fayans/urun/damar-gece/): Damar Gece, cilalı yüzeyli bir mermer görünümlü porselen karodur. 60×60 cm ölçüsünde üretilir. Zeminde kullanılır.
+- [Beton Gri](https://okanberk-dev.github.io/fayans/urun/beton-gri/): Beton Gri, mat yüzeyli bir beton görünümlü porselen karodur. 80×80 cm ölçüsünde üretilir. Zeminde kullanılır.
+- [Traverten Kum](https://okanberk-dev.github.io/fayans/urun/traverten-kum/): Traverten Kum, mat yüzeyli bir traverten görünümlü porselen karodur. 60×120 cm ölçüsünde üretilir. Duvarda ve zeminde kullanılabilir.
+- [Kireç Sır](https://okanberk-dev.github.io/fayans/urun/kirec-sir/): Kireç Sır, parlak yüzeyli bir duvar seramiğidir. 10×10 ve 15×15 cm ölçülerinde üretilir. Duvarda kullanılır.
+- [Derin Mavi](https://okanberk-dev.github.io/fayans/urun/derin-mavi/): Derin Mavi, parlak yüzeyli bir seramik mozaiktir. 2,5×2,5 cm parçalardan oluşur ve 30×30 cm file hâlinde gelir. Duvarda kullanılır.
+- [Antrasit](https://okanberk-dev.github.io/fayans/urun/antrasit/): Antrasit, mat yüzeyli bir taş görünümlü porselen karodur. 60×120 cm ölçüsünde üretilir. Zeminde kullanılır.
+- [Toprak](https://okanberk-dev.github.io/fayans/urun/toprak/): Toprak, mat yüzeyli bir pişmiş toprak karodur. 20×20 cm ölçüsünde üretilir. Zeminde kullanılır.
+
+## Malzemeler
+
+- [Duvar seramiği](https://okanberk-dev.github.io/fayans/malzeme/duvar-seramigi/): Duvar seramiği, gözenekli gövdeli ve sırlı yüzeyli, iç mekân duvarları için üretilen hafif karodur.
+- [Mermer görünümlü porselen](https://okanberk-dev.github.io/fayans/malzeme/mermer-gorunumlu-porselen/): Mermer görünümlü porselen, doğal mermerin damar desenini porselen karo yüzeyine taşıyan ve mermere göre çok daha az bakım isteyen karodur.
+- [Terrazzo görünümlü porselen](https://okanberk-dev.github.io/fayans/malzeme/terrazzo-gorunumlu-porselen/): Terrazzo görünümlü porselen, taş ve mermer kırıklarının bağlayıcıyla birleştirildiği geleneksel terrazzo (mozaik) zemini andıran porselen karodur.
+- [Beton ve taş görünümlü porselen](https://okanberk-dev.github.io/fayans/malzeme/beton-ve-tas-gorunumlu-porselen/): Beton ve taş görünümlü porselen; brüt beton, traverten ve koyu taş gibi doğal yüzeylerin dokusunu taşıyan, sade ve geniş alanlar için kullanılan porselen karodur.
+- [Desenli karo](https://okanberk-dev.github.io/fayans/malzeme/desenli-karo/): Desenli karo, yüzeyindeki motif yan yana gelen karolarla tamamlanan, çoğunlukla 20×20 cm ölçüsünde üretilen dekoratif karodur.
+- [Mozaik](https://okanberk-dev.github.io/fayans/malzeme/mozaik/): Mozaik, genellikle 1–5 cm kenarlı küçük parçaların file (ağ) arkalı tabakalar hâlinde birleştirildiği kaplama malzemesidir.
+- [Pişmiş toprak](https://okanberk-dev.github.io/fayans/malzeme/pismis-toprak/): Pişmiş toprak (terrakota) karo, kilin pişirilmesiyle elde edilen, sıcak kiremit tonlu ve gözenekli bir zemin karosudur.
+
+## Rehberler
+
+- [Seramik mi porselen mi?](https://okanberk-dev.github.io/fayans/rehber/seramik-mi-porselen-mi/): Zeminde, ıslak alanlarda ve dış mekânda porselen karo; iç mekân duvarlarında, özellikle renkli ve parlak sır istenen yüzeylerde duvar seramiği seçin. İkisini ayıran temel ölçü su emme oranıdır: porselen karoda %0,5 ve altındadır, duvar seramiğinde genellikle %10'un üzerindedir.
+- [Derz rengi nasıl seçilir?](https://okanberk-dev.github.io/fayans/rehber/derz-rengi-nasil-secilir/): Karonun kendisini öne çıkarmak istiyorsanız karoya yakın tonda (ton-sür-ton) derz, döşeme düzenini ve ızgarayı vurgulamak istiyorsanız kontrast derz seçin. Zeminde çok açık derz kiri daha çabuk gösterir. Mutfak tezgah arası ve duş gibi alanlarda leke tutmayan epoksi derz tercih edilebilir.
+- [Banyo için karo seçimi](https://okanberk-dev.github.io/fayans/rehber/banyo-icin-karo-secimi/): Banyo zemininde kaymazlık sınıfı R10 ve üzeri, mat yüzeyli porselen karo; duvarda duvar seramiği ya da porselen karo seçin. Duş zemininde küçük ebatlı karo veya mozaik eğime daha kolay uyar ve fazla derz çizgisi tutunmayı artırır. Hangi karoyu seçerseniz seçin, ıslak alanlarda karonun altına su yalıtımı yapılmalıdır.
+- [Fayans hesaplama](https://okanberk-dev.github.io/fayans/fayans-hesaplama/): Kaç kutu karo gerektiğini bulmak için önce kaplanacak alanı en × boy ile hesaplayın ve kapı, pencere gibi boşlukları çıkarın. Sonra düz döşemede %10, çapraz, balıksırtı ya da desenli döşemede %15 fire ekleyin. Son olarak sonucu bir kutunun kapladığı m²'ye bölün ve yukarı yuvarlayın.
+
+## Kurumsal
+
+- [Hakkımızda](https://okanberk-dev.github.io/fayans/hakkimizda/)
+- [İletişim ve showroom](https://okanberk-dev.github.io/fayans/iletisim/)
+- [Sık sorulan sorular](https://okanberk-dev.github.io/fayans/sss/)
+- [Teslimat](https://okanberk-dev.github.io/fayans/teslimat/)
+- [İade ve değişim](https://okanberk-dev.github.io/fayans/iade-ve-degisim/)

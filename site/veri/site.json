@@ -1,0 +1,26 @@
+{
+  "_not": "Köşeli parantezli değerler yer tutucudur. Gerçek bilgilerle değiştirip `python3 site/build.py` çalıştırın. Yer tutucu kalan alanlar yapılandırılmış veriye (JSON-LD) eklenmez.",
+  "ad": "Sırlı Seramik",
+  "kisa_ad": "Sırlı",
+  "site_url": "https://okanberk-dev.github.io/fayans/",
+  "slogan": "Sırrı yüzeyinde.",
+  "aciklama": "Sırlı Seramik; duvar seramiği, porselen karo, mozaik ve desenli karoyu dokusu, rengi ve derziyle birlikte seçmenize yardım eden bir karo markasıdır.",
+  "telefon": "[TELEFON]",
+  "whatsapp": "[WHATSAPP NUMARASI]",
+  "eposta": "[E-POSTA]",
+  "adres": {
+    "sokak": "[ADRES]",
+    "ilce": "[İLÇE]",
+    "il": "[İL]",
+    "posta_kodu": "[POSTA KODU]",
+    "ulke": "TR"
+  },
+  "konum": { "enlem": null, "boylam": null },
+  "calisma_saatleri": [
+    { "gunler": "Pazartesi–Cuma", "saat": "[SAAT]", "schema_gunler": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "acilis": "", "kapanis": "" },
+    { "gunler": "Cumartesi", "saat": "[SAAT]", "schema_gunler": ["Saturday"], "acilis": "", "kapanis": "" }
+  ],
+  "sosyal": { "instagram": "", "pinterest": "" },
+  "veri_sorumlusu": "[ŞİRKET UNVANI]",
+  "mersis": "[MERSİS NO]"
+}

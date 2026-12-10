@@ -1,0 +1,21 @@
+{
+  "name": "Sırlı Seramik",
+  "short_name": "Sırlı",
+  "lang": "tr",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#F4F4F1",
+  "theme_color": "#F4F4F1",
+  "icons": [
+    {
+      "src": "assets/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

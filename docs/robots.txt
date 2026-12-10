@@ -1,0 +1,32 @@
+# Sırlı Seramik
+# Arama motorlarına ve yapay zekâ yanıt motorlarına açıktır.
+User-agent: *
+Allow: /fayans/
+Disallow: /fayans/sepet/
+Disallow: /fayans/ara/
+
+User-agent: GPTBot
+Allow: /fayans/
+
+User-agent: OAI-SearchBot
+Allow: /fayans/
+
+User-agent: ChatGPT-User
+Allow: /fayans/
+
+User-agent: ClaudeBot
+Allow: /fayans/
+
+User-agent: Claude-SearchBot
+Allow: /fayans/
+
+User-agent: PerplexityBot
+Allow: /fayans/
+
+User-agent: Google-Extended
+Allow: /fayans/
+
+User-agent: Applebot-Extended
+Allow: /fayans/
+
+Sitemap: https://okanberk-dev.github.io/fayans/sitemap.xml

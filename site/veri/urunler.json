@@ -1,0 +1,101 @@
+{
+  "_not": "Örnek ürün verisi. Ad, ebat, kutu içeriği ve açıklamaları gerçek ürünlerinizle değiştirin. fiyat, kalinlik ve kaymazlik boş (null) kaldığında sayfada yer tutucu görünür ve JSON-LD'ye eklenmez. fiyat TL/m² olarak sayı girilirse ürün şemasına teklif (Offer) eklenir. doku_tekrar: doku görseli kaç×kaç karoyu gösteriyorsa (Pergel görseli 2×2 karodur).",
+  "urunler": [
+    {
+      "slug": "kobalt-sir", "ad": "Kobalt Sır", "seri": "Sır", "kategori": "duvar-seramigi",
+      "malzeme": "Seramik", "yuzey": "Parlak", "alan": ["Duvar"], "renk": "Kobalt mavisi", "doku": "kobalt-sir", "yeni": 1,
+      "ebatlar": [{"ebat": "7,5×15", "kutu_adet": 44}, {"ebat": "10×10", "kutu_adet": 50}, {"ebat": "15×15", "kutu_adet": 44}],
+      "varsayilan": "10×10",
+      "aciklama": "Derin İznik mavisinde, el yapımı karoların dalgalı sırrını hatırlatan parlak duvar seramiği. Her karoda tonun hafifçe değişmesi yüzeye derinlik katar; küçük ebadı tezgah arası ve duş nişlerinde ritmik bir derz ızgarası kurar.",
+      "fiyat": null, "kalinlik": null, "kaymazlik": null
+    },
+    {
+      "slug": "zumrut-sir", "ad": "Zümrüt Sır", "seri": "Sır", "kategori": "duvar-seramigi",
+      "malzeme": "Seramik", "yuzey": "Parlak", "alan": ["Duvar"], "renk": "Zümrüt yeşili", "doku": "zumrut-sir", "yeni": 5,
+      "ebatlar": [{"ebat": "7,5×30", "kutu_adet": 44}, {"ebat": "10×10", "kutu_adet": 50}],
+      "varsayilan": "7,5×30",
+      "aciklama": "Koyu yeşil, cam gibi parlak bir sırla kaplı ince uzun duvar seramiği. Dikey döşendiğinde tavanı yüksek gösterir; yatay ve şaşırtmalı döşendiğinde klasik metro karo düzenini yeniden yorumlar.",
+      "fiyat": null, "kalinlik": null, "kaymazlik": null
+    },
+    {
+      "slug": "kirec-sir", "ad": "Kireç Sır", "seri": "Sır", "kategori": "duvar-seramigi",
+      "malzeme": "Seramik", "yuzey": "Parlak", "alan": ["Duvar"], "renk": "Kırık beyaz", "doku": "kirec-sir", "yeni": 9,
+      "ebatlar": [{"ebat": "10×10", "kutu_adet": 50}, {"ebat": "15×15", "kutu_adet": 44}],
+      "varsayilan": "10×10",
+      "aciklama": "Kireç badanayı andıran, kırık beyaz tonlu parlak duvar seramiği. Saf beyazdan daha sıcak durur; renkli bir zemin ya da ahşap dolapla yan yana geldiğinde sakin bir arka plan oluşturur.",
+      "fiyat": null, "kalinlik": null, "kaymazlik": null
+    },
+    {
+      "slug": "damar-beyaz", "ad": "Damar Beyaz", "seri": null, "kategori": "mermer-gorunumlu-porselen",
+      "malzeme": "Porselen", "yuzey": "Mat", "alan": ["Duvar", "Zemin"], "renk": "Beyaz, gri damarlı", "doku": "damar-beyaz", "yeni": 2,
+      "ebatlar": [{"ebat": "60×120", "kutu_adet": 2}],
+      "varsayilan": "60×120",
+      "aciklama": "Beyaz zemin üzerinde gri, akışkan damarlar taşıyan mat porselen karo. 60×120 cm ölçüsü sayesinde az derzle geniş ve kesintisiz bir mermer etkisi verir; mat yüzeyi ışığı yumuşak yansıtır.",
+      "fiyat": null, "kalinlik": null, "kaymazlik": null
+    },
+    {
+      "slug": "damar-gece", "ad": "Damar Gece", "seri": null, "kategori": "mermer-gorunumlu-porselen",
+      "malzeme": "Porselen", "yuzey": "Cilalı", "alan": ["Zemin"], "renk": "Siyah, beyaz damarlı", "doku": "damar-gece", "yeni": 6,
+      "ebatlar": [{"ebat": "60×60", "kutu_adet": 4}],
+      "varsayilan": "60×60",
+      "aciklama": "Siyah zemin üzerinde beyaz damarlarla belirgin bir kontrast kuran cilalı porselen karo. Cilalı yüzey ışığı derinlemesine yansıtır; salon ve giriş gibi kuru zeminlerde güçlü bir etki için uygundur.",
+      "fiyat": null, "kalinlik": null, "kaymazlik": null
+    },
+    {
+      "slug": "micir-acik", "ad": "Mıcır Açık", "seri": null, "kategori": "terrazzo-gorunumlu-porselen",
+      "malzeme": "Porselen", "yuzey": "Mat", "alan": ["Zemin"], "renk": "Açık zemin, çok renkli kırıklar", "doku": "micir", "yeni": 3,
+      "ebatlar": [{"ebat": "40×40", "kutu_adet": 8}],
+      "varsayilan": "40×40",
+      "aciklama": "Açık zemin üzerine siyah, gri, kiremit ve kobalt kırıklar serpilmiş terrazzo görünümlü mat porselen. Renkli kırıklar mekândaki tekstil ve aksesuar renklerini birbirine bağlar.",
+      "fiyat": null, "kalinlik": null, "kaymazlik": null
+    },
+    {
+      "slug": "beton-gri", "ad": "Beton Gri", "seri": null, "kategori": "beton-ve-tas-gorunumlu-porselen",
+      "malzeme": "Porselen", "yuzey": "Mat", "alan": ["Zemin"], "renk": "Orta gri", "doku": "beton", "yeni": 7,
+      "ebatlar": [{"ebat": "80×80", "kutu_adet": 3}],
+      "varsayilan": "80×80",
+      "aciklama": "Brüt betonun hafif bulutlu yüzeyini taşıyan orta gri mat porselen karo. 80×80 cm ölçüsü geniş zeminlerde sakin, sade bir yüzey oluşturur.",
+      "fiyat": null, "kalinlik": null, "kaymazlik": null
+    },
+    {
+      "slug": "antrasit", "ad": "Antrasit", "seri": null, "kategori": "beton-ve-tas-gorunumlu-porselen",
+      "malzeme": "Porselen", "yuzey": "Mat", "alan": ["Zemin"], "renk": "Antrasit", "doku": "antrasit", "yeni": 11,
+      "ebatlar": [{"ebat": "60×120", "kutu_adet": 2}],
+      "varsayilan": "60×120",
+      "aciklama": "Koyu antrasit tonunda, ince taneli taş dokulu mat porselen karo. Açık duvarlarla kontrast kurar; büyük ebadı salon ve ofis zeminlerinde az derzli bir görünüm verir.",
+      "fiyat": null, "kalinlik": null, "kaymazlik": null
+    },
+    {
+      "slug": "traverten-kum", "ad": "Traverten Kum", "seri": null, "kategori": "beton-ve-tas-gorunumlu-porselen",
+      "malzeme": "Porselen", "yuzey": "Mat", "alan": ["Duvar", "Zemin"], "renk": "Kum beji", "doku": "traverten", "yeni": 8,
+      "ebatlar": [{"ebat": "60×120", "kutu_adet": 2}],
+      "varsayilan": "60×120",
+      "aciklama": "Travertenin yatay katmanlarını ve küçük gözeneklerini kum tonunda yansıtan mat porselen karo. Doğal taşın sıcaklığını, doğal travertende gereken dolgu ve emprenye bakımı olmadan sunar.",
+      "fiyat": null, "kalinlik": null, "kaymazlik": null
+    },
+    {
+      "slug": "pergel", "ad": "Pergel", "seri": null, "kategori": "desenli-karo",
+      "malzeme": "Seramik", "yuzey": "Mat", "alan": ["Duvar", "Zemin"], "renk": "Kobalt, siyah, krem", "doku": "pergel", "yeni": 4,
+      "ebatlar": [{"ebat": "20×20", "kutu_adet": 25}],
+      "varsayilan": "20×20", "doku_tekrar": 2,
+      "aciklama": "Kobalt daireler ve siyah eşkenar dörtgenlerden oluşan desenli seramik karo. Dört karo bir araya geldiğinde çeyrek daireler tam daireye dönüşür; mat yüzeyi çimento karo hissi verir.",
+      "fiyat": null, "kalinlik": null, "kaymazlik": null
+    },
+    {
+      "slug": "derin-mavi", "ad": "Derin Mavi", "seri": null, "kategori": "mozaik",
+      "malzeme": "Seramik", "yuzey": "Parlak", "alan": ["Duvar"], "renk": "Kobalt tonları", "doku": "mozaik", "yeni": 10,
+      "ebatlar": [{"ebat": "30×30", "kutu_adet": 11}],
+      "varsayilan": "30×30", "parca": "2,5×2,5",
+      "aciklama": "Kobaltın açık ve koyu tonlarının karıştığı 2,5×2,5 cm parçalardan oluşan parlak seramik mozaik. 30×30 cm file üzerinde gelir; duş nişi, tezgah arası ve kavisli yüzeylerde kolayca şekil alır.",
+      "fiyat": null, "kalinlik": null, "kaymazlik": null
+    },
+    {
+      "slug": "toprak", "ad": "Toprak", "seri": null, "kategori": "pismis-toprak",
+      "malzeme": "Pişmiş toprak", "yuzey": "Mat", "alan": ["Zemin"], "renk": "Kiremit", "doku": "terrakota", "yeni": 12,
+      "ebatlar": [{"ebat": "20×20", "kutu_adet": 25}],
+      "varsayilan": "20×20",
+      "aciklama": "Sıcak kiremit tonunda, hafif bulutlu yüzeyli pişmiş toprak karo. Doğal renk farkları zemine el emeği bir karakter verir; desenli karoyla çerçeve olarak kullanıldığında özellikle güzel durur.",
+      "fiyat": null, "kalinlik": null, "kaymazlik": null
+    }
+  ]
+}
