@@ -9,6 +9,11 @@ python3 site/build.py
 
 Yerelde bakmak için `docs/` klasörünü bir HTTP sunucusuyla açın. Bağlantılar göreli olduğu için alt klasörde de çalışır.
 
+## Yazı tipleri
+
+- **General Sans** (başlık ve metin) ve **IBM Plex Mono** (etiketler) `site/static/fonts/` klasöründen, sitenin kendi sunucusundan yüklenir; Google Fonts ya da başka bir üçüncü taraf kullanılmaz. Lisanslar: `site/static/fonts/LICENSES.md`.
+- Paylaşım görsellerinde de General Sans kullanmak için yazı tipinin TrueType (`.ttf`) sürümü `site/.og-fontlari/` klasörüne konur. Bu klasör herkese açık repoya gönderilmez (`.gitignore`); yoksa görseller Arial ile üretilir.
+
 ## Doldurulacak bilgiler
 
 Köşeli parantezli her değer bir yer tutucudur. Doldurulmayan değerler sayfada görünür ama yapılandırılmış veriye (JSON-LD) eklenmez.

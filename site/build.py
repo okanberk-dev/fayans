@@ -345,9 +345,8 @@ def sayfa(yol, baslik, aciklama, govde, *, konum=None, semalar=None, noindex=Fal
 <link rel="icon" href="{kok}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{kok}assets/apple-touch-icon.png">
 <link rel="manifest" href="{kok}site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="preload" href="{kok}assets/fonts/general-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{kok}assets/fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{kok}assets/sirli.css">
 <script>document.documentElement.className='js'</script>
 <script src="{kok}assets/sirli.js" defer></script>
@@ -431,7 +430,7 @@ def anasayfa():
 
     def govde(kok):
         karolar = "".join(
-            f'<a href="{kok}urun/{s}/" class="doku{" parlak" if URUN[s]["yuzey"] != "Mat" else ""}">{img(kok, URUN[s]["doku"], URUN[s]["ad"] + " " + tur(URUN[s]), "(min-width: 900px) 25vw, 50vw", lazy=i > 2)}<span class="duvar-etiket mono">{e(URUN[s]["ad"])}</span></a>'
+            f'<a href="{kok}urun/{s}/" class="doku{" parlak" if URUN[s]["yuzey"] != "Mat" else ""}">{img(kok, URUN[s]["doku"], URUN[s]["ad"] + " " + tur(URUN[s]), "(min-width: 900px) 25vw, 50vw", lazy=False)}<span class="duvar-etiket mono">{e(URUN[s]["ad"])}</span></a>'
             for i, s in enumerate(duvar))
         kategoriler = "".join(
             f'<li><a href="{kok}malzeme/{k["slug"]}/"><div class="doku">{img(kok, k["doku"], k["ad"] + " örneği")}</div>'
@@ -1039,7 +1038,7 @@ def kurumsal():
 <h2 id="veriler">İşlenen veriler ve amaç</h2>
 <p>Teklif ya da iletişim talebinde bulunduğunuzda paylaştığınız ad soyad, telefon, e-posta ve mesaj içeriği, yalnızca talebinize yanıt vermek amacıyla işlenir. Hukuki sebep: [HUKUKİ SEBEP].</p>
 <h2 id="tarayici">Tarayıcınızda kalan bilgiler</h2>
-<p>Sepetiniz yalnızca tarayıcınızın yerel depolamasında (localStorage) tutulur ve bize gönderilmez. Bu site çerez kullanmaz. Yazı tipleri Google Fonts üzerinden yüklenir; bu sırada tarayıcınız Google sunucularına bağlanır.</p>
+<p>Sepetiniz yalnızca tarayıcınızın yerel depolamasında (localStorage) tutulur ve bize gönderilmez. Bu site çerez kullanmaz. Yazı tipleri ve diğer tüm dosyalar bu sitenin kendi sunucusundan yüklenir; sayfalar üçüncü taraf hizmetlere bağlanmaz.</p>
 <h2 id="aktarim">Aktarım</h2>
 <p>[AKTARIM BİLGİSİ]</p>
 <h2 id="haklar">Haklarınız</h2>
@@ -1203,6 +1202,16 @@ def magick(*args):
     subprocess.run(["magick", *map(str, args)], check=True, capture_output=True)
 
 
+# Paylaşım görsellerinde General Sans: ImageMagick WOFF2 okumadığı için TrueType sürümü gerekir.
+# Bu dosyalar herkese açık repoya konmaz (.gitignore); yoksa Arial kullanılır.
+OG_FONT = SITE / ".og-fontlari"
+
+
+def og_font(agirlik):
+    yol = OG_FONT / f"general-sans-{agirlik}.ttf"
+    return str(yol) if yol.exists() else ("Arial-Bold" if agirlik == 500 else "Arial")
+
+
 def gorselleri_uret(zorla=False):
     hedef = CIKTI / "assets"
     (hedef / "doku").mkdir(parents=True, exist_ok=True)
@@ -1230,10 +1239,10 @@ def gorselleri_uret(zorla=False):
             argv += ["(", DOKULAR / f"{d}.jpg", "-resize", "306x306^", "-gravity", "center", "-extent", "306x306", ")", "-gravity", "northwest", "-geometry", f"+{x}+{y}", "-composite"]
         argv += ["-fill", "#121417", "-draw", "rectangle 64,64 85,85", "-draw", "rectangle 64,88 85,109", "-draw", "rectangle 88,88 109,109",
                  "-fill", "#2140B0", "-draw", "rectangle 88,64 109,85",
-                 "-fill", "#121417", "-font", "Arial-Bold", "-pointsize", "34", "-annotate", "+126+100", AYAR["kisa_ad"],
-                 "(", "-size", "470x260", "-background", "none", "-fill", "#121417", "-font", "Arial-Bold", "-pointsize", "58" if len(baslik) < 16 else "50",
+                 "-fill", "#121417", "-font", og_font(500), "-pointsize", "36", "-annotate", "+124+100", AYAR["kisa_ad"],
+                 "(", "-size", "470x260", "-background", "none", "-fill", "#121417", "-font", og_font(500), "-kerning", "-1.5", "-pointsize", "62" if len(baslik) < 16 else "54",
                  "-gravity", "southwest", f"caption:{baslik}", ")", "-gravity", "northwest", "-geometry", "+64+170", "-composite",
-                 "(", "-size", "480x80", "-background", "none", "-fill", "#5A5F66", "-font", "Arial", "-pointsize", "25",
+                 "(", "-size", "480x80", "-background", "none", "-fill", "#5A5F66", "-font", og_font(400), "-pointsize", "26",
                  f"caption:{alt}", ")", "-gravity", "northwest", "-geometry", "+64+448", "-composite",
                  "-fill", "#2140B0", "-draw", "rectangle 64,520 164,526", "-strip", "-quality", "84", "-sampling-factor", "4:2:0", cikti]
         magick(*argv)
@@ -1269,6 +1278,9 @@ def main():
     gorselleri_uret(a.gorseller)
     shutil.copy(SITE / "static" / "css" / "sirli.css", CIKTI / "assets" / "sirli.css")
     shutil.copy(SITE / "static" / "js" / "sirli.js", CIKTI / "assets" / "sirli.js")
+    if (CIKTI / "assets" / "fonts").exists():
+        shutil.rmtree(CIKTI / "assets" / "fonts")
+    shutil.copytree(SITE / "static" / "fonts", CIKTI / "assets" / "fonts")
 
     anasayfa()
     koleksiyonlar()
