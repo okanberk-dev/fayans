@@ -121,8 +121,10 @@ def ek_soru_sayfasi(sorular):
     return f
 
 
-def urun_ozet(u):
-    return {"@type": "Product", "@id": mutlak(f"urun/{u['slug']}/#urun"), "name": f"{u['ad']} {tur_ad(u)}", "url": mutlak(f"urun/{u['slug']}/"), "image": mutlak(gorsel_url("kart", u["slug"]))}
+def urun_bag(slug):
+    """Başka sayfadaki bir ürüne bağ. Tür yazılmaz: fiyatsız ikinci bir Product, Search Console'da eksik ürün sayılır."""
+    u = URUN[slug]
+    return {"@id": mutlak(f"urun/{slug}/#urun"), "name": f"{u['ad']} {tur_ad(u)}", "url": mutlak(f"urun/{slug}/")}
 
 
 def ek_urun(u):
@@ -150,7 +152,7 @@ def ek_urun(u):
                            "seller": {"@id": mutlak("#org")}}
         esler = I.URUN_EK.get(u["slug"], {}).get("esler", [])
         if esler:
-            p["isRelatedTo"] = [urun_ozet(URUN[x]) for x, _ in esler if x in URUN]
+            p["isRelatedTo"] = [urun_bag(x) for x, _ in esler if x in URUN]
         s["mainEntity"] = {"@id": url + "#urun"}
         d.append(p)
     return f
@@ -209,5 +211,5 @@ def ek_mekanlar(url, s, d, t, k):
     d.append({"@type": "ItemList", "@id": url + "#liste", "name": "Karo kombinasyonları", "numberOfItems": len(I.MEKANLAR), "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "item": {"@type": "ImageObject", "@id": f"{url}#{m['slug']}", "name": m["baslik"], "caption": m["alt"], "description": m["metin"],
                                                           "contentUrl": mutlak(gorsel_url("mekan", m["slug"], 1600)), "url": f"{url}#{m['slug']}",
-                                                          "about": [{"@id": mutlak(f"urun/{x}/#urun")} for x in m["urunler"]]}}
+                                                          "about": [urun_bag(x) for x in m["urunler"]]}}
         for i, m in enumerate(I.MEKANLAR)]})
