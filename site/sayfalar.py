@@ -113,7 +113,7 @@ def oda_bileseni(kok, tam=False):
     return f'''<div class="oda{" oda-tam" if tam else ""}" data-oda>
   <div class="oda-gorus">
     <div class="oda-sahne" data-oda-sahne>{resim(kok, "odada", I.ODA_ILK, oda_alt(I.ODA_ILK), "(min-width: 1100px) 72vw, 160vw" if tam else "(min-width: 768px) 100vw, 160vw", oncelik=tam)}<canvas aria-hidden="true" hidden></canvas></div>
-    <div class="oda-isik" role="group" aria-label="Odanın ışığı"><button type="button" data-isik-git="0">Gündüz</button><input type="range" min="0" max="100" step="1" value="0" aria-label="Gündüzden akşama" data-isik autocomplete="off"><button type="button" data-isik-git="1">Akşam</button><button type="button" data-oda-yakin>Yakınlaş</button></div>
+    <div class="oda-isik" role="group" aria-label="Odanın ışığı"><button type="button" data-isik-git="0">Gündüz</button><input type="range" min="0" max="100" step="1" value="0" aria-label="Gündüzden akşama" aria-valuetext="Gündüz" data-isik autocomplete="off"><button type="button" data-isik-git="1">Akşam</button><button type="button" data-oda-yakin>Yakınlaş</button></div>
   </div>
   <form class="oda-ayar" data-oda-ayar autocomplete="off">
     <div class="oda-yuzey" role="group" aria-label="Karosu değişecek yüzey">
@@ -474,7 +474,7 @@ def urun_sayfalari():
     <div class="ayarlar" data-ayarlar>
       <fieldset><legend>Derz rengi</legend><div>{derzler}</div></fieldset>
       <fieldset{" hidden" if len(on["desenler"][u["varsayilan"]]) < 2 else ""}><legend>Döşeme</legend><div data-desenler>{desen_sec}</div></fieldset>
-      <label class="kaydir">Derz genişliği <output data-mm>{derz_mm} mm</output><input type="range" min="1.5" max="8" step="0.5" value="{on["derz"] * 10:g}" data-derz-mm autocomplete="off"></label>
+      <label class="kaydir">Derz genişliği <span data-mm aria-hidden="true">{derz_mm} mm</span><input type="range" aria-valuetext="{derz_mm} mm" min="1.5" max="8" step="0.5" value="{on["derz"] * 10:g}" data-derz-mm autocomplete="off"></label>
       <fieldset><legend>Uzaklık</legend><div><button type="button" data-uzak="1" aria-pressed="true">Yakın</button><button type="button" data-uzak="2.2" aria-pressed="false">Geniş</button></div></fieldset>
     </div>
     {js_veri("onizleme-veri", on)}

@@ -282,7 +282,7 @@
     renkler.forEach(function (b) { b.addEventListener('click', function () { d.derzRenk = b.dataset.derz; bas(renkler, b); degis(); }); });
     var uzaklar = $$('[data-uzak]', on);
     uzaklar.forEach(function (b) { b.addEventListener('click', function () { d.uzak = +b.dataset.uzak; bas(uzaklar, b); degis(); }); });
-    var mmYaz = function () { yaz($('[data-mm]', on), KISA.format(d.mm) + ' mm'); };
+    var mmYaz = function () { var t = KISA.format(d.mm) + ' mm'; yaz($('[data-mm]', on), t); mmGir.setAttribute('aria-valuetext', t); };
     mmGir.addEventListener('input', function () { d.mm = +mmGir.value; mmYaz(); degis(); });
     document.addEventListener('sirli:ebat', function (e) { d.ebat = e.detail; desenKur(); degis(); });
     // Ekran kartı varsa ışık hemen canlanır; yoksa ilk ayar değişene kadar sabit görsel durur

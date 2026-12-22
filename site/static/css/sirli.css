@@ -377,7 +377,7 @@ select { appearance: none; padding-right: 40px; background: url("data:image/svg+
 .ayarlar { display: flex; flex-wrap: wrap; gap: 16px clamp(20px, 2.6vw, 40px); padding: 18px 0 0 var(--yan); }
 .ayarlar.kapali { visibility: hidden; }
 .ayarlar fieldset button { min-height: 40px; padding: 0 12px; font-size: .9375rem; }
-.kaydir output { color: var(--is); font-variant-numeric: tabular-nums; }
+.kaydir span { color: var(--is); font-variant-numeric: tabular-nums; }
 input[type="range"] { display: block; width: 168px; min-height: 40px; margin-top: 8px; padding: 0; border: 0; background: none; accent-color: var(--kobalt); cursor: pointer; }
 .urun-bilgi { grid-area: bilgi; max-width: 620px; }
 .urun-ust > h1 { grid-area: ad; padding-top: clamp(8px, 2vw, 32px); font-size: clamp(2.5rem, 1.4rem + 3.2vw, 4.25rem); }

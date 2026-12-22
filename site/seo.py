@@ -140,7 +140,7 @@ def llms(dizinli):
     s += ["", "## Kurumsal", "", f"- [Karo kombinasyonları]({mutlak('ilham/')}): Mutfak, banyo, giriş ve salon için dört örnek mekân.", f"- [Hakkımızda]({mutlak('hakkimizda/')})",
           f"- [İletişim]({mutlak('iletisim/')}): Fiyat teklifi, numune ve uygulama soruları."]
     s += ["", "## Optional", "", f"- [Sık sorulan sorular]({mutlak('sss/')})"]
-    s += [f"- [{ad}]({mutlak(y)})" for ad, y in (("Teslimat", "teslimat/"), ("İade ve değişim", "iade-ve-degisim/")) if y in acik]
+    s += [f"- [{ad}]({mutlak(y)})" for ad, y in (("Teslimat", "teslimat/"), ("İade ve değişim", "iade-ve-degisim/"), ("KVKK aydınlatma metni", "kvkk/")) if y in acik]
     (CIKTI / "llms.txt").write_text("\n".join(s) + "\n", encoding="utf-8")
 
     kok = AYAR["site_url"]

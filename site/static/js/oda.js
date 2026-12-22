@@ -19,7 +19,7 @@
     'if(uGecis<1.){vec2 o=(p-R*q-uTum.xy)/uTum.zw;if(uGecis*1.22<dot(clamp(o,0.,1.),vec2(.76,.24))+r2*.2)discard;}',
     'float kn=.5*uCm;mat2 M=mat2(.8,.6,-.6,.8);',
     'float kr=min(.12,min(yari.x,yari.y)*.12);vec2 e=abs(q)-yari+kr;float me=length(max(e,0.))+min(max(e.x,e.y),0.)-kr;',
-    'float icte=smoothstep(kn,-kn,me),en=min(yari.x,yari.y);',
+    'float icte=1.-smoothstep(-kn,kn,me),en=min(yari.x,yari.y);',
     'if(uKat>.5){',
     'vec2 nn=(ras-.5)*2.*uOyna;',
     'if(uDalga>0.){vec2 w=q+ras*61.;nn+=(q/yari.x*vec2(1.,yari.x/yari.y))*(.018+.075*r2*r2)*uDalga;',
@@ -89,7 +89,7 @@
     var gl = tuval.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
     if (!gl || gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS) < 9) return null;
     var yavas = Y.yavas(), kendi = { yavas: yavas }, kayip = false, bekliyor = 0, enCokPx = yavas ? 6e5 : 2.6e6, dokular = {}, P1, P2, K = {};
-    var LG = 2048, LY = 1024, ek = gl.getExtension('EXT_texture_filter_anisotropic');
+    var LG = Math.min(screen.width, screen.height) < 600 ? 1024 : 2048, LY = 1024, ek = gl.getExtension('EXT_texture_filter_anisotropic');
     var S = { duvar: {}, zemin: {} }, kadraj = { z: 1, x: .5, y: .5 }, gece = 0, goz = [0, 0];
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -330,14 +330,18 @@
     listeler.forEach(function (l) { l.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; d.yuzey = l.dataset.karolar; d[d.yuzey] = { u: b.dataset.karo }; yenile(); }); });
     derzler.forEach(function (b) { b.addEventListener('click', function () { d[d.yuzey].derz = b.dataset.derz; yenile(); }); });
     if (desenKok) desenKok.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { d[d.yuzey].desen = b.dataset.desen; yenile(); } });
+    function isikYaz(v) { // çubuk ve ekran okuyucunun okuyacağı karşılığı
+      if (v !== undefined) isik.value = v;
+      v = +isik.value; isik.setAttribute('aria-valuetext', v < 4 ? 'Gündüz' : v > 96 ? 'Akşam' : 'Yüzde ' + Math.round(v) + ' akşam');
+    }
     if (isik) {
-      isik.value = d.gece * 100;
-      isik.addEventListener('input', function () { d.gece = isik.value / 100; ac().then(function () { oda.isik(d.gece); }, bos); });
+      isikYaz(d.gece * 100);
+      isik.addEventListener('input', function () { isikYaz(); d.gece = isik.value / 100; ac().then(function () { oda.isik(d.gece); }, bos); });
       isik.addEventListener('change', ozet);
       $$('[data-isik-git]', gorus).forEach(function (b) { b.addEventListener('click', function () {
         d.gece = +b.dataset.isikGit; var a = +isik.value, t0 = performance.now(), ms = 2200;
         ac().then(function () { oda.isik(d.gece, ms); }, bos); ozet();
-        (function kay(t) { var g = DURGUN || (oda && oda.yavas) ? 1 : Math.min(1, Math.max(0, (t - t0) / ms)); isik.value = kar(a, d.gece * 100, g * g * (3 - 2 * g)); if (g < 1) requestAnimationFrame(kay); })(t0);
+        (function kay(t) { var g = DURGUN || (oda && oda.yavas) ? 1 : Math.min(1, Math.max(0, (t - t0) / ms)); isikYaz(kar(a, d.gece * 100, g * g * (3 - 2 * g))); if (g < 1) requestAnimationFrame(kay); })(t0);
       }); });
     }
 
@@ -381,7 +385,7 @@
     var kopya = el('[data-oda-kopyala]'), indir = el('[data-oda-indir]');
     if (kopya) kopya.addEventListener('click', function () {
       ozet(); var eski = kopya.textContent, son = function (t) { kopya.textContent = t; setTimeout(function () { kopya.textContent = eski; }, 2200); };
-      navigator.clipboard.writeText(location.href).then(function () { son('Kopyalandı'); }, function () { son('Adres çubuğundan kopyalayın'); });
+      (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(function () { son('Kopyalandı'); }, function () { son('Adres çubuğundan kopyalayın'); });
     });
     if (indir) indir.addEventListener('click', function () {
       ac().then(function () { oda.kaydet(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'sirli-oda-' + d.duvar.u + '-' + d.zemin.u + '.jpg'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }); }, bos);
@@ -390,7 +394,7 @@
     // Sayfadaki "aynı oda, on iki karo" bağlantıları ve elle değişen adres odaya yüklenir
     if (tam) window.addEventListener('hashchange', function () {
       if (!adresten()) return;
-      paneli(); ozet(); isik.value = d.gece * 100; kutu.scrollIntoView({ block: 'start', behavior: DURGUN ? 'auto' : 'smooth' });
+      paneli(); ozet(); isikYaz(d.gece * 100); kutu.scrollIntoView({ block: 'start', behavior: DURGUN ? 'auto' : 'smooth' });
       ac().then(function () { oda.isik(d.gece); return Promise.all([oda.dose('duvar', karo('duvar')), oda.dose('zemin', karo('zemin'))]); }, bos);
     });
 

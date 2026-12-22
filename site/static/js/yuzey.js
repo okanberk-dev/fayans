@@ -54,7 +54,7 @@
     'uniform sampler2D uDoku,uDoku2,uYazi;',
 
     // kayıtlı pencerenin yansıması
-    'float pencere(vec2 u,float y){vec2 a=abs(u);float d=smoothstep(1.+y,1.-y,a.x)*smoothstep(1.+y,1.-y,a.y);',
+    'float pencere(vec2 u,float y){vec2 a=abs(u);float d=(1.-smoothstep(1.-y,1.+y,a.x))*(1.-smoothstep(1.-y,1.+y,a.y));',
     'float ka=smoothstep(0.,.03+y*.5,a.x-.012)*smoothstep(0.,.03+y*.5,abs(a.y-.334)-.010);',
     'return d*mix(ka,1.,clamp(y*3.,0.,.7));}',
 
@@ -64,7 +64,7 @@
     'float kn=.5*uCm;mat2 M=mat2(.8,.6,-.6,.8);',
     // karo kenarı: hafif yuvarlak köşe
     'float kr=min(.12,min(yari.x,yari.y)*.12);vec2 e=abs(q)-yari+kr;float me=length(max(e,0.))+min(max(e.x,e.y),0.)-kr;',
-    'float icte=smoothstep(kn,-kn,me);',
+    'float icte=1.-smoothstep(-kn,kn,me);',
     // normal: karonun duruşu + sırın dalgası + kenar kırığı
     'vec2 nn=(ras-.5)*2.*uOyna;float en=min(yari.x,yari.y);',
     'if(uDalga>0.){vec2 w=q+ras*61.;nn+=(q/yari.x*vec2(1.,yari.x/yari.y))*(.018+.075*r2*r2)*uDalga;',
