@@ -73,6 +73,12 @@
     window.addEventListener('pageshow', function () { menuAyarla(false); });
   }
 
+  /* ——— Yana kayan alanlar: devamı olan kenar solar ——— */
+  $$('.tablo-kutu, .oda-karolar').forEach(function (k) {
+    var bak = function () { k.classList.toggle('oncesi', k.scrollLeft > 4); k.classList.toggle('devam', k.scrollWidth - k.clientWidth - k.scrollLeft > 4); };
+    k.addEventListener('scroll', bak, { passive: true }); new ResizeObserver(bak).observe(k);
+  });
+
   /* ——— Anasayfa: sırlı duvar ——— */
   var kahraman = $('[data-kahraman]');
   if (kahraman && !(navigator.connection && navigator.connection.saveData)) bostayken(function () { yuzeyYukle().then(duvarKur).catch(function () {}); });

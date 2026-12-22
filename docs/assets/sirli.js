@@ -62,6 +62,10 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && do
 window.matchMedia('(min-width: 1000px)').addEventListener('change', function (m) { if (m.matches) menuAyarla(false); });
 window.addEventListener('pageshow', function () { menuAyarla(false); });
 }
+$$('.tablo-kutu, .oda-karolar').forEach(function (k) {
+var bak = function () { k.classList.toggle('oncesi', k.scrollLeft > 4); k.classList.toggle('devam', k.scrollWidth - k.clientWidth - k.scrollLeft > 4); };
+k.addEventListener('scroll', bak, { passive: true }); new ResizeObserver(bak).observe(k);
+});
 var kahraman = $('[data-kahraman]');
 if (kahraman && !(navigator.connection && navigator.connection.saveData)) bostayken(function () { yuzeyYukle().then(duvarKur).catch(function () {}); });
 var SIR = { // sırın kendi huyu: parçadan parçaya ton farkı, ışık gücü, altındaki yazının rengi

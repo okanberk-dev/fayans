@@ -720,7 +720,7 @@ def mekanlar():
     def govde(kok):
         p = []
         for i, m in enumerate(I.MEKANLAR):
-            isaret = "".join(f'<li style="left:{x}%;top:{y}%"><a href="{kok}urun/{s}/">{e(URUN[s]["ad"])}</a></li>' for s, (x, y) in m["isaret"].items())
+            isaret = "".join(f'<li style="--x:{x}%;--y:{y}%"><a href="{kok}urun/{s}/">{e(URUN[s]["ad"])}</a></li>' for s, (x, y) in m["isaret"].items())
             karolar = "".join(f'<li><a href="{kok}urun/{s}/">{resim(kok, "kart", s, "", "84px")}<span><strong>{e(URUN[s]["ad"])}</strong>{e(URUN[s]["varsayilan"])} cm {e(tur_ad(URUN[s]))}</span></a></li>' for s in m["urunler"])
             odada = f'<li><a class="bag" href="{kok}odada-dene/#duvar={m["odada"][0]}&amp;zemin={m["odada"][1]}">Bu eşi odada deneyin</a></li>' if "odada" in m else ""
             p.append(f'''<section class="mekan" id="{m["slug"]}" aria-labelledby="{m["slug"]}-baslik">
