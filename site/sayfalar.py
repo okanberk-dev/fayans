@@ -11,7 +11,7 @@ from ortak import (AYAR, DERZ_RENK, GORSEL, KATEGORI, REHBER, URUN, URUNLER, adr
                    ek_dan, eposta_bag, fire_orani, gorsel_url, icindekiler, karo_renk, kisa_bilgi, kisalt, kosul, kunye_html, kutu_m2, m2_tr, resim, sayfa, sayi_kisa, sayi_tr,
                    sirali_urunler, sorular_dolu, sss_html, srcset, tablo, telefon_bag, tur, tur_ad, urun_kart, whatsapp_url)
 
-ANA = ("Anasayfa", "")
+ANA = ("Ana sayfa", "")
 
 
 def js_veri(kimlik, veri):
@@ -243,7 +243,7 @@ def anasayfa():
     sayfa("", baslik="Sırlı Seramik: fayans, porselen karo ve mozaik modelleri", marka=False,
           aciklama="Duvar seramiği (fayans), porselen karo, mozaik ve desenli karoyu döşenmiş hâliyle görün. Derz rengini deneyin, kaç kutu gerektiğini hesaplayın.",
           govde=govde, sema=S.ek_sss(sorular), ana_gorsel=("mekan", "mutfak", mekan_alt("mutfak")), sinif="ana",
-          ara={"t": "Sayfa", "k": "anasayfa seramik porselen mozaik fayans karo"})
+          ara={"t": "Sayfa", "k": "ana sayfa anasayfa seramik porselen mozaik fayans karo"})
 
 
 def mekan_alt(slug):
@@ -922,7 +922,7 @@ def arama_ve_404():
 <div class="eksik">
   <div class="eksik-duvar">{resim(kok, "mekan", "eksik", "", "100vw", oncelik=True)}</div>
   <div class="kap"><h1>Bu karo eksik</h1><p class="giris">Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.</p>
-  <p class="eylem"><a class="dugme" href="{kok}koleksiyonlar/">Ürünleri gör</a><a class="bag" href="{kok}ara/">Sitede ara</a><a class="bag" href="{kok}">Anasayfa</a></p></div>
+  <p class="eylem"><a class="dugme" href="{kok}koleksiyonlar/">Ürünleri gör</a><a class="bag" href="{kok}ara/">Sitede ara</a><a class="bag" href="{kok}">Ana sayfa</a></p></div>
 </div>'''
     sayfa("404.html", baslik="Sayfa bulunamadı", aciklama="Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir. Ürünlere dönün ya da sitede arayın.", govde=bulunamadi, noindex=True)
 

@@ -251,7 +251,7 @@ REHBERLER = [
         "ilgili": ["kobalt-sir", "damar-beyaz", "beton-gri", "traverten-kum"],
         "govde": """
 <h2 id="su-emme">Temel fark: su emme oranı</h2>
-<p>Seramik karolar kil, kuvars ve feldspatın şekillendirilip pişirilmesiyle üretilir. Hammadde karışımı ve pişirme sıcaklığı değiştikçe karonun gövdesi yoğunlaşır ve içine aldığı su azalır. Uluslararası sınıflandırma (EN 14411 ve ISO 13006) karoları bu yüzden önce su emme oranına göre gruplar.</p>
+<p>Seramik karolar kil, kuvars ve feldspatın şekillendirilip pişirilmesiyle üretilir. Ham madde karışımı ve pişirme sıcaklığı değiştikçe karonun gövdesi yoğunlaşır ve içine aldığı su azalır. Uluslararası sınıflandırma (EN 14411 ve ISO 13006) karoları bu yüzden önce su emme oranına göre gruplar.</p>
 <div class="tablo-kutu"><table>
 <caption class="gizli">Kuru preslenmiş karoların su emme gruplarına göre sınıflandırılması</caption>
 <thead><tr><th scope="col">Grup</th><th scope="col">Su emme (E)</th><th scope="col">Yaygın adı ve tipik kullanım</th></tr></thead>

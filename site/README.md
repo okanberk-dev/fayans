@@ -45,7 +45,7 @@ Köşeli parantezli değerler yer tutucudur. Boş kalan bilgi ziyaretçiye göst
 
 Canlı çizimler (WebGL) yalnızca gerektiğinde yüklenir. WebGL ya da JavaScript yoksa aynı yerde sabit görsel durur.
 
-- `static/js/yuzey.js`: anasayfadaki sırlı duvar, ürün sayfasındaki derz ve döşeme önizleyicisi. Telefonda ekran eğildikçe ışık yer değiştirir.
+- `static/js/yuzey.js`: ana sayfadaki sırlı duvar, ürün sayfasındaki derz ve döşeme önizleyicisi. Telefonda ekran eğildikçe ışık yer değiştirir.
 - `static/js/oda.js`: "Karoyu odada deneyin" odası. Duvarın ve zeminin karosu, derzi, döşemesi ve gündüz–akşam ışığı değişir. Seçim adresin `#` bölümünde durur, bu yüzden bağlantı paylaşılabilir ve arama motorları tek bir sayfa görür. Hangi ürünün hangisiyle eşleştiği `icerik.py` içindeki `ODADA` listesindedir.
 
 ## Görseller
@@ -58,7 +58,7 @@ Canlı çizimler (WebGL) yalnızca gerektiğinde yüklenir. WebGL ya da JavaScri
 | `gorseller/kart`, `yuzey`, `mekan` | Döşenmiş karo, yakın çekim, odalar | `gorsel/render.py` (Blender) |
 | `gorseller/oda` | Canlı odanın ışık katmanları: gündüz, lamba, yansıma, maske | `gorsel/render.py oda` (Blender) |
 | `gorseller/odada` | Aynı odada her karonun sabit görseli | `gorsel/odada.js` |
-| `gorseller/duvar` | Anasayfa duvarının sabit hâli | `gorsel/duvar.js` |
+| `gorseller/duvar` | Ana sayfa duvarının sabit hâli | `gorsel/duvar.js` |
 | `docs/assets/og` | Paylaşım görselleri, 1200×630 | `gorsel/paylasim.js` |
 
 **Gerçek fotoğraf eklemek için** `gorseller/kart/<ürün>.jpg` (kare, en az 1080 px) ya da `gorseller/yuzey/<ürün>.jpg` (yatay, en az 1600 px) dosyasını değiştirip siteyi üretin. Bu adım Pillow ister: `pip install pillow`. Sonra `node site/gorsel/paylasim.js` ile paylaşım görsellerini yenileyin; bu da Playwright ister. Hangi görselin eskidiğini `build.py` söyler.

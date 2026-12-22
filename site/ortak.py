@@ -118,6 +118,7 @@ def duz_metin(h):
 _BIRIM = re.compile(r"(?<=\d) (?=(?:m²|cm|mm|kg|m|TL)(?![^\W_]))")
 _ARALIK = re.compile(r"\d+(?:,\d+)?–\d+(?:,\d+)?\u00a0(?:mm|cm|m²|kg|m)(?![^\W_])")
 _KESME = re.compile(r"(?<=[^\W_])(?:'|&#x27;)(?=[^\W_])")
+_YANYANA = re.compile(r"(<(script|style|svg|textarea|select)\b.*?</\2>)|(</(?:a|button|strong|span|small)>)(?=<(?:a|button|strong|span|small)\b)", re.S)
 _TIRNAK = re.compile(r'(?:"|&quot;)(?=\S)([^"&<>]{1,90}?)(?<=\S)(?:"|&quot;)')
 
 
@@ -127,7 +128,8 @@ def kesme(metin):
 
 
 def tipografi(h):
-    """Kesme işaretlerini ve tırnakları kıvırır, sayıyı biriminden ayırmaz, "2–3 mm" satır sonunda bölünmez. Betiklere dokunmaz."""
+    """Kesme işaretlerini ve tırnakları kıvırır, sayıyı biriminden ayırmaz, "2–3 mm" satır sonunda bölünmez. Betiklere dokunmaz.
+    Yan yana ögelerin arasına boşluk koyar: metni düz okuyan tarayıcılar "ulaşınNumune" diye birleştirmesin."""
     def duzelt(m):
         if m[1]:
             return m[1]
@@ -135,6 +137,7 @@ def tipografi(h):
             return kesme(m[2])
         return _BIRIM.sub("\u00a0", _TIRNAK.sub(r"“\1”", kesme(m[3])))
     h = re.sub(r"(<(?:script|style)\b.*?</(?:script|style)>)|(<[^>]+>)|([^<]+)", duzelt, h, flags=re.S)
+    h = _YANYANA.sub(lambda m: m[1] or m[3] + " ", h)
     return re.sub(r"(<(script|style|title|option|textarea|svg)\b.*?</\2>|<[^>]+>)|([^<]+)",
                   lambda m: m[1] or _ARALIK.sub(r'<span class="bolunmez">\g<0></span>', m[3]), h, flags=re.S)
 
@@ -319,7 +322,7 @@ ARA_IKON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><
 
 
 def logo_html(kok):
-    return (f'<a class="logo" href="{kok}" aria-label="{e(AYAR["ad"])} anasayfa">'
+    return (f'<a class="logo" href="{kok}" aria-label="{e(AYAR["ad"])} ana sayfa">'
             '<svg class="logo-isaret" viewBox="0 0 41 41" aria-hidden="true"><path d="M0 0h19v19H0zM0 22h19v19H0zM22 22h19v19H22z"/><path class="mavi" d="M22 0h19v19H22z"/></svg>'
             f'<span>{e(AYAR["kisa_ad"])}</span></a>')
 
