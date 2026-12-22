@@ -52,7 +52,7 @@ def malzemeler(kok):
     p = []
     for k in I.KATEGORILER:
         adlar = ", ".join(u["ad"] for u in sirali_urunler() if u["kategori"] == k["slug"])
-        p.append(f'<li><a href="{kok}malzeme/{k["slug"]}/">{resim(kok, "yuzey", MALZEME_GORSEL[k["slug"]], "", "(min-width: 900px) 36vw, 70vw")}{levha(k["ad"], adlar)}</a></li>')
+        p.append(f'<li><a href="{kok}malzeme/{k["slug"]}/">{resim(kok, "yuzey", MALZEME_GORSEL[k["slug"]], "", "(min-width: 900px) 22vw, 44vw", kutu=.8)}{levha(k["ad"], adlar)}</a></li>')
     r = REHBER["seramik-mi-porselen-mi"]
     p.append(f'<li class="soru"><a href="{kok}rehber/{r["slug"]}/"><span>Kararsız mısınız?</span><strong>{e(r["kisa_baslik"])}</strong></a></li>')
     return f'<ul class="galeri malzemeler">{"".join(p)}</ul>'
@@ -64,9 +64,14 @@ def kutu_secenekleri(secili=("kobalt-sir", "10×10")):
         for u in sirali_urunler() for x in u["ebatlar"])
 
 
+# İki ve üç ürünlük listelerde kart daha geniştir (sirli.css, .az-2 ve .az-3)
+KART_BOY = {2: {"sizes": "(min-width: 1120px) 504px, 47vw"}, 3: {"sizes": "(min-width: 640px) 30vw, 48vw"}}
+
+
 def rehber_kartlari(kok, rehberler):
+    boy = "(min-width: 640px) 31vw, 100vw" if len(rehberler) == 3 else "(min-width: 900px) 31vw, (min-width: 640px) 46vw, 100vw"
     return "".join(
-        f'<li><a href="{kok}rehber/{r["slug"]}/">{resim(kok, *r["gorsel"][:2], "", "(min-width: 900px) 33vw, 100vw")}<h3>{e(r["kisa_baslik"])}</h3></a><p>{e(r["aciklama"])}</p></li>'
+        f'<li><a href="{kok}rehber/{r["slug"]}/">{resim(kok, *r["gorsel"][:2], "", boy, kutu=1.6)}<h3>{e(r["kisa_baslik"])}</h3></a><p>{e(r["aciklama"])}</p></li>'
         for r in rehberler)
 
 
@@ -93,6 +98,10 @@ def oda_alt(slug):
     return f"Duvarı {d['ad']}, zemini {z['ad']} karoyla döşenmiş, küvetli ve pencereli banyo" if d is not z else f"Duvarı ve zemini {d['ad']} karoyla döşenmiş, küvetli ve pencereli banyo"
 
 
+# Araç sayfasındaki odanın görsel boyu: sahnenin yüksekliği ekrana bağlıdır (sirli.css, .oda-tam .oda-sahne), görsel 1,6 oranındadır
+ODA_BOY = "(min-width: 1100px) max(72vw, 160vh - 218px), max(100vw, 74vh)"
+
+
 def oda_bileseni(kok, tam=False):
     """Canlı oda ve seçicileri. tam=False → anasayfadaki sade hâli (derz ve döşeme yok)."""
     duvar, zemin = I.ODADA[I.ODA_ILK]
@@ -112,7 +121,7 @@ def oda_bileseni(kok, tam=False):
     <p class="eylem oda-eylem"><a class="dugme" href="{kok}iletisim/#form" data-oda-ulas="teklif">Bu seçimle teklif isteyin</a><button type="button" class="bag" data-oda-kopyala>Bağlantıyı kopyala</button><button type="button" class="bag" data-oda-indir>Görseli indir</button></p>'''
     return f'''<div class="oda{" oda-tam" if tam else ""}" data-oda>
   <div class="oda-gorus">
-    <div class="oda-sahne" data-oda-sahne>{resim(kok, "odada", I.ODA_ILK, oda_alt(I.ODA_ILK), "(min-width: 1100px) 72vw, 160vw" if tam else "(min-width: 768px) 100vw, 160vw", oncelik=tam)}<canvas aria-hidden="true" hidden></canvas></div>
+    <div class="oda-sahne" data-oda-sahne>{resim(kok, "odada", I.ODA_ILK, oda_alt(I.ODA_ILK), ODA_BOY if tam else "(min-width: 768px) 100vw, max(100vw, 90vh)", oncelik=tam)}<canvas aria-hidden="true" hidden></canvas></div>
     <div class="oda-isik" role="group" aria-label="Odanın ışığı"><button type="button" data-isik-git="0">Gündüz</button><input type="range" min="0" max="100" step="1" value="0" aria-label="Gündüzden akşama" aria-valuetext="Gündüz" data-isik autocomplete="off"><button type="button" data-isik-git="1">Akşam</button><button type="button" data-oda-yakin>Yakınlaş</button></div>
   </div>
   <form class="oda-ayar" data-oda-ayar autocomplete="off">
@@ -131,7 +140,7 @@ def odada_dene():
 
     def govde(kok):
         kareler = "".join(
-            f'''<li><a href="#duvar={I.ODADA[u["slug"]][0]}&amp;zemin={I.ODADA[u["slug"]][1]}">{resim(kok, "odada", u["slug"], oda_alt(u["slug"]), "(min-width: 900px) 33vw, 100vw")}</a><h3><a href="{kok}urun/{u["slug"]}/">{e(u["ad"])}</a></h3><p>{"Duvarda ve zeminde" if len(set(I.ODADA[u["slug"]])) == 1 else f"Zeminde {e(URUN[I.ODADA[u['slug']][1]]['ad'])}" if I.ODADA[u["slug"]][0] == u["slug"] else f"Duvarda {e(URUN[I.ODADA[u['slug']][0]]['ad'])}"}</p></li>'''
+            f'''<li><a href="#duvar={I.ODADA[u["slug"]][0]}&amp;zemin={I.ODADA[u["slug"]][1]}">{resim(kok, "odada", u["slug"], oda_alt(u["slug"]), "(min-width: 900px) 31vw, 47vw")}</a><h3><a href="{kok}urun/{u["slug"]}/">{e(u["ad"])}</a></h3><p>{"Duvarda ve zeminde" if len(set(I.ODADA[u["slug"]])) == 1 else f"Zeminde {e(URUN[I.ODADA[u['slug']][1]]['ad'])}" if I.ODADA[u["slug"]][0] == u["slug"] else f"Duvarda {e(URUN[I.ODADA[u['slug']][0]]['ad'])}"}</p></li>'''
             for u in sirali_urunler() if u["slug"] in I.ODADA)
         bakis = "".join(f"<li><h3>{e(b)}</h3><p>{e(m)}</p></li>" for b, m in o["bakis"])
         return f'''
@@ -199,7 +208,7 @@ def anasayfa():
 <section class="bolum uc-derz" aria-labelledby="derz-baslik">
   <div class="kap">{bolum_bas("Aynı karo, üç derz", ("Derz rengi nasıl seçilir?", f"{kok}rehber/derz-rengi-nasil-secilir/"), "Üçünde de Kobalt Sır var; yalnızca derz rengi değişiyor. Kendi karonuzla ürün sayfasında deneyin.", "derz-baslik")}</div>
   <figure>
-    <div class="uclu">{resim(kok, "mekan", "derz", "Aynı kobalt mavisi karo üç derz rengiyle: kireç beyazı, koyu gri ve siyah", "100vw")}</div>
+    <div class="uclu">{resim(kok, "mekan", "derz", "Aynı kobalt mavisi karo üç derz rengiyle: kireç beyazı, koyu gri ve siyah", "(min-width: 640px) 100vw, 160vw")}</div>
     <figcaption><ul>
       <li style="--c:#EDEBE4"><strong>Kireç beyazı</strong> Izgara öne çıkar, karolar tek tek okunur.</li>
       <li style="--c:#6E7177"><strong>Koyu gri</strong> Izgara geri çekilir, renk ağırlaşır.</li>
@@ -210,7 +219,7 @@ def anasayfa():
 
 <section class="bolum" aria-labelledby="mekan-baslik">
   <div class="kap">{bolum_bas("Mutfakta, banyoda, girişte", ("Bütün mekânlar", f"{kok}ilham/"), "Karoların yan yana nasıl durduğunu dört mekânda gösteriyoruz.", "mekan-baslik")}
-  <ul class="galeri odalar">{oda("mutfak", "(min-width: 900px) 64vw, 120vw")}{oda("banyo", "(min-width: 900px) 58vw, 120vw")}{oda("giris", "(min-width: 900px) 58vw, 120vw")}{oda("yasam", "(min-width: 900px) 64vw, 120vw")}</ul></div>
+  <ul class="galeri odalar">{oda("mutfak", "(min-width: 900px) 64vw, 120vw")}{oda("banyo", "(min-width: 900px) 69vw, 120vw")}{oda("giris", "(min-width: 900px) 69vw, 120vw")}{oda("yasam", "(min-width: 900px) 64vw, 120vw")}</ul></div>
 </section>
 
 <section class="bolum" aria-labelledby="yeni-baslik"><div class="kap">
@@ -340,19 +349,19 @@ def malzeme_sayfalari():
 
         def govde(kok, k=k, urunler=urunler, g=g, g_alt=g_alt, oda=oda, rehberler=rehberler):
             digerleri = "".join(
-                f'<li><a href="{kok}malzeme/{d["slug"]}/">{resim(kok, "yuzey", MALZEME_GORSEL[d["slug"]], "", "(min-width: 900px) 24vw, 70vw")}{levha(d["ad"])}</a></li>'
+                f'<li><a href="{kok}malzeme/{d["slug"]}/">{resim(kok, "yuzey", MALZEME_GORSEL[d["slug"]], "", "(min-width: 1100px) 14vw, (min-width: 900px) 30vw, 44vw", kutu=.8)}{levha(d["ad"])}</a></li>'
                 for d in I.KATEGORILER if d["slug"] != k["slug"])
             oda_html = "" if not oda else f'''
-<section class="bolum tek-oda" aria-label="Mekânda"><a href="{kok}ilham/#{oda["slug"]}">{resim(kok, "mekan", oda["slug"], oda["alt"], "100vw")}{levha(oda["baslik"], " ve ".join(URUN[x]["ad"] for x in oda["urunler"]))}</a></section>'''
+<section class="bolum tek-oda" aria-label="Mekânda"><a href="{kok}ilham/#{oda["slug"]}">{resim(kok, "mekan", oda["slug"], oda["alt"], "max(100vw, 480px)")}{levha(oda["baslik"], " ve ".join(URUN[x]["ad"] for x in oda["urunler"]))}</a></section>'''
             return f'''
 <div class="sayfa-bas yan"><div class="kap">
   <h1>{e(k["h1"])}</h1>
   <p class="giris"><strong>{e(k["tanim"])}</strong> {e(k["giris"])}</p>
 </div></div>
-<div class="genis">{resim(kok, "yuzey", g, g_alt, "100vw", oncelik=True)}</div>
+<div class="genis">{resim(kok, "yuzey", g, g_alt, "max(100vw, 416px)", oncelik=True)}</div>
 <section class="bolum" aria-labelledby="urunler"><div class="kap">
   {bolum_bas(f"{e(k['ad'])} modelleri", ("Tüm ürünler", f"{kok}koleksiyonlar/"), "", "urunler")}
-  {tek_urun_html(urunler[0], kok) if len(urunler) == 1 else f'<ul class="urunler az-{len(urunler)}">{"".join(urun_kart(u, kok) for u in urunler)}</ul>'}
+  {tek_urun_html(urunler[0], kok) if len(urunler) == 1 else f'<ul class="urunler az-{len(urunler)}">{"".join(urun_kart(u, kok, **KART_BOY.get(len(urunler), {})) for u in urunler)}</ul>'}
 </div></section>
 <section class="bolum siva"><div class="kap iki">
   <h2>Özet bilgiler</h2>
@@ -457,7 +466,7 @@ def urun_sayfalari():
             else:
                 basliklar, satirlar = ["Net alan"] + [f"{x} cm" for x in kutular], [(f"{a} m²", *[f"{kac(a, m)} kutu" for m in kutular.values()]) for a in alanlar]
             miktar = tablo(f"{u['ad']} için net alana göre kutu sayısı, yüzde {fire} fire dahil", basliklar, satirlar, "sayi")
-            esler = "".join(urun_kart(URUN[s], kok, neden=n) for s, n in ek.get("esler", []) if s in URUN)
+            esler = "".join(urun_kart(URUN[s], kok, neden=n, **KART_BOY[3]) for s, n in ek.get("esler", []) if s in URUN)
             od, oz = I.ODADA[u["slug"]]
             oda_bag = f"{kok}odada-dene/#duvar={od}&amp;zemin={oz}"
             oda_giris = f"Duvarda ve zeminde {e(u['ad'])}." if od == oz else f"Duvarda {e(URUN[od]['ad'])}, zeminde {e(URUN[oz]['ad'])}."
@@ -496,7 +505,7 @@ def urun_sayfalari():
 </div>
 <section class="bolum oda-bolum" aria-labelledby="odada"><div class="kap">
   {bolum_bas(f"{e(u['ad'])} odada nasıl durur?", ("Derzini ve ışığını değiştirin", oda_bag), f"{oda_giris} Karolar gerçek ölçüsünde.", "odada")}</div>
-  <a class="oda-kare" href="{oda_bag}" aria-label="{e(u["ad"])} karosunu odada deneyin">{resim(kok, "odada", u["slug"], oda_alt(u["slug"]), "(min-width: 768px) 100vw, 150vw")}</a>
+  <a class="oda-kare" href="{oda_bag}" aria-label="{e(u["ad"])} karosunu odada deneyin">{resim(kok, "odada", u["slug"], oda_alt(u["slug"]), "max(100vw, 480px)")}</a>
   <div class="kap"><ul class="galeri ikili{"" if oda_html else " tek"}">{yakin}{oda_html}</ul></div>
 </section>
 <section class="bolum"><div class="kap yarim">
@@ -556,7 +565,7 @@ def rehber_sayfalari():
   <h1>{e(r["baslik"])}</h1>
   <p class="giris">{e(r["aciklama"])}</p>
 </div></div>
-<div class="genis alcak">{resim(kok, *r["gorsel"], "100vw", oncelik=True)}</div>
+<div class="genis alcak">{resim(kok, *r["gorsel"], "max(100vw, 528px)" if r["gorsel"][1] == "derz" else "100vw", oncelik=True)}</div>
 {makale(kok, r)}
 {ilgili_urunler(kok, "Bu rehberdeki karolar", r["ilgili"])}
 <section class="bolum sonraki"><div class="kap"><a href="{kok}rehber/{sonraki["slug"]}/"><span>Sıradaki rehber</span><strong>{e(sonraki["baslik"])}</strong></a></div></section>'''
@@ -712,7 +721,7 @@ def mekanlar():
         p = []
         for i, m in enumerate(I.MEKANLAR):
             isaret = "".join(f'<li style="left:{x}%;top:{y}%"><a href="{kok}urun/{s}/">{e(URUN[s]["ad"])}</a></li>' for s, (x, y) in m["isaret"].items())
-            karolar = "".join(f'<li><a href="{kok}urun/{s}/">{resim(kok, "kart", s, "", "120px")}<span><strong>{e(URUN[s]["ad"])}</strong>{e(URUN[s]["varsayilan"])} cm {e(tur_ad(URUN[s]))}</span></a></li>' for s in m["urunler"])
+            karolar = "".join(f'<li><a href="{kok}urun/{s}/">{resim(kok, "kart", s, "", "84px")}<span><strong>{e(URUN[s]["ad"])}</strong>{e(URUN[s]["varsayilan"])} cm {e(tur_ad(URUN[s]))}</span></a></li>' for s in m["urunler"])
             odada = f'<li><a class="bag" href="{kok}odada-dene/#duvar={m["odada"][0]}&amp;zemin={m["odada"][1]}">Bu eşi odada deneyin</a></li>' if "odada" in m else ""
             p.append(f'''<section class="mekan" id="{m["slug"]}" aria-labelledby="{m["slug"]}-baslik">
   <div class="mekan-gorsel">{resim(kok, "mekan", m["slug"], m["alt"], "100vw", oncelik=i == 0)}<ul class="isaretler">{isaret}</ul></div>
@@ -754,7 +763,7 @@ def hakkimizda():
   <h1>Karoyu döşendiği yerde düşünürüz</h1>
   <p class="giris">{e(AYAR["aciklama"])}</p>
 </div></div>
-<div class="genis">{resim(kok, "odada", "kirec-sir", oda_alt("kirec-sir"), "(min-width: 768px) 100vw, 150vw", oncelik=True)}</div>
+<div class="genis">{resim(kok, "odada", "kirec-sir", oda_alt("kirec-sir"), "max(100vw, 416px)", oncelik=True)}</div>
 <section class="bolum"><div class="kap iki">
   <h2>Bir karo tek başına görünmez</h2>
   <div class="metin buyuk">
@@ -816,7 +825,7 @@ def iletisim():
       <li><strong>Teklifi alın.</strong> Fiyatı ve <a href="{kok}teslimat/">teslimat</a> ayrıntılarını size yazarız.</li>
       <li><strong>Onaylayın.</strong> Onayınızdan sonra ödeme ve teslimatı birlikte planlarız.</li>
     </ol>
-    <div class="iletisim-resim">{resim(kok, "yuzey", "zumrut-sir", "", "(min-width: 1000px) 40vw, 100vw")}</div>
+    <div class="iletisim-resim">{resim(kok, "yuzey", "zumrut-sir", "", "(min-width: 1000px) max(49vw, 640px), 100vw")}</div>
   </div>
 </div>'''
 

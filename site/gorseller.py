@@ -26,9 +26,10 @@ TUR = {
     "yuzey": ("yuzey", (640, 1080, 1600)),
     "mekan": ("mekan", (640, 1080, 1600, 2400)),
     "duvar": ("duvar", (720, 1080, 1600, 2400)),
-    "odada": ("odada", (640, 1080, 1600, 2400)),
+    "odada": ("odada", (480, 640, 1080, 1600, 2400)),
 }
-AVIF_KALITE, WEBP_KALITE = 58, 78
+AVIF_KALITE, WEBP_KALITE = 66, 80
+AVIF_RENK = "4:4:4"                    # renk tam çözünürlükte: koyu karo ile açık derzin sınırı keskin kalır
 ORNEK_BOY = 176                        # seçicilerdeki küçük karo
 ODA_BOY = (1200, 2400)                 # canlı odanın ışık katmanları; yansımalar tek boydur
 ODA_KATMAN = {"gun": "jpg", "lamba": "jpg", "maske": "png", "gunyansi": "jpg", "lambayansi": "jpg"}
@@ -56,8 +57,9 @@ def dosya_adi(tur, slug):
     return {"genis": "sirli-duvar-genis", "orta": "sirli-duvar-orta", "dar": "sirli-duvar-dar"}.get(slug, slug)
 
 
-def _ozet(yol):
-    return hashlib.sha1(yol.read_bytes()).hexdigest()[:12]
+def _ozet(yol, ayar=""):
+    """Kaynağın özeti; sıkıştırma ayarı da katılır ki ayar değişince türevler yenilensin."""
+    return hashlib.sha1(yol.read_bytes() + ayar.encode()).hexdigest()[:12]
 
 
 def _uret(is_):
@@ -73,7 +75,7 @@ def _uret(is_):
         genislik.append(im.width)
     for w in genislik:
         k = im if w == im.width else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-        k.save(hedef / f"{ad}-{w}.avif", quality=AVIF_KALITE, speed=6)
+        k.save(hedef / f"{ad}-{w}.avif", quality=AVIF_KALITE, subsampling=AVIF_RENK, speed=6)
         k.save(hedef / f"{ad}-{w}.webp", quality=WEBP_KALITE, method=6)
     r, g, b = im.resize((1, 1), Image.BOX).getpixel((0, 0))
     return f"{tur}/{slug}", {"ad": ad, "en": im.width, "boy": im.height, "w": genislik, "renk": f"#{r:02X}{g:02X}{b:02X}", "ozet": ozet}
@@ -119,7 +121,7 @@ def uret(zorla=False):
     isler = []
     for tur in TUR:
         for jpg in sorted((KAYNAK / tur).glob("*.jpg")):
-            anahtar, ozet = f"{tur}/{jpg.stem}", _ozet(jpg)
+            anahtar, ozet = f"{tur}/{jpg.stem}", _ozet(jpg, f"{AVIF_KALITE} {AVIF_RENK} {WEBP_KALITE}")
             eski = liste.get(anahtar)
             klasor = ASSETS / TUR[tur][0]
             boylar = [w for w in TUR[tur][1] if eski and w <= eski["en"]]

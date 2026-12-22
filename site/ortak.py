@@ -275,9 +275,13 @@ def srcset(kok, tur_, slug, uzanti):
     return ", ".join(f"{kok}assets/{KLASOR[tur_]}/{b['ad']}-{w}.{uzanti} {w}w" for w in b["w"])
 
 
-def resim(kok, tur_, slug, alt, sizes, *, oncelik=False, cls="", odak=""):
-    """AVIF + WebP, boyutları belli (kayma yapmaz), yüklenene kadar ortalama rengiyle durur."""
+def resim(kok, tur_, slug, alt, sizes, *, oncelik=False, cls="", odak="", kutu=None):
+    """AVIF + WebP, boyutları belli (kayma yapmaz), yüklenene kadar ortalama rengiyle durur.
+    sizes kutunun enidir. kutu (en/boy) verilir de görsel ondan genişse, kırpılmadan önceki en de hesaba katılır."""
     _, b = gorsel_bilgi(tur_, slug)
+    kat = b["en"] / b["boy"] / kutu if kutu else 1
+    if kat > 1.02:
+        sizes = re.sub(r"[\d.]+(?=vw)", lambda m: f"{float(m[0]) * kat:.0f}", sizes)
     if alt:
         _sayfa_gorselleri.append((gorsel_url(tur_, slug, 1600), alt))
     yukle = 'fetchpriority="high"' if oncelik else 'loading="lazy" decoding="async"'
