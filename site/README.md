@@ -14,9 +14,15 @@ Yerelde bakmak için: `python3 -m http.server 8000 -d docs`, sonra tarayıcıda 
 
 ## Yayınlama
 
-GitHub Pages için repo ayarlarında **Settings › Pages › Deploy from a branch** seçin; dal `main`, klasör `/docs`. Site `https://okanberk-dev.github.io/fayans/` adresinde açılır.
+Site Coolify'daki **Sırlı Seramik › sirli-site** uygulamasından yayınlanır: dal `main`, klasör `/docs`, `static` (nginx). `main`'e göndermek tek başına yayınlamaz; gönderdikten sonra uygulamada **Redeploy** düğmesine basın.
 
-Kendi alan adınıza geçerken `site/veri/site.json` içindeki `site_url` değerini değiştirip siteyi yeniden üretin. Bütün canonical adresler, site haritası ve paylaşım etiketleri buradan gelir.
+Önbellek süreleri, Türkçe karakter kodlaması ve `/sss` → `/sss/` yönlendirmesi `site/nginx.conf` dosyasındadır. Coolify bu dosyayı kendisi okumaz; değiştirirseniz uygulamanın **Custom Nginx Configuration** alanına da yapıştırın.
+
+Kendi alan adınıza geçerken:
+
+1. Alan adının DNS kaydını sunucuya yönlendirin, uygulamanın **Domains** alanına `https://` ile yazın.
+2. `site/veri/site.json` içindeki `site_url` değerini aynı adres yapıp siteyi yeniden üretin. Bütün canonical adresler, site haritası ve paylaşım etiketleri buradan gelir.
+3. `main`'e gönderip yeniden yayınlayın.
 
 ## Doldurulacak bilgiler
 
@@ -76,7 +82,7 @@ Render'ları yeniden almak için gereken kurulum `gorsel/render.py` dosyasının
 - `llms.txt` sitenin özetini, `llms-full.txt` rehberlerin ve ürün verisinin tamamını taşır.
 - `robots.txt` arama ve yapay zekâ tarayıcılarına açıktır. Birini kapatmak için `seo.py` içindeki listeden çıkarıp altına `Disallow: /` ekleyin.
 
-`robots.txt` ve `llms.txt` yalnızca alan adının kökünde okunur; `okanberk-dev.github.io/fayans/` gibi bir alt klasörde etkisizdir. Kendi alan adınıza geçene kadar site haritasını Search Console'a elle ekleyin.
+`robots.txt` ve `llms.txt` yalnızca alan adının kökünde okunur. Siteyi bir alt klasörde yayınlarsanız etkisiz kalırlar.
 
 ## Yazı tipleri
 

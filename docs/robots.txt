@@ -1,7 +1,7 @@
 # Sırlı Seramik
 # Arama motorlarına ve yapay zekâ yanıt motorlarına açıktır.
 User-agent: *
-Allow: /fayans/
+Allow: /
 
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
@@ -18,6 +18,6 @@ User-agent: meta-externalagent
 User-agent: DuckAssistBot
 User-agent: MistralAI-User
 User-agent: CCBot
-Allow: /fayans/
+Allow: /
 
-Sitemap: https://okanberk-dev.github.io/fayans/sitemap.xml
+Sitemap: https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/sitemap.xml
