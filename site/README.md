@@ -16,6 +16,8 @@ Yerelde bakmak için: `python3 -m http.server 8000 -d docs`, sonra tarayıcıda 
 
 Site Coolify'dan yayınlanır: dal `main`, klasör `/docs`, `static` (nginx). **`main`'e gönderilen her değişiklik kendiliğinden yayınlanır**; gönderdikten sonra bir şey yapmanız gerekmez. Coolify yalnızca `docs/` içindekini yayınlar, bu yüzden göndermeden önce siteyi üretin.
 
+Gönderimi Coolify'a GitHub'daki `coolify-okanberk-dev` uygulaması haber verir. Bir gönderim yayına çıkmazsa Coolify'da uygulamanın **Git Source** bölümünde bu bağlantının seçili, **Advanced › Auto Deploy** ayarının açık olduğuna bakın; beklemeden yayınlamak için **Redeploy** düğmesine basın.
+
 Önbellek süreleri, karakter kodlaması, `/faq` → `/faq/` ve eski Türkçe adreslerden yenilerine yönlendirmeler `site/nginx.conf` dosyasındadır. Coolify bu dosyayı kendisi okumaz; değiştirirseniz uygulamanın **Custom Nginx Configuration** alanına da yapıştırıp **Redeploy** düğmesine basın.
 
 Kendi alan adınıza geçerken:
