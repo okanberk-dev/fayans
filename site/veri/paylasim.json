@@ -1,0 +1,307 @@
+{
+ "marka": "Sırlı",
+ "liste": [
+  {
+   "ad": "sirli",
+   "gorseller": [],
+   "baslik": "Sırrı yüzeyinde.",
+   "alt": "Duvar seramiği, porselen karo ve mozaik",
+   "ozet": "85fadec81818"
+  },
+  {
+   "ad": "koleksiyonlar",
+   "gorseller": [
+    "assets/karo/kobalt-sir-mavi-duvar-seramigi-640.webp",
+    "assets/karo/damar-beyaz-mermer-gorunumlu-porselen-karo-640.webp",
+    "assets/karo/micir-acik-terrazzo-gorunumlu-porselen-karo-640.webp",
+    "assets/karo/pergel-desenli-seramik-karo-640.webp",
+    "assets/karo/toprak-pismis-toprak-karo-640.webp",
+    "assets/karo/derin-mavi-mavi-seramik-mozaik-640.webp",
+    "assets/karo/zumrut-sir-yesil-duvar-seramigi-640.webp",
+    "assets/karo/traverten-kum-traverten-gorunumlu-porselen-karo-640.webp"
+   ],
+   "baslik": "Karo ve fayans modelleri",
+   "alt": "Renge, malzemeye ve kullanım yerine göre",
+   "ozet": "31a0a9bcaf4a"
+  },
+  {
+   "ad": "odada-dene",
+   "gorseller": [
+    "assets/odada/kobalt-sir-mavi-duvar-seramigi-banyoda-1600.webp"
+   ],
+   "baslik": "Karoyu odada deneyin",
+   "alt": "Duvar, zemin, derz ve akşam ışığı",
+   "ozet": "e091adf224f3"
+  },
+  {
+   "ad": "ilham",
+   "gorseller": [
+    "assets/mekan/mutfak-kobalt-tezgah-arasi-beyaz-mermer-zemin-1600.webp"
+   ],
+   "baslik": "Karo kombinasyonları",
+   "alt": "Mutfak, banyo, giriş ve salon",
+   "ozet": "ddae28574eba"
+  },
+  {
+   "ad": "rehber",
+   "gorseller": [
+    "assets/mekan/banyo-dikey-zumrut-terrazzo-zemin-1600.webp"
+   ],
+   "baslik": "Karo ve fayans rehberi",
+   "alt": "Malzeme, ebat, derz ve döşeme",
+   "ozet": "2f983e625c00"
+  },
+  {
+   "ad": "fayans-hesaplama",
+   "gorseller": [
+    "assets/yuzey/zumrut-sir-yesil-duvar-seramigi-1600.webp"
+   ],
+   "baslik": "Kaç kutu fayans gerekir?",
+   "alt": "Fayans hesaplama aracı",
+   "ozet": "9c0fe4370af8"
+  },
+  {
+   "ad": "derz-hesaplama",
+   "gorseller": [
+    "assets/mekan/kobalt-fayans-uc-derz-rengi-1600.webp"
+   ],
+   "baslik": "Kaç kilo derz gerekir?",
+   "alt": "Derz dolgusu hesaplama aracı",
+   "ozet": "bd746bf6244f"
+  },
+  {
+   "ad": "rehber-karo-sozlugu",
+   "gorseller": [
+    "assets/yuzey/kirec-sir-kirik-beyaz-duvar-seramigi-1600.webp"
+   ],
+   "baslik": "Karo ve fayans sözlüğü",
+   "alt": "36 terim",
+   "ozet": "c32f26ab91b3"
+  },
+  {
+   "ad": "kobalt-sir",
+   "gorseller": [
+    "assets/yuzey/kobalt-sir-mavi-duvar-seramigi-1600.webp"
+   ],
+   "baslik": "Kobalt Sır",
+   "alt": "Mavi duvar seramiği",
+   "ozet": "0becff776927"
+  },
+  {
+   "ad": "damar-beyaz",
+   "gorseller": [
+    "assets/yuzey/damar-beyaz-mermer-gorunumlu-porselen-karo-1600.webp"
+   ],
+   "baslik": "Damar Beyaz",
+   "alt": "Mermer görünümlü porselen karo",
+   "ozet": "3a00a135babb"
+  },
+  {
+   "ad": "micir-acik",
+   "gorseller": [
+    "assets/yuzey/micir-acik-terrazzo-gorunumlu-porselen-karo-1600.webp"
+   ],
+   "baslik": "Mıcır Açık",
+   "alt": "Terrazzo görünümlü porselen karo",
+   "ozet": "2fa5161129ec"
+  },
+  {
+   "ad": "pergel",
+   "gorseller": [
+    "assets/yuzey/pergel-desenli-seramik-karo-1600.webp"
+   ],
+   "baslik": "Pergel",
+   "alt": "Desenli seramik karo",
+   "ozet": "23a78d1cb70a"
+  },
+  {
+   "ad": "zumrut-sir",
+   "gorseller": [
+    "assets/yuzey/zumrut-sir-yesil-duvar-seramigi-1600.webp"
+   ],
+   "baslik": "Zümrüt Sır",
+   "alt": "Yeşil duvar seramiği",
+   "ozet": "472513d6987b"
+  },
+  {
+   "ad": "damar-gece",
+   "gorseller": [
+    "assets/yuzey/damar-gece-siyah-mermer-gorunumlu-karo-1600.webp"
+   ],
+   "baslik": "Damar Gece",
+   "alt": "Siyah mermer görünümlü karo",
+   "ozet": "5f1db0fe3530"
+  },
+  {
+   "ad": "beton-gri",
+   "gorseller": [
+    "assets/yuzey/beton-gri-beton-gorunumlu-porselen-karo-1600.webp"
+   ],
+   "baslik": "Beton Gri",
+   "alt": "Beton görünümlü porselen karo",
+   "ozet": "398d5883fd03"
+  },
+  {
+   "ad": "traverten-kum",
+   "gorseller": [
+    "assets/yuzey/traverten-kum-traverten-gorunumlu-porselen-karo-1600.webp"
+   ],
+   "baslik": "Traverten Kum",
+   "alt": "Traverten görünümlü porselen karo",
+   "ozet": "412176133f08"
+  },
+  {
+   "ad": "kirec-sir",
+   "gorseller": [
+    "assets/yuzey/kirec-sir-kirik-beyaz-duvar-seramigi-1600.webp"
+   ],
+   "baslik": "Kireç Sır",
+   "alt": "Kırık beyaz duvar seramiği",
+   "ozet": "f5e62ab64364"
+  },
+  {
+   "ad": "derin-mavi",
+   "gorseller": [
+    "assets/yuzey/derin-mavi-mavi-seramik-mozaik-1600.webp"
+   ],
+   "baslik": "Derin Mavi",
+   "alt": "Mavi seramik mozaik",
+   "ozet": "3d908e23812e"
+  },
+  {
+   "ad": "antrasit",
+   "gorseller": [
+    "assets/yuzey/antrasit-antrasit-porselen-karo-1600.webp"
+   ],
+   "baslik": "Antrasit",
+   "alt": "Antrasit porselen karo",
+   "ozet": "4633604f9f6d"
+  },
+  {
+   "ad": "toprak",
+   "gorseller": [
+    "assets/yuzey/toprak-pismis-toprak-karo-1600.webp"
+   ],
+   "baslik": "Toprak",
+   "alt": "Pişmiş toprak karo",
+   "ozet": "ae130427bc98"
+  },
+  {
+   "ad": "malzeme-duvar-seramigi",
+   "gorseller": [
+    "assets/karo/kobalt-sir-mavi-duvar-seramigi-1080.webp"
+   ],
+   "baslik": "Duvar seramiği",
+   "alt": "Kobalt Sır, Zümrüt Sır, Kireç Sır",
+   "ozet": "2c84705d3a9a"
+  },
+  {
+   "ad": "malzeme-mermer-gorunumlu-porselen",
+   "gorseller": [
+    "assets/karo/damar-beyaz-mermer-gorunumlu-porselen-karo-1080.webp"
+   ],
+   "baslik": "Mermer görünümlü porselen",
+   "alt": "Damar Beyaz, Damar Gece",
+   "ozet": "29e733f89484"
+  },
+  {
+   "ad": "malzeme-terrazzo-gorunumlu-porselen",
+   "gorseller": [
+    "assets/karo/micir-acik-terrazzo-gorunumlu-porselen-karo-1080.webp"
+   ],
+   "baslik": "Terrazzo görünümlü porselen",
+   "alt": "Mıcır Açık",
+   "ozet": "28558da06292"
+  },
+  {
+   "ad": "malzeme-beton-ve-tas-gorunumlu-porselen",
+   "gorseller": [
+    "assets/karo/beton-gri-beton-gorunumlu-porselen-karo-1080.webp"
+   ],
+   "baslik": "Beton ve taş görünümlü porselen",
+   "alt": "Beton Gri, Traverten Kum, Antrasit",
+   "ozet": "d706d99d0bcb"
+  },
+  {
+   "ad": "malzeme-desenli-karo",
+   "gorseller": [
+    "assets/karo/pergel-desenli-seramik-karo-1080.webp"
+   ],
+   "baslik": "Desenli karo",
+   "alt": "Pergel",
+   "ozet": "9d7863521e12"
+  },
+  {
+   "ad": "malzeme-mozaik",
+   "gorseller": [
+    "assets/karo/derin-mavi-mavi-seramik-mozaik-1080.webp"
+   ],
+   "baslik": "Mozaik",
+   "alt": "Derin Mavi",
+   "ozet": "a8c1d45c1a74"
+  },
+  {
+   "ad": "malzeme-pismis-toprak",
+   "gorseller": [
+    "assets/karo/toprak-pismis-toprak-karo-1080.webp"
+   ],
+   "baslik": "Pişmiş toprak",
+   "alt": "Toprak",
+   "ozet": "e9d6565b7977"
+  },
+  {
+   "ad": "rehber-seramik-mi-porselen-mi",
+   "gorseller": [
+    "assets/yuzey/damar-beyaz-mermer-gorunumlu-porselen-karo-1600.webp"
+   ],
+   "baslik": "Seramik mi porselen mi?",
+   "alt": "Karo ve fayans rehberi",
+   "ozet": "54367b70ecaa"
+  },
+  {
+   "ad": "rehber-derz-rengi-nasil-secilir",
+   "gorseller": [
+    "assets/mekan/kobalt-fayans-uc-derz-rengi-1600.webp"
+   ],
+   "baslik": "Derz rengi nasıl seçilir?",
+   "alt": "Karo ve fayans rehberi",
+   "ozet": "0b0ff288f5c6"
+  },
+  {
+   "ad": "rehber-banyo-icin-karo-secimi",
+   "gorseller": [
+    "assets/mekan/banyo-dikey-zumrut-terrazzo-zemin-1600.webp"
+   ],
+   "baslik": "Banyo için karo seçimi",
+   "alt": "Karo ve fayans rehberi",
+   "ozet": "f5864f74db75"
+  },
+  {
+   "ad": "rehber-karo-doseme-sekilleri",
+   "gorseller": [
+    "assets/yuzey/zumrut-sir-yesil-duvar-seramigi-1600.webp"
+   ],
+   "baslik": "Karo döşeme şekilleri",
+   "alt": "Karo ve fayans rehberi",
+   "ozet": "a9cd4d617cfb"
+  },
+  {
+   "ad": "rehber-karo-olculeri",
+   "gorseller": [
+    "assets/yuzey/beton-gri-beton-gorunumlu-porselen-karo-1600.webp"
+   ],
+   "baslik": "Karo ölçüleri ve m² tablosu",
+   "alt": "Karo ve fayans rehberi",
+   "ozet": "ff4966ef410b"
+  },
+  {
+   "ad": "rehber-mutfak-tezgah-arasi",
+   "gorseller": [
+    "assets/mekan/mutfak-kobalt-tezgah-arasi-beyaz-mermer-zemin-1600.webp"
+   ],
+   "baslik": "Mutfak tezgah arası",
+   "alt": "Karo ve fayans rehberi",
+   "ozet": "bfbd8482bfe5"
+  }
+ ]
+}

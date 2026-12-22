@@ -1,8 +1,12 @@
 {
   "name": "Sırlı Seramik",
   "short_name": "Sırlı",
+  "description": "Sırlı Seramik; duvar seramiği, porselen karo, mozaik ve desenli karoyu dokusu, rengi ve derziyle birlikte seçmenize yardım eden bir karo markasıdır.",
   "lang": "tr",
+  "dir": "ltr",
+  "id": "./",
   "start_url": "./",
+  "scope": "./",
   "display": "browser",
   "background_color": "#F4F4F1",
   "theme_color": "#F4F4F1",

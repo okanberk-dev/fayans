@@ -1,0 +1,56 @@
+{
+ "boyut": [
+  2400,
+  1500
+ ],
+ "esler": {
+  "kobalt-sir": [
+   "kobalt-sir",
+   "damar-beyaz"
+  ],
+  "zumrut-sir": [
+   "zumrut-sir",
+   "micir-acik"
+  ],
+  "kirec-sir": [
+   "kirec-sir",
+   "micir-acik"
+  ],
+  "damar-beyaz": [
+   "damar-beyaz",
+   "antrasit"
+  ],
+  "damar-gece": [
+   "traverten-kum",
+   "damar-gece"
+  ],
+  "micir-acik": [
+   "derin-mavi",
+   "micir-acik"
+  ],
+  "beton-gri": [
+   "kobalt-sir",
+   "beton-gri"
+  ],
+  "antrasit": [
+   "kirec-sir",
+   "antrasit"
+  ],
+  "traverten-kum": [
+   "traverten-kum",
+   "traverten-kum"
+  ],
+  "pergel": [
+   "kirec-sir",
+   "pergel"
+  ],
+  "derin-mavi": [
+   "derin-mavi",
+   "beton-gri"
+  ],
+  "toprak": [
+   "kirec-sir",
+   "toprak"
+  ]
+ }
+}

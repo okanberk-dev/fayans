@@ -2,29 +2,45 @@
 
 > Sırlı Seramik; duvar seramiği, porselen karo, mozaik ve desenli karoyu dokusu, rengi ve derziyle birlikte seçmenize yardım eden bir karo markasıdır.
 
-- Ürünler: duvar seramiği, mermer/terrazzo/beton ve taş görünümlü porselen karo, desenli karo, mozaik, pişmiş toprak.
-- Online satış yoktur; fiyatlar teklif ile verilir. Teklif ve numune iletişim formundan istenir; ürün sayfalarındaki "Bize ulaşın" düğmesi ürünü, ebadı ve kutu sayısını forma ekler.
-- Her ürün sayfasında ebat, yüzey, kullanım alanı, kutu içeriği (m²) ve kutu hesaplayıcı bulunur.
-- Son güncelleme: 2026-12-10
+- Dil Türkçedir. Bütün sayfalar JavaScript olmadan okunur.
+- Online satış yoktur. Fiyat teklifle verilir; teklif ve numune iletişim formundan istenir.
+- Her ürün sayfasında ebat, yüzey, kullanım yeri, kutu içeriği ve alana göre kutu sayısı tablosu bulunur.
+- Ürün ve mekân görselleri üç boyutlu görselleştirmedir.
+- Rehberlerin tam metni ve ürün verisi tek dosyada: [llms-full.txt](https://okanberk-dev.github.io/fayans/llms-full.txt)
+
+## Rehberler ve araçlar
+
+- [Seramik mi porselen mi? Farkları ve hangisi nerede kullanılır](https://okanberk-dev.github.io/fayans/rehber/seramik-mi-porselen-mi/): Zeminde, ıslak alanlarda ve dış mekânda porselen karo; iç mekân duvarlarında, özellikle renkli ve parlak sır istenen yüzeylerde duvar seramiği seçin. İkisini ayıran temel ölçü su emme oranıdır: porselen karoda %0,5 ve altındadır, duvar seramiğinde genellikle %10'un üzerindedir.
+- [Derz rengi nasıl seçilir? Ton, genişlik ve malzeme rehberi](https://okanberk-dev.github.io/fayans/rehber/derz-rengi-nasil-secilir/): Karonun kendisini öne çıkarmak istiyorsanız karoya yakın tonda (ton-sür-ton) derz, döşeme düzenini ve ızgarayı vurgulamak istiyorsanız kontrast derz seçin. Zeminde çok açık derz kiri daha çabuk gösterir. Mutfak tezgah arası ve duş gibi alanlarda leke tutmayan epoksi derz tercih edilebilir.
+- [Banyo için karo nasıl seçilir? Zemin, duvar ve duş alanı](https://okanberk-dev.github.io/fayans/rehber/banyo-icin-karo-secimi/): Banyo zemininde kaymazlık sınıfı R10 ve üzeri, mat yüzeyli porselen karo; duvarda duvar seramiği ya da porselen karo seçin. Duş zemininde küçük ebatlı karo veya mozaik eğime daha kolay uyar ve fazla derz çizgisi tutunmayı artırır. Hangi karoyu seçerseniz seçin, ıslak alanlarda karonun altına su yalıtımı yapılmalıdır.
+- [Karo ve fayans döşeme şekilleri](https://okanberk-dev.github.io/fayans/rehber/karo-doseme-sekilleri/): En az fire veren ve en kolay uygulanan düzen, derzlerin üst üste geldiği düz döşemedir. Şaşırtmalı düzende uzun kenarı 38 cm ve üzeri karolarda kaydırma, karo boyunun üçte birini geçmemelidir. Çapraz ve balıksırtı döşeme mekâna hareket katar; ikisinde de fire payını %15'e çıkarın.
+- [Karo ve fayans ölçüleri: 1 m² kaç adet eder?](https://okanberk-dev.github.io/fayans/rehber/karo-olculeri/): 1 m²'ye kaç karo gittiğini bulmak için 10.000'i karonun santimetre cinsinden en × boy çarpımına bölün. 60×120 cm karodan 1,39 adet, 60×60'tan 2,78, 30×60'tan 5,56, 20×20'den 25, 10×10'dan 100 adet gider. Derz bu sayıyı çok az düşürür ve hesapta yok sayılır.
+- [Mutfak tezgah arası için fayans seçimi](https://okanberk-dev.github.io/fayans/rehber/mutfak-tezgah-arasi/): Tezgah arası için parlak sırlı duvar seramiği ya da porselen karo seçin; ikisinin de yüzeyi yağı ve suyu emmez, silinerek temizlenir. Tezgah ile üst dolap arası çoğu mutfakta 50–60 cm'dir. 10×10 cm karodan beş ya da altı sıra bu boşluğu kapatır. Derzde leke tutmayan epoksi ya da karoya yakın bir ton bakımı kolaylaştırır.
+- [Karo ve fayans sözlüğü](https://okanberk-dev.github.io/fayans/rehber/karo-sozlugu/): 36 terim. Katalogda, kutu etiketinde ve ustayla konuşurken karşınıza çıkan terimlerin kısa ve açık karşılıkları.
+- [Karoyu odada deneyin](https://okanberk-dev.github.io/fayans/odada-dene/): Duvar ve zemin karosunu canlı bir banyoda deneyin. Derz rengini ve döşemeyi değiştirin, odayı gün ışığında ve akşam görün. Ücretsiz, üyelik gerekmez.
+- [Fayans hesaplama](https://okanberk-dev.github.io/fayans/fayans-hesaplama/): Kaç kutu karo gerektiğini bulmak için önce kaplanacak alanı en × boy ile hesaplayın ve kapı, pencere gibi boşlukları çıkarın. Sonra düz döşemede %10, çapraz, balıksırtı ya da desenli döşemede %15 fire ekleyin. Son olarak sonucu bir kutunun kapladığı m²'ye bölün ve yukarı yuvarlayın.
+- [Derz dolgusu hesaplama](https://okanberk-dev.github.io/fayans/derz-hesaplama/): Derz miktarını karolar arasındaki boşluğun hacmi belirler. 10×10 cm, 8 mm kalınlığında karo 3 mm derzle döşendiğinde 1 m² için yaklaşık 0,77 kg; 60×120 cm, 9 mm karo 2 mm derzle döşendiğinde yaklaşık 0,07 kg çimento esaslı derz gerekir. Sonuca %10 pay ekleyin.
+- [Bütün rehberler](https://okanberk-dev.github.io/fayans/rehber/)
 
 ## Ürünler
 
-- [Kobalt Sır](https://okanberk-dev.github.io/fayans/urun/kobalt-sir/): Kobalt Sır, parlak yüzeyli bir duvar seramiğidir. 7,5×15, 10×10 ve 15×15 cm ölçülerinde üretilir. Duvarda kullanılır.
-- [Damar Beyaz](https://okanberk-dev.github.io/fayans/urun/damar-beyaz/): Damar Beyaz, mat yüzeyli bir mermer görünümlü porselen karodur. 60×120 cm ölçüsünde üretilir. Duvarda ve zeminde kullanılabilir.
-- [Mıcır Açık](https://okanberk-dev.github.io/fayans/urun/micir-acik/): Mıcır Açık, mat yüzeyli bir terrazzo görünümlü porselen karodur. 40×40 cm ölçüsünde üretilir. Zeminde kullanılır.
-- [Pergel](https://okanberk-dev.github.io/fayans/urun/pergel/): Pergel, mat yüzeyli bir desenli seramik karodur. 20×20 cm ölçüsünde üretilir. Duvarda ve zeminde kullanılabilir.
-- [Zümrüt Sır](https://okanberk-dev.github.io/fayans/urun/zumrut-sir/): Zümrüt Sır, parlak yüzeyli bir duvar seramiğidir. 7,5×30 ve 10×10 cm ölçülerinde üretilir. Duvarda kullanılır.
-- [Damar Gece](https://okanberk-dev.github.io/fayans/urun/damar-gece/): Damar Gece, cilalı yüzeyli bir mermer görünümlü porselen karodur. 60×60 cm ölçüsünde üretilir. Zeminde kullanılır.
-- [Beton Gri](https://okanberk-dev.github.io/fayans/urun/beton-gri/): Beton Gri, mat yüzeyli bir beton görünümlü porselen karodur. 80×80 cm ölçüsünde üretilir. Zeminde kullanılır.
-- [Traverten Kum](https://okanberk-dev.github.io/fayans/urun/traverten-kum/): Traverten Kum, mat yüzeyli bir traverten görünümlü porselen karodur. 60×120 cm ölçüsünde üretilir. Duvarda ve zeminde kullanılabilir.
-- [Kireç Sır](https://okanberk-dev.github.io/fayans/urun/kirec-sir/): Kireç Sır, parlak yüzeyli bir duvar seramiğidir. 10×10 ve 15×15 cm ölçülerinde üretilir. Duvarda kullanılır.
-- [Derin Mavi](https://okanberk-dev.github.io/fayans/urun/derin-mavi/): Derin Mavi, parlak yüzeyli bir seramik mozaiktir. 2,5×2,5 cm parçalardan oluşur ve 30×30 cm file hâlinde gelir. Duvarda kullanılır.
-- [Antrasit](https://okanberk-dev.github.io/fayans/urun/antrasit/): Antrasit, mat yüzeyli bir taş görünümlü porselen karodur. 60×120 cm ölçüsünde üretilir. Zeminde kullanılır.
-- [Toprak](https://okanberk-dev.github.io/fayans/urun/toprak/): Toprak, mat yüzeyli bir pişmiş toprak karodur. 20×20 cm ölçüsünde üretilir. Zeminde kullanılır.
+- [Bütün ürünler](https://okanberk-dev.github.io/fayans/koleksiyonlar/): renge, malzemeye, yüzeye ve kullanım yerine göre süzülen liste.
+- [Kobalt Sır, mavi duvar seramiği](https://okanberk-dev.github.io/fayans/urun/kobalt-sir/): Kobalt Sır, parlak yüzeyli bir duvar seramiğidir. 7,5×15, 10×10 ve 15×15 cm ölçülerinde üretilir. Duvarda kullanılır.
+- [Damar Beyaz, mermer görünümlü porselen karo](https://okanberk-dev.github.io/fayans/urun/damar-beyaz/): Damar Beyaz, mat yüzeyli, mermer görünümlü bir porselen karodur. 60×120 cm ölçüsünde üretilir. Duvarda ve zeminde kullanılabilir.
+- [Mıcır Açık, terrazzo görünümlü porselen karo](https://okanberk-dev.github.io/fayans/urun/micir-acik/): Mıcır Açık, mat yüzeyli, terrazzo görünümlü bir porselen karodur. 40×40 cm ölçüsünde üretilir. Zeminde kullanılır.
+- [Pergel, desenli seramik karo](https://okanberk-dev.github.io/fayans/urun/pergel/): Pergel, mat yüzeyli, desenli bir seramik karodur. 20×20 cm ölçüsünde üretilir. Duvarda ve zeminde kullanılabilir.
+- [Zümrüt Sır, yeşil duvar seramiği](https://okanberk-dev.github.io/fayans/urun/zumrut-sir/): Zümrüt Sır, parlak yüzeyli bir duvar seramiğidir. 7,5×30 ve 10×10 cm ölçülerinde üretilir. Duvarda kullanılır.
+- [Damar Gece, siyah mermer görünümlü karo](https://okanberk-dev.github.io/fayans/urun/damar-gece/): Damar Gece, cilalı yüzeyli, mermer görünümlü bir porselen karodur. 60×60 cm ölçüsünde üretilir. Zeminde kullanılır.
+- [Beton Gri, beton görünümlü porselen karo](https://okanberk-dev.github.io/fayans/urun/beton-gri/): Beton Gri, mat yüzeyli, beton görünümlü bir porselen karodur. 80×80 cm ölçüsünde üretilir. Zeminde kullanılır.
+- [Traverten Kum, traverten görünümlü porselen karo](https://okanberk-dev.github.io/fayans/urun/traverten-kum/): Traverten Kum, mat yüzeyli, traverten görünümlü bir porselen karodur. 60×120 cm ölçüsünde üretilir. Duvarda ve zeminde kullanılabilir.
+- [Kireç Sır, kırık beyaz duvar seramiği](https://okanberk-dev.github.io/fayans/urun/kirec-sir/): Kireç Sır, parlak yüzeyli bir duvar seramiğidir. 10×10 ve 15×15 cm ölçülerinde üretilir. Duvarda kullanılır.
+- [Derin Mavi, mavi seramik mozaik](https://okanberk-dev.github.io/fayans/urun/derin-mavi/): Derin Mavi, parlak yüzeyli bir seramik mozaiktir. 2,5×2,5 cm parçalardan oluşur ve 30×30 cm file hâlinde gelir. Duvarda kullanılır.
+- [Antrasit, antrasit porselen karo](https://okanberk-dev.github.io/fayans/urun/antrasit/): Antrasit, mat yüzeyli, taş görünümlü bir porselen karodur. 60×120 cm ölçüsünde üretilir. Zeminde kullanılır.
+- [Toprak, pişmiş toprak karo](https://okanberk-dev.github.io/fayans/urun/toprak/): Toprak, mat yüzeyli bir pişmiş toprak karodur. 20×20 cm ölçüsünde üretilir. Zeminde kullanılır.
 
 ## Malzemeler
 
-- [Duvar seramiği](https://okanberk-dev.github.io/fayans/malzeme/duvar-seramigi/): Duvar seramiği, gözenekli gövdeli ve sırlı yüzeyli, iç mekân duvarları için üretilen hafif karodur.
+- [Duvar seramiği](https://okanberk-dev.github.io/fayans/malzeme/duvar-seramigi/): Duvar seramiği, günlük dilde fayans diye bilinen; gözenekli gövdeli, sırlı yüzeyli ve iç mekân duvarları için üretilen hafif karodur.
 - [Mermer görünümlü porselen](https://okanberk-dev.github.io/fayans/malzeme/mermer-gorunumlu-porselen/): Mermer görünümlü porselen, doğal mermerin damar desenini porselen karo yüzeyine taşıyan ve mermere göre çok daha az bakım isteyen karodur.
 - [Terrazzo görünümlü porselen](https://okanberk-dev.github.io/fayans/malzeme/terrazzo-gorunumlu-porselen/): Terrazzo görünümlü porselen, taş ve mermer kırıklarının bağlayıcıyla birleştirildiği geleneksel terrazzo (mozaik) zemini andıran porselen karodur.
 - [Beton ve taş görünümlü porselen](https://okanberk-dev.github.io/fayans/malzeme/beton-ve-tas-gorunumlu-porselen/): Beton ve taş görünümlü porselen; brüt beton, traverten ve koyu taş gibi doğal yüzeylerin dokusunu taşıyan, sade ve geniş alanlar için kullanılan porselen karodur.
@@ -32,17 +48,12 @@
 - [Mozaik](https://okanberk-dev.github.io/fayans/malzeme/mozaik/): Mozaik, genellikle 1–5 cm kenarlı küçük parçaların file (ağ) arkalı tabakalar hâlinde birleştirildiği kaplama malzemesidir.
 - [Pişmiş toprak](https://okanberk-dev.github.io/fayans/malzeme/pismis-toprak/): Pişmiş toprak (terrakota) karo, kilin pişirilmesiyle elde edilen, sıcak kiremit tonlu ve gözenekli bir zemin karosudur.
 
-## Rehberler
-
-- [Seramik mi porselen mi?](https://okanberk-dev.github.io/fayans/rehber/seramik-mi-porselen-mi/): Zeminde, ıslak alanlarda ve dış mekânda porselen karo; iç mekân duvarlarında, özellikle renkli ve parlak sır istenen yüzeylerde duvar seramiği seçin. İkisini ayıran temel ölçü su emme oranıdır: porselen karoda %0,5 ve altındadır, duvar seramiğinde genellikle %10'un üzerindedir.
-- [Derz rengi nasıl seçilir?](https://okanberk-dev.github.io/fayans/rehber/derz-rengi-nasil-secilir/): Karonun kendisini öne çıkarmak istiyorsanız karoya yakın tonda (ton-sür-ton) derz, döşeme düzenini ve ızgarayı vurgulamak istiyorsanız kontrast derz seçin. Zeminde çok açık derz kiri daha çabuk gösterir. Mutfak tezgah arası ve duş gibi alanlarda leke tutmayan epoksi derz tercih edilebilir.
-- [Banyo için karo seçimi](https://okanberk-dev.github.io/fayans/rehber/banyo-icin-karo-secimi/): Banyo zemininde kaymazlık sınıfı R10 ve üzeri, mat yüzeyli porselen karo; duvarda duvar seramiği ya da porselen karo seçin. Duş zemininde küçük ebatlı karo veya mozaik eğime daha kolay uyar ve fazla derz çizgisi tutunmayı artırır. Hangi karoyu seçerseniz seçin, ıslak alanlarda karonun altına su yalıtımı yapılmalıdır.
-- [Fayans hesaplama](https://okanberk-dev.github.io/fayans/fayans-hesaplama/): Kaç kutu karo gerektiğini bulmak için önce kaplanacak alanı en × boy ile hesaplayın ve kapı, pencere gibi boşlukları çıkarın. Sonra düz döşemede %10, çapraz, balıksırtı ya da desenli döşemede %15 fire ekleyin. Son olarak sonucu bir kutunun kapladığı m²'ye bölün ve yukarı yuvarlayın.
-
 ## Kurumsal
 
+- [Karo kombinasyonları](https://okanberk-dev.github.io/fayans/ilham/): Mutfak, banyo, giriş ve salon için dört örnek mekân.
 - [Hakkımızda](https://okanberk-dev.github.io/fayans/hakkimizda/)
-- [İletişim ve showroom](https://okanberk-dev.github.io/fayans/iletisim/)
+- [İletişim](https://okanberk-dev.github.io/fayans/iletisim/): Fiyat teklifi, numune ve uygulama soruları.
+
+## Optional
+
 - [Sık sorulan sorular](https://okanberk-dev.github.io/fayans/sss/)
-- [Teslimat](https://okanberk-dev.github.io/fayans/teslimat/)
-- [İade ve değişim](https://okanberk-dev.github.io/fayans/iade-ve-degisim/)

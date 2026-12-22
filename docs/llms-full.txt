@@ -1,0 +1,701 @@
+# Sırlı Seramik: rehberler, sözlük ve ürün verisi
+
+> Sırlı Seramik; duvar seramiği, porselen karo, mozaik ve desenli karoyu dokusu, rengi ve derziyle birlikte seçmenize yardım eden bir karo markasıdır.
+
+Kaynak: https://okanberk-dev.github.io/fayans/
+
+## Seramik mi porselen mi? Farkları ve hangisi nerede kullanılır
+
+https://okanberk-dev.github.io/fayans/rehber/seramik-mi-porselen-mi/
+
+Kısa cevap: Zeminde, ıslak alanlarda ve dış mekânda porselen karo; iç mekân duvarlarında, özellikle renkli ve parlak sır istenen yüzeylerde duvar seramiği seçin. İkisini ayıran temel ölçü su emme oranıdır: porselen karoda %0,5 ve altındadır, duvar seramiğinde genellikle %10'un üzerindedir.
+
+### Temel fark: su emme oranı
+
+Seramik karolar kil, kuvars ve feldspatın şekillendirilip pişirilmesiyle üretilir. Ham madde karışımı ve pişirme sıcaklığı değiştikçe karonun gövdesi yoğunlaşır ve içine aldığı su azalır. Uluslararası sınıflandırma (EN 14411 ve ISO 13006) karoları bu yüzden önce su emme oranına göre gruplar.
+
+| Grup | Su emme (E) | Yaygın adı ve tipik kullanım |
+| --- | --- | --- |
+| BIa | E ≤ %0,5 | Porselen karo: zemin, duvar, dış mekân |
+| BIb | %0,5 < E ≤ %3 | Yoğun gövdeli yer karosu |
+| BIIa | %3 < E ≤ %6 | Yer ve duvar karosu |
+| BIIb | %6 < E ≤ %10 | Yer ve duvar karosu |
+| BIII | E > %10 | Duvar seramiği: iç mekân duvarları |
+
+Tablo, kuru preslenerek üretilen (B grubu) karolar içindir. Ekstrüzyonla üretilen karolar A grubunda benzer aralıklarla sınıflanır.
+
+Porselen karo bu sınıflamada en düşük su emme grubundadır. Yoğun gövdesi onu darbeye, aşınmaya ve donma-çözülme döngüsüne karşı daha dayanıklı yapar. Duvar seramiği ise daha gözenekli ve hafiftir: kolay kesilir, duvara iyi tutunur ve parlak, canlı sırları taşımaya elverişlidir.
+
+### Yan yana karşılaştırma
+
+| Özellik | Porselen karo | Duvar seramiği |
+| --- | --- | --- |
+| Gövde | Yoğun, düşük gözenekli | Gözenekli, hafif |
+| Su emme | %0,5 ve altı | Genellikle %10'un üzeri |
+| Kesim ve delme | Daha zor; elmas uçlu alet ister | Kolay |
+| Tipik kullanım | Zemin, duvar, ıslak alan, dış mekân | İç mekân duvarları |
+| Dış mekân ve don | Uygun olabilir; üreticinin dona dayanım beyanına bakın | Önerilmez |
+| Yüzey seçenekleri | Mat, yarı mat, cilalı, dokulu | Ağırlıkla parlak ve mat sırlar |
+
+### Hangi alanda hangisi?
+
+- **Salon, koridor ve giriş zemini:** Porselen karo. Yürüme yükünü ve aşınmayı taşır.
+- **Banyo zemini ve duş alanı:** Kaymazlık sınıfı yüksek, mat porselen. Duvarda porselen ya da duvar seramiği kullanılabilir.
+- **Mutfak tezgah arası:** İkisi de uygundur. Renkli, parlak sır istiyorsanız duvar seramiği iyi bir seçimdir.
+- **Balkon, teras ve dış cephe:** Dona dayanıklı olduğu beyan edilmiş porselen karo.
+
+### Sırlı zeminlerde aşınma sınıfı (PEI)
+
+Sırlı karoların yüzey aşınmasına dayanımı PEI sınıfıyla (EN ISO 10545-7) gösterilir. Zemin için sırlı karo seçerken bu sınıfa bakın:
+
+- **PEI 0:** Yalnızca duvar.
+- **PEI 1:** Çıplak ayakla ya da yumuşak tabanla basılan alanlar.
+- **PEI 2:** Hafif trafikli konut alanları, örneğin yatak odası ve banyo.
+- **PEI 3:** Konutun tüm alanları.
+- **PEI 4:** Yoğun konut trafiği ve hafif ticari alanlar.
+- **PEI 5:** Yoğun ticari trafik.
+
+Sırsız, renkli gövdeli porselen karolarda PEI yerine derin aşınma testi (EN ISO 10545-6) kullanılır.
+
+### Islak alanlarda kaymazlık
+
+Kaymazlık eğik düzlem testiyle ölçülür ve R9'dan R13'e kadar sınıflanır; sayı büyüdükçe tutunma artar. Konut banyolarının zemininde genellikle R10 ve üzeri tercih edilir. Havuz kenarı gibi çıplak ayakla basılan ıslak alanlar için ayrıca A, B ve C sınıfları kullanılır. Bu sınıflar uzun yıllar DIN 51130 ve DIN 51097 ile anıldı; test yöntemleri 2021'de EN 16165 standardında toplandı, R ve A–B–C sınıfları kullanılmaya devam ediyor. Ürün föyünde iki standarttan birini görebilirsiniz.
+
+Cilalı yüzeyler ıslakken kaygan olabileceğinden ıslak zeminlerde mat yüzey seçin.
+
+**Porselen karo duvara döşenir mi?** Evet. Porselen karo duvarda da kullanılır; özellikle zeminle aynı karonun duvara devam etmesi istenen banyolarda tercih edilir. Ağırlığı nedeniyle büyük ebatlarda uygun yapıştırıcı ve çift taraflı sürme gerekir.
+
+**Duvar seramiği zemine döşenir mi?** Önerilmez. Duvar seramikleri gözenekli gövdeleri ve sırlarıyla yürüme yükü ve aşınma için tasarlanmamıştır; zeminde çatlayabilir ya da sırrı aşınabilir.
+
+**Porselen karo dış mekânda kullanılır mı?** Su emmesi çok düşük olduğu için porselen karo dış mekâna en uygun karo türüdür. Yine de ürünün dona dayanıklı olduğunun beyan edilmesine ve kaymazlık sınıfına bakın.
+
+Kaynaklar: [ISO 13006: Seramik karolar, sınıflandırma](https://www.iso.org/standard/63406.html), [ISO 10545-3: Su emme tayini](https://www.iso.org/standard/68006.html), [ISO 10545-7: Sırlı karolarda yüzey aşınması (PEI)](https://www.iso.org/standard/18621.html), [DGUV: EN 16165 kaymazlık standardı hakkında sorular](https://www.dguv.de/ifa/pruefung-zertifizierung/pruefung-von-bodenbelaegen/faq-zur-din-en-16165/index-2.jsp)
+
+## Derz rengi nasıl seçilir? Ton, genişlik ve malzeme rehberi
+
+https://okanberk-dev.github.io/fayans/rehber/derz-rengi-nasil-secilir/
+
+Kısa cevap: Karonun kendisini öne çıkarmak istiyorsanız karoya yakın tonda (ton-sür-ton) derz, döşeme düzenini ve ızgarayı vurgulamak istiyorsanız kontrast derz seçin. Zeminde çok açık derz kiri daha çabuk gösterir. Mutfak tezgah arası ve duş gibi alanlarda leke tutmayan epoksi derz tercih edilebilir.
+
+### Ton-sür-ton mu, kontrast mı?
+
+Derz, karolar arasındaki ince çizgidir ama yüzeyin nasıl algılandığını büyük ölçüde belirler. Karoya yakın renkte derzle çizgiler kaybolur ve yüzey tek parça gibi okunur. Bu yaklaşım mermer ve taş görünümlü büyük karolarda, desenli karolarda ve küçük mekânlarda sakin bir sonuç verir.
+
+Kontrast derz ise ızgarayı grafiğe dönüştürür. Beyaz karoda koyu gri derz, kobalt sırlı karoda açık derz gibi seçimler döşeme düzeninin kendisini tasarımın parçası yapar. Kontrast derz karoların ne kadar düzgün döşendiğini de görünür kılar; bu yüzden uygulama özeni ister.
+
+| Karo | Önerilen yaklaşım | Neden |
+| --- | --- | --- |
+| Mermer ve taş görünümlü büyük karo | Ton-sür-ton | Kesintisiz doğal taş etkisi |
+| Parlak renkli duvar seramiği | Açık ya da kontrast | Ritmi ve el yapımı etkisini öne çıkarır |
+| Desenli karo | Desenin zemin rengine yakın | Motifin derzle bölünmesini önler |
+| Mozaik | Ton-sür-ton ya da hafif açık | Çok sayıda derz çizgisi yüzeyi kalabalıklaştırmaz |
+| Pişmiş toprak | Sıcak gri ya da bej | Karonun doğal tonunu destekler |
+
+### Derz genişliği
+
+Derz genişliğini karonun kenar düzgünlüğü belirler. Kenarları taşlanarak ölçüye getirilmiş rektifiyeli karolarda yaklaşık 2 mm dar derz mümkündür. Rektifiyesiz karolarda karolar arasındaki küçük ölçü (kalibre) farklarını tolere etmek için 3 mm ve üzeri derz bırakılır. Her durumda üreticinin önerdiği en küçük derz aralığına uyun. Derzsiz döşeme önerilmez; karolar ısıl ve yapısal hareketlerde birbirini zorlayabilir.
+
+### Çimento esaslı mı, epoksi mi?
+
+| Özellik | Çimento esaslı derz | Epoksi derz |
+| --- | --- | --- |
+| Uygulama | Kolay ve hızlı | Daha zor; hızlı ve deneyimli çalışma ister |
+| Leke ve su | Gözeneklidir; ıslak alanda koruyucuyla desteklenebilir | Leke ve su tutmaz |
+| Tipik kullanım | Genel duvar ve zemin | Tezgah arası, duş, yoğun kullanılan ıslak alanlar |
+| Renk | Zamanla koyulaşabilir | Rengini uzun süre korur |
+
+### Zeminde açık derz uyarısı
+
+Beyaz ya da çok açık derz zeminde yürüme izlerini ve kiri çabuk gösterir. Zeminde açık renk karo kullanıyorsanız bile derzi bir ton koyu, örneğin açık gri seçmek bakımı kolaylaştırır.
+
+### Kararı görerek verin
+
+Ürün sayfalarındaki döşeme önizleyicide derz rengini, derz genişliğini ve döşeme düzenini değiştirerek aynı karonun ne kadar farklı göründüğünü deneyebilirsiniz.
+
+**Derz rengi karodan açık mı koyu mu olmalı?** Kesin bir kural yoktur. Yüzeyin tek parça görünmesini istiyorsanız karoya en yakın tonu, döşeme düzenini vurgulamak istiyorsanız kontrast tonu seçin. Zeminde, kirlenmeyi daha az göstermesi için karodan bir ton koyu derz pratik bir tercihtir.
+
+**Epoksi derz nerede kullanılmalı?** Leke ve su riskinin yüksek olduğu yerlerde: mutfak tezgah arası, duş alanı ve yoğun kullanılan ıslak zeminler. Uygulaması çimento esaslı derzden zordur ve deneyim ister.
+
+**Derz kaç milimetre olmalı?** Rektifiyeli karolarda yaklaşık 2 mm, rektifiyesiz karolarda 3 mm ve üzeri yaygındır. Kesin değer için karonun üretici önerisine uyun.
+
+## Banyo için karo nasıl seçilir? Zemin, duvar ve duş alanı
+
+https://okanberk-dev.github.io/fayans/rehber/banyo-icin-karo-secimi/
+
+Kısa cevap: Banyo zemininde kaymazlık sınıfı R10 ve üzeri, mat yüzeyli porselen karo; duvarda duvar seramiği ya da porselen karo seçin. Duş zemininde küçük ebatlı karo veya mozaik eğime daha kolay uyar ve fazla derz çizgisi tutunmayı artırır. Hangi karoyu seçerseniz seçin, ıslak alanlarda karonun altına su yalıtımı yapılmalıdır.
+
+### Zemin: önce kaymazlık
+
+Banyo zemini ıslandığında en çok önem taşıyan özellik kaymazlıktır. Mat ya da hafif dokulu porselen karolar, cilalı yüzeylere göre ıslakken daha iyi tutunur. Ürün bilgilerinde kaymazlık sınıfına (R9–R13) bakın; konut banyosunda genellikle R10 ve üzeri tercih edilir.
+
+### Duş alanı: eğim ve derz
+
+Duş zemini suyu gidere yönlendirmek için eğimli yapılır. Dört yöne (zarf) eğimli bir zeminde büyük karolar eğime uymak için kesilmelidir; 10×10 cm gibi küçük ebatlar ve mozaikler ise eğime kendiliğinden uyar. Küçük karolardaki fazla derz çizgisi ayak altında ek tutunma da sağlar.
+
+Lineer (kanal) gider kullanıldığında eğim tek yöne verilebilir; bu durumda büyük ebatlı karolar da duş zemininde rahatça kullanılabilir.
+
+### Duvar: renk ve sır için en uygun yer
+
+Banyo duvarı yürüme yükü taşımadığı için parlak ve renkli duvar seramiklerinin en iyi değerlendirildiği yerdir. Parlak sır suyu emmez, sabun kalıntısı da kolayca silinir. Duş arkasında koyu, lavabo tarafında açık bir karo kullanmak küçük banyolarda derinlik algısı yaratır.
+
+### Yalıtım ve derz
+
+Karo ve derz tek başına su yalıtımı değildir. Duş alanında ve ıslak zeminlerde karonun altına sürme su yalıtımı uygulanmalı, köşeler yalıtım bandıyla güçlendirilmelidir. Derzde, özellikle duş alanında, leke ve su tutmayan epoksi derz tercih edilebilir.
+
+### Küçük banyolar için ipuçları
+
+- Zemin ve duvarda aynı karoyu ya da aynı tonu sürdürmek mekânı bütün gösterir.
+- Büyük ebatlı zemin karosu daha az derz çizgisi demektir; küçük zeminlerde sakin bir görünüm verir.
+- Dikey döşenen ince uzun karolar tavanı yüksek gösterir.
+
+**Banyo zemininde parlak karo kullanılır mı?** Islak zeminlerde önerilmez; parlak ve cilalı yüzeyler ıslakken kaygan olabilir. Parlak karoyu duvarda, mat karoyu zeminde kullanmak hem güvenli hem dengeli bir çözümdür.
+
+**Duş zemini için hangi karo ebadı iyidir?** Dört yöne eğimli duş zemininde 10×10 cm ve altı karolar ya da mozaik eğime kolay uyar. Lineer gider varsa büyük ebatlı karolar da kullanılabilir.
+
+**Banyoda karonun altına yalıtım gerekir mi?** Evet. Duş alanı ve ıslak zeminlerde karonun altına su yalıtımı yapılmalıdır; karo ve derz suyu tek başına durdurmaz.
+
+Kaynaklar: [DGUV: EN 16165 kaymazlık standardı hakkında sorular](https://www.dguv.de/ifa/pruefung-zertifizierung/pruefung-von-bodenbelaegen/faq-zur-din-en-16165/index-2.jsp)
+
+## Karo ve fayans döşeme şekilleri
+
+https://okanberk-dev.github.io/fayans/rehber/karo-doseme-sekilleri/
+
+Kısa cevap: En az fire veren ve en kolay uygulanan düzen, derzlerin üst üste geldiği düz döşemedir. Şaşırtmalı düzende uzun kenarı 38 cm ve üzeri karolarda kaydırma, karo boyunun üçte birini geçmemelidir. Çapraz ve balıksırtı döşeme mekâna hareket katar; ikisinde de fire payını %15'e çıkarın.
+
+### Sekiz döşeme düzeni
+
+- **Düz:** Derzler iki yönde de üst üste gelir. En hızlı uygulanan ve en az kesim isteyen düzendir; küçük ölçü farkını saklamaz, bu yüzden kalibresi eşit karo ister.
+- **Yarım şaşırtmalı:** Her sıra karonun yarısı kadar kayar. Klasik metro ve tuğla görünümü verir. Küçük ve orta boy karolar içindir.
+- **Üçte bir şaşırtmalı:** Her sıra karo boyunun üçte biri kadar kayar. Uzun ve büyük karolarda yarım kaydırmanın yerini alır.
+- **Dikey:** Dikdörtgen karo dik durur, derzler hizalıdır. Gözü yukarı taşır; alçak tavanlı banyo ve dar tezgah arası için iyi bir seçimdir.
+- **Çapraz:** Kare karolar 45° döner. Dar mekânda köşegen çizgiler alanı geniş gösterir; duvar diplerinde üçgen kesim çıkar.
+- **Balıksırtı:** Dikdörtgen karolar birbirine dik oturur ve zikzak kurar. Her karo iki yönden hizalandığı için uygulaması yavaştır.
+- **Sepet örgü:** Yatay ve dikey ikililer sırayla dizilir, dokuma gibi görünür. Niş, giriş ve küçük zeminlerde güzel durur.
+- **Halı:** Desenli karo ortada kalır, düz karo çerçeve olur. Çerçevenin genişliği duvar dibindeki kesimi karşılar.
+
+### Hangi düzen, hangi ebat, ne kadar fire?
+
+| Düzen | Uygun ebat | Fire | Mekâna etkisi |
+| --- | --- | --- | --- |
+| Düz | Bütün ebatlar | %10, geniş ve sade alanda %5 | Sakin, ızgara belirgin |
+| Yarım şaşırtmalı | Uzun kenarı 38 cm'nin altındaki karolar | %10 | Klasik tuğla ritmi |
+| Üçte bir şaşırtmalı | 30×60, 60×120 cm | %10 | Uzun, akan çizgiler |
+| Dikey | 7,5×30, 10×30, 60×120 cm | %10 | Tavanı yüksek gösterir |
+| Çapraz (45°) | Kare karolar | %15 | Dar alanı geniş gösterir |
+| Balıksırtı | Boyu eninin katı olan karolar: 7,5×15, 7,5×30, 10×20 cm | %15 | Yönü olan, hareketli yüzey |
+| Sepet örgü | Boyu eninin iki katı olan karolar | %10 | Dokuma hissi, küçük alanlarda |
+| Halı | 20×20 cm desenli karo ve düz çerçeve | %15 | Alanı tanımlar, girişte ve masa altında |
+
+### Büyük karoda neden üçte bir kaydırma?
+
+Uzun karolar fırından çok hafif bombeli çıkabilir ve en yüksek nokta karonun ortasındadır. Yarım kaydırmada bir karonun ortası komşusunun ucuna denk gelir; iki kenar arasında dudak, yani kot farkı belirir. Kaydırmayı üçte birde tutmak bu farkı azaltır.
+
+Amerikan uygulama standardı ANSI A108.02 de aynı sınırı koyar: kaydırılan kenarı 38 cm (15 inç) ve üzeri olan karolarda kaydırma en fazla %33 olur. Karonuzun kutusunda ya da föyünde ayrı bir öneri varsa ona uyun.
+
+### Döşemeye nereden başlanır?
+
+1. Odanın iki yöndeki orta çizgisini işaretleyin ve karoları yapıştırmadan, kuru dizin.
+2. Kenara yarım karodan dar bir şerit kalıyorsa başlangıcı yarım karo kaydırın. İki yandaki kesimler eşitlenir ve genişler.
+3. Kapıdan girince ilk görülen kenara tam karo getirin; kesimleri dolap altına ya da kapı arkasına bırakın.
+4. Duvar diplerinde ve kolon çevresinde birkaç milimetre hareket payı bırakın. Bu boşluğu süpürgelik ya da silikon kapatır.
+
+### Mekâna göre seçim
+
+- **Dar koridor:** Dikdörtgen karoyu koridorun enine yatırın ya da kare karoyu çapraz döşeyin.
+- **Alçak tavanlı banyo:** İnce uzun karoyu dikey döşeyin; derz çizgileri gözü yukarı taşır.
+- **Küçük mutfak:** 10×10 cm düz ya da 7,5×15 cm yarım şaşırtmalı düzen, tezgah arasında az kesim ister.
+- **Açık plan salon:** 60×120 cm karoyu düz ya da üçte bir kaydırmayla döşeyin; az derz yüzeyi bütün gösterir.
+
+Seçtiğiniz karoyu ürün sayfasındaki önizleyicide farklı düzenlerle döşeyip karşılaştırabilirsiniz. Miktarı [fayans hesaplama aracına](https://okanberk-dev.github.io/fayans/fayans-hesaplama/) düzenin fire payını girerek bulun.
+
+**Fayans düz mü şaşırtmalı mı döşenmeli?** İkisi de doğrudur. Düz döşeme sakin durur ama karoların ölçüce birbirine çok yakın olmasını ister. Şaşırtmalı döşeme küçük ölçü farklarını gizler. Büyük ebatlarda kaydırmayı karo boyunun üçte biriyle sınırlayın.
+
+**Balıksırtı döşeme için hangi ebat uygundur?** Boyu eninin tam katı olan karolar: 7,5×15, 7,5×30 ya da 10×20 cm gibi. Karo ne kadar uzun ve darsa balıksırtı o kadar belirgin görünür.
+
+**Çapraz döşemede neden daha çok fire çıkar?** Duvar dibindeki her karo 45° kesilir ve artan üçgen çoğu zaman başka bir yere uymaz. Bu yüzden %10 yerine %15 fire ayrılır.
+
+Kaynaklar: [CTEF: Kaydırma oranı ve derz genişliği (ANSI A108.02)](https://www.ceramictilefoundation.org/blog/offsets-grout-joints-customer-expectations)
+
+## Karo ve fayans ölçüleri: 1 m² kaç adet eder?
+
+https://okanberk-dev.github.io/fayans/rehber/karo-olculeri/
+
+Kısa cevap: 1 m²'ye kaç karo gittiğini bulmak için 10.000'i karonun santimetre cinsinden en × boy çarpımına bölün. 60×120 cm karodan 1,39 adet, 60×60'tan 2,78, 30×60'tan 5,56, 20×20'den 25, 10×10'dan 100 adet gider. Derz bu sayıyı çok az düşürür ve hesapta yok sayılır.
+
+### Ebatlara göre 1 m²'deki karo sayısı
+
+| Ebat | 1 karonun alanı | 1 m²'deki adet | 10 m² için, %10 fireyle |
+| --- | --- | --- | --- |
+| 7,5×15 cm | 0,0113 m² | 88,89 | 978 |
+| 7,5×30 cm | 0,0225 m² | 44,44 | 489 |
+| 10×10 cm | 0,01 m² | 100 | 1.100 |
+| 10×20 cm | 0,02 m² | 50 | 550 |
+| 15×15 cm | 0,0225 m² | 44,44 | 489 |
+| 20×20 cm | 0,04 m² | 25 | 275 |
+| 20×60 cm | 0,12 m² | 8,33 | 92 |
+| 25×40 cm | 0,1 m² | 10 | 110 |
+| 30×30 cm | 0,09 m² | 11,11 | 123 |
+| 30×60 cm | 0,18 m² | 5,56 | 62 |
+| 30×90 cm | 0,27 m² | 3,70 | 41 |
+| 40×40 cm | 0,16 m² | 6,25 | 69 |
+| 45×45 cm | 0,2025 m² | 4,94 | 55 |
+| 60×60 cm | 0,36 m² | 2,78 | 31 |
+| 60×120 cm | 0,72 m² | 1,39 | 16 |
+| 80×80 cm | 0,64 m² | 1,56 | 18 |
+| 90×90 cm | 0,81 m² | 1,23 | 14 |
+| 100×100 cm | 1 m² | 1 | 11 |
+| 120×120 cm | 1,44 m² | 0,69 | 8 |
+| 120×240 cm | 2,88 m² | 0,35 | 4 |
+
+Son sütun 10 m² için %10 fire dahil, yukarı yuvarlanmış adettir. Karolar kutuyla satıldığı için siparişte bir üst kutuya tamamlayın.
+
+### Listede olmayan ebat için formül
+
+**1 m²'deki adet = 10.000 ÷ (en × boy)**, ölçüler santimetre.
+
+Örnek: 25×40 cm karo 1.000 cm² kaplar. 10.000 ÷ 1.000 = 10 adet.
+
+Derzi hesaba katmak isterseniz ene ve boya derz genişliğini ekleyin. 10×10 cm karoda 3 mm derz adedi 100'den 94'e indirir. Bu fark fire payının içinde kalır; bu yüzden siparişi derzsiz hesapla verin.
+
+### Etiketteki ölçü neden tam tutmaz?
+
+Katalogdaki 60×60 cm, karonun nominal yani adlandırma ölçüsüdür. Üretim ölçüsü bundan birkaç milimetre küçük olabilir; aradaki farkı derz tamamlar. Fırından çıkan karolar ölçülerine göre kalibre numarasıyla gruplanır. Kenarları taşlanarak eşitlenen rektifiyeli karolarda bu fark çok azalır ve derz daraltılabilir.
+
+### Kutu etiketi nasıl okunur?
+
+- **Ebat:** Nominal ölçü, bazen üretim ölçüsüyle birlikte.
+- **Adet ve m²:** Bir kutunun kapladığı alan. Kutu hesabında bu sayıyı kullanın.
+- **Ton:** Renk partisi. Bütün kutularda aynı olmalıdır.
+- **Kalibre:** Ölçü grubu. Farklı kalibreler aynı yüzeyde derzi bozar.
+- **Kalite:** Birinci kalite ya da daha düşük sınıf.
+- **Kullanım simgeleri:** Duvar, zemin, dona dayanım ve kaymazlık bilgisi.
+
+### Hangi ebat nereye uyar?
+
+- **Küçük (15 cm ve altı):** Tezgah arası, niş ve eğimli duş zemini. Çok derz, güçlü ritim.
+- **Orta (20–45 cm):** Mutfak ve banyo zemini, desenli karo, terrazzo.
+- **Büyük (60×60 cm ve üzeri):** Salon, koridor, geniş duvar. Az derz; düzgün zemin ve deneyimli uygulama ister.
+- **Plaka (120×240 cm ve üzeri):** Duş duvarı, tezgah ve masa yüzeyi. Taşıması ve kesimi özel ekip ister.
+
+**60x120 fayans 1 m² kaç adet?** 1,39 adet. Bir karo 0,72 m², iki karo 1,44 m² kaplar. 10 m² için %10 fire dahil 16 karo, ikili kutularda 8 kutu gerekir.
+
+**60x60 seramik 1 m² kaç adet?** 2,78 adet. Bir karo 0,36 m² kaplar. 10 m² için %10 fire dahil 31 karo gerekir.
+
+**30x60 seramik 1 m² kaç adet?** 5,56 adet. Bir karo 0,18 m² kaplar. 10 m² için %10 fire dahil 62 karo gerekir.
+
+**Küçük odada büyük karo kullanılır mı?** Evet. Büyük karo daha az derz çizgisi demektir ve küçük odayı sakin gösterir. Kenarda dar şerit kalmaması için karoları döşemeden önce kuru dizin.
+
+Kaynaklar: [ISO 13006: Seramik karolar, tanımlar ve sınıflandırma](https://www.iso.org/standard/63406.html)
+
+## Mutfak tezgah arası için fayans seçimi
+
+https://okanberk-dev.github.io/fayans/rehber/mutfak-tezgah-arasi/
+
+Kısa cevap: Tezgah arası için parlak sırlı duvar seramiği ya da porselen karo seçin; ikisinin de yüzeyi yağı ve suyu emmez, silinerek temizlenir. Tezgah ile üst dolap arası çoğu mutfakta 50–60 cm'dir. 10×10 cm karodan beş ya da altı sıra bu boşluğu kapatır. Derzde leke tutmayan epoksi ya da karoya yakın bir ton bakımı kolaylaştırır.
+
+### Önce boşluğu ölçün, sonra ebadı seçin
+
+Tezgah üstünden üst dolabın altına kadar olan yüksekliği üç ayrı noktadan ölçün; en küçük değeri esas alın. Yükseklik karo sırasına ne kadar yakın bölünürse o kadar az kesim çıkar.
+
+| Karo | 50 cm boşluk | 55 cm boşluk | 60 cm boşluk |
+| --- | --- | --- | --- |
+| 10×10 cm | **4,9** | 5,4 | **5,9** |
+| 7,5×15 cm, yatay | 6,5 | **7,1** | 7,8 |
+| 7,5×30 cm, dikey | 1,7 | 1,8 | **2,0** |
+| 15×15 cm | 3,3 | 3,6 | **4,0** |
+| 20×20 cm | 2,5 | 2,7 | **3,0** |
+| 30×30 cm mozaik file | 1,7 | 1,8 | **2,0** |
+| 60×120 cm, yatay | 0,8 | **0,9** | **1,0** |
+
+İşaretli değerler tam sayıya yakındır; bu düzenler üstte ya da altta dar şerit bırakmadan biter. Kesim kaçınılmazsa onu üst dolabın altına getirin; göz tezgah çizgisine daha çok bakar.
+
+### Seramik mi, porselen mi, mozaik mi?
+
+- **Parlak sırlı duvar seramiği:** Renk ve ışık için en geniş seçenek. Kolay kesildiği için priz çevresinde işi hızlandırır.
+- **Büyük porselen karo:** 60×120 cm karo yatay kullanıldığında boşluğu tek parça yükseklikle geçer; derz yok denecek kadar azdır.
+- **Mozaik:** Kavisli köşe ve nişlere uyar. Derz yüzeyi çok olduğundan derz seçimi daha önemlidir.
+
+### Ocak arkası
+
+Seramik ve porselen yüksek sıcaklıkta pişirildiği için ocak ısısından etkilenmez. Zayıf halka derzdir: çimento esaslı derz ısıya dayanır ama yağı emer, epoksi derz leke tutmaz ama her ürünün bir sıcaklık sınırı vardır. Ocağın hemen arkasında epoksi kullanacaksanız ürün föyündeki sınıra bakın.
+
+### Derz rengi ve genişliği
+
+Küçük sırlı karoda 2–3 mm derz yeterlidir. Açık derz kobalt ve zümrüt gibi koyu sırlarda ızgarayı öne çıkarır, kırık beyaz karoda ise yüzeyi sakin tutar. Yağ sıçrayan bölgede saf beyaz çimento derz çabuk sararır; açık gri ya da epoksi tercih edin. Ayrıntı için [derz rengi rehberine](https://okanberk-dev.github.io/fayans/rehber/derz-rengi-nasil-secilir/) bakın.
+
+### Uygulamada üç ayrıntı
+
+- Prizleri karonun tam ortasına ya da derz kesişimine getirecek şekilde planlayın.
+- Tezgahla duvarın birleştiği çizgiyi derzle değil, derz renginde silikonla kapatın; tezgah ve duvar farklı çalışır, sert derz çatlar.
+- Açıkta biten kenar için sırlı kenar parçası ya da ince metal profil ayırın.
+
+### Kaç kutu gerekir?
+
+3 m uzunluğunda, 60 cm yüksekliğinde bir tezgah arası 1,80 m²'dir. %10 fireyle 1,98 m² olur. Kutusu 0,50 m² olan 10×10 cm karodan **4 kutu** gerekir. L ya da U tezgahta her duvarı ayrı satır olarak [hesaplama aracına](https://okanberk-dev.github.io/fayans/fayans-hesaplama/) girin.
+
+**Tezgah arası fayans yüksekliği kaç cm olmalı?** Çoğu mutfakta tezgah ile üst dolap arası 50–60 cm'dir ve fayans bu boşluğun tamamını kaplar. Üst dolap yoksa raf hizasına ya da tavana kadar çıkabilirsiniz.
+
+**Tezgah arasına porselen karo olur mu?** Olur. Porselen karo leke tutmaz ve büyük ebatlarda çok az derzle döşenir. Kesimi seramikten zordur; priz delikleri için elmas uçlu alet gerekir.
+
+**Eski fayansın üstüne yeni fayans döşenir mi?** Eski karolar yerinden oynamıyorsa ve yüzey düz, temiz ve yağsızsa mümkündür. Uygun astar ve gelişmiş (C2 sınıfı) yapıştırıcı gerekir. Toplam kalınlık prizleri ve tezgah birleşimini etkiler; önceden ölçün.
+
+## Fayans hesaplama
+
+https://okanberk-dev.github.io/fayans/fayans-hesaplama/
+
+Kısa cevap: Kaç kutu karo gerektiğini bulmak için önce kaplanacak alanı en × boy ile hesaplayın ve kapı, pencere gibi boşlukları çıkarın. Sonra düz döşemede %10, çapraz, balıksırtı ya da desenli döşemede %15 fire ekleyin. Son olarak sonucu bir kutunun kapladığı m²'ye bölün ve yukarı yuvarlayın.
+
+### Formül ve örnek
+
+**Kutu sayısı = (Toplam alan − Boşluklar) × (1 + Fire oranı) ÷ Kutu m²**, sonuç yukarı yuvarlanır.
+
+Örnek: 3 m × 2,4 m bir duvar 7,20 m²'dir. 0,9 m × 2,1 m'lik kapı (1,89 m²) çıkarıldığında 5,31 m² kalır. %10 fire eklenince 5,84 m² olur. Kutusu 0,50 m² olan bir karodan 5,84 ÷ 0,50 = 11,68, yani **12 kutu** gerekir.
+
+### Örnek: 2 × 2,4 m banyo
+
+Tavanı 2,40 m olan bu banyonun dört duvarı 21,12 m² eder. 0,9 × 2,1 m kapı düşülünce 19,23 m² kalır; zemin 4,80 m²'dir.
+
+| Yüzey | Net alan | %10 fireyle | Karo | Kutu |
+| --- | --- | --- | --- | --- |
+| Duvarlar | 19,23 m² | 21,15 m² | 10×10 cm, kutusu 0,50 m² | **43** |
+| Zemin | 4,80 m² | 5,28 m² | 40×40 cm, kutusu 1,28 m² | **5** |
+
+### Hazır tablo: kaç m² için kaç kutu?
+
+| Ebat | Bir kutu | 3 m² | 5 m² | 10 m² | 15 m² | 20 m² | 30 m² | 50 m² |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 7,5×15 cm | 0,495 m² | 7 | 12 | 23 | 34 | 45 | 67 | 112 |
+| 7,5×30, 15×15, 30×30 cm | 0,99 m² | 4 | 6 | 12 | 17 | 23 | 34 | 56 |
+| 10×10 cm | 0,50 m² | 7 | 11 | 22 | 33 | 44 | 66 | 110 |
+| 20×20 cm | 1,00 m² | 4 | 6 | 11 | 17 | 22 | 33 | 55 |
+| 40×40 cm | 1,28 m² | 3 | 5 | 9 | 13 | 18 | 26 | 43 |
+| 60×60, 60×120 cm | 1,44 m² | 3 | 4 | 8 | 12 | 16 | 23 | 39 |
+| 80×80 cm | 1,92 m² | 2 | 3 | 6 | 9 | 12 | 18 | 29 |
+
+Değerlere %10 fire eklenmiş ve sonuç yukarı yuvarlanmıştır.
+
+### Fire payı ne kadar olmalı?
+
+| Döşeme | Önerilen fire |
+| --- | --- |
+| Geniş ve sade alanda düz döşeme | %5–10 |
+| Düz ya da şaşırtmalı döşeme | %10 |
+| Çapraz (45°) ya da balıksırtı | %15 |
+| Desenli karo (desen hizalanır) | %15 |
+| Küçük ve çok köşeli alanlar | %15 ve üzeri |
+
+### Hepsini aynı partiden alın
+
+Karolar üretim partisine göre ton ve kalibre (ölçü) bakımından küçük farklar gösterebilir. İhtiyacınızın tamamını tek seferde ve aynı partiden alın; kutuların üzerindeki parti ve ton bilgisinin aynı olmasına dikkat edin. İleride kırılan bir karoyu değiştirebilmek için bir kutu fazladan saklamanızı öneririz.
+
+**Fayans metrekaresi nasıl hesaplanır?** Yüzeyin enini boyuyla çarpın, kapı ve pencere alanlarını çıkarın. 3 m eninde ve 2,4 m yüksekliğinde bir duvar 7,20 m² eder; 0,9 × 2,1 m kapı düşülünce 5,31 m² kalır.
+
+**Fire payı neden eklenir?** Kesimler, kırılan karolar ve köşelerde oluşan artıklar için. Fire eklenmezse iş bitmeden malzeme tükenebilir ve sonradan alınan karo farklı bir üretim partisinden gelebilir.
+
+**Kutu sayısı neden yukarı yuvarlanır?** Karolar kutu hâlinde satıldığı için hesaplanan değer küsuratlı çıksa bile bir üst tam sayıya yuvarlanır.
+
+**Sonradan karo eklersem renk farkı olur mu?** Olabilir. Karolar üretim partisine göre ton ve kalibre farkı gösterebilir. Bu yüzden ihtiyacın tamamını aynı partiden almak ve onarım için bir kutu fazladan saklamak önerilir.
+
+## Derz dolgusu hesaplama
+
+https://okanberk-dev.github.io/fayans/derz-hesaplama/
+
+Kısa cevap: Derz miktarını karolar arasındaki boşluğun hacmi belirler. 10×10 cm, 8 mm kalınlığında karo 3 mm derzle döşendiğinde 1 m² için yaklaşık 0,77 kg; 60×120 cm, 9 mm karo 2 mm derzle döşendiğinde yaklaşık 0,07 kg çimento esaslı derz gerekir. Sonuca %10 pay ekleyin.
+
+### Formül
+
+**kg/m² = (A + B) ÷ (A × B) × kalınlık × derz genişliği × 1,6**
+
+A ve B karonun eni ile boyu, bütün ölçüler milimetredir. 1,6 çimento esaslı derzin yaklaşık yoğunluğudur (kg/L); epoksi derzde benzer bir değer kullanılır. Kesin sarfiyat ürün föyünde yazar.
+
+Örnek: 100 × 100 mm karo, 8 mm kalınlık, 3 mm derz. (100 + 100) ÷ (100 × 100) × 8 × 3 × 1,6 = 0,77 kg/m². 10 m² için 7,7 kg, %10 payla yaklaşık 8,5 kg eder.
+
+### Yaygın ebatlar için derz sarfiyatı
+
+| Karo | Kalınlık | 2 mm derz | 3 mm derz | 5 mm derz |
+| --- | --- | --- | --- | --- |
+| 2,5×2,5 cm | 5 mm | 1,28 kg | 1,92 kg | 3,20 kg |
+| 7,5×15 cm | 8 mm | 0,51 kg | 0,77 kg | 1,28 kg |
+| 10×10 cm | 8 mm | 0,51 kg | 0,77 kg | 1,28 kg |
+| 15×15 cm | 8 mm | 0,34 kg | 0,51 kg | 0,85 kg |
+| 20×20 cm | 8 mm | 0,26 kg | 0,38 kg | 0,64 kg |
+| 30×60 cm | 9 mm | 0,14 kg | 0,22 kg | 0,36 kg |
+| 60×60 cm | 9 mm | 0,10 kg | 0,14 kg | 0,24 kg |
+| 60×120 cm | 9 mm | 0,07 kg | 0,11 kg | 0,18 kg |
+| 80×80 cm | 10 mm | 0,08 kg | 0,12 kg | 0,20 kg |
+
+Pay eklenmemiş yaklaşık değerlerdir.
+
+### Sonucu ne değiştirir?
+
+- **Karo küçüldükçe** derz çizgisi uzar. Mozaik, aynı alanda büyük karonun onlarca katı derz ister.
+- **Derz iki katına çıkarsa** miktar da iki katına çıkar.
+- **Yapıştırıcı derze taşarsa** boşluk azalır, renk bozulur. Fazla yapıştırıcıyı kurumadan temizleyin.
+
+### Paket alırken
+
+Bütün paketleri aynı renk ve üretim partisinden alın. Suyla karılan çimento esaslı derz saklanmaz; bir seferde sürebileceğiniz kadar hazırlayın. Onarım için ağzı kapalı küçük bir paket ayırın.
+
+**10 m² fayans için kaç kilo derz gerekir?** Ebada bağlıdır. 3 mm derzle 10×10 cm karoda %10 pay dahil yaklaşık 8,5 kg, 20×20 cm karoda 4,3 kg gerekir. 60×60 cm karoda 2 mm derzle yaklaşık 1,1 kg yeter.
+
+**Derz dolgusu miktarı neden karo kalınlığına bağlı?** Derz, karonun yan yüzleri arasındaki boşluğu dolduğu için karo ne kadar kalınsa boşluk o kadar derindir ve o kadar çok malzeme alır.
+
+## Karoyu odada deneyin
+
+https://okanberk-dev.github.io/fayans/odada-dene/
+
+Duvar ve zemin karosunu canlı bir banyoda deneyin. Derz rengini ve döşemeyi değiştirin, odayı gün ışığında ve akşam görün. Ücretsiz, üyelik gerekmez.
+
+- **Işığı akşama çekin:** Gündüz parlak sır pencereyi yansıtır, akşam lambaları. Koyu renkler lamba altında birkaç ton ağırlaşır; mat yüzeyler iki ışıkta da daha az değişir.
+- **Derzi değiştirin:** Açık derz ızgarayı çizer, karoya yakın ton yüzeyi birleştirir. Aynı karoda iki derz, iki ayrı duvar gibi durur.
+- **Yakınlaşın:** Uzaktan düz görünen yüzeyde yakından karonun tonu, damarı ve derz payı okunur. Kararı iki mesafeden bakarak verin.
+- **Numuneyle bitirin:** Ekran, rengin son hâlini gösteremez. Seçiminizi daralttıktan sonra numuneyi kendi duvarınıza koyun, gündüz ve akşam bakın.
+
+**Karolar gerçek ölçüsünde mi görünüyor?** Evet. Odanın arka duvarı 4,20 m eninde ve 2,75 m yüksekliğindedir. Seçtiğiniz karo bu duvara ve zemine kendi ölçüsü ve derz payıyla döşenir; 10×10 cm karoda bir sıraya yaklaşık 41 karo sığar.
+
+**Kendi banyomun fotoğrafını kullanabilir miyim?** Hayır, araç örnek bir banyoyla çalışır. Kendi duvarınız için ölçüyü alın; fayans hesaplama aracı kapıyı ve pencereyi düşüp kaç kutu gerektiğini hesaplar.
+
+**Ekrandaki renk karonun gerçek rengi mi?** Yakındır ama aynısı değildir. Renk ekranın ayarına, karonun parlaklığına ve odanın ışığına göre değişir. Sipariş vermeden önce numune isteyin.
+
+**Seçimimi nasıl saklarım ya da paylaşırım?** Seçiminiz sayfanın adresine yazılır. "Bağlantıyı kopyala" düğmesiyle adresi alın; açan kişi aynı odayı görür. "Görseli indir" düğmesi odanın o anki hâlini resim olarak kaydeder.
+
+**Araç ücretli mi, üyelik gerekiyor mu?** Ücretsizdir ve üyelik gerekmez. Oda tarayıcınızda çizilir, seçimleriniz bir sunucuya gönderilmez.
+
+## Karo ve fayans sözlüğü
+
+https://okanberk-dev.github.io/fayans/rehber/karo-sozlugu/
+
+- **Astar:** Karo yapıştırılmadan önce yüzeye sürülen, emiciliği düzenleyen ve tutunmayı artıran sıvı kat.
+- **Balıksırtı:** Dikdörtgen karoların birbirine dik açıyla, uçları kenarlara dayanarak dizildiği zikzak döşeme düzeni.
+- **Bisküvi:** Karonun sırın altında kalan pişmiş gövdesi. Kesildiğinde ya da kenarı kırıldığında görünen kısımdır.
+- **C2TE S1:** Çimento esaslı karo yapıştırıcısı sınıfı (EN 12004). C çimento esaslı, 2 gelişmiş yapışma, T azaltılmış kayma, E uzatılmış çalışma süresi, S1 esneyebilen harç demektir.
+- **Çift taraflı yapıştırma:** Yapıştırıcının hem zemine hem karonun arkasına sürülmesi. Büyük ebatlarda karonun altında boşluk kalmasını önler.
+- **Cilalı yüzey:** Porselen karonun makineyle parlatılmış, ayna gibi yansıtan yüzeyi. Islakken kaygan olabilir; duvar ve kuru zemin içindir.
+- **Çimento karo:** Pişirilmeden, renkli çimentonun preslenmesiyle yapılan geleneksel desenli zemin karosu. Bugün aynı görünümü seramik ve porselen desenli karolar verir.
+- **Çini:** Sıraltı ya da sırüstü tekniğiyle elde bezenen, Türk seramik geleneğinin duvar karosu ve kap türü. İznik ve Kütahya en bilinen merkezleridir.
+- **Derz:** Yan yana gelen karolar arasında bırakılan boşluk ve onu dolduran malzeme. Ustalar fuga da der.
+- **Derz dolgusu:** Derz boşluğunu dolduran harç. Çimento esaslı (CG) ve reaktif reçineli, yani epoksi (RG) türleri vardır (EN 13888).
+- **Dilatasyon:** Geniş yüzeylerde ve duvar diplerinde bırakılan, yapının hareketini karşılayan esnek boşluk. Silikon ya da profille kapatılır.
+- **Dona dayanım:** Karonun donma ve çözülme döngüsünde çatlamadan kalabilmesi. Balkon, teras ve cephede beyan edilmiş olması gerekir.
+- **Dudak:** Yan yana iki karonun kenarları arasındaki yükseklik farkı. Büyük ebatta ve yarım kaydırmalı döşemede daha kolay oluşur.
+- **Emprenye:** Gözenekli yüzeye emdirilen koruyucu. Pişmiş toprak ve doğal taşta gerekir, sırlı seramik ve porselende gerekmez.
+- **Epoksi derz:** İki bileşenli reçine esaslı derz dolgusu. Su ve leke tutmaz; uygulaması hızlı ve deneyimli çalışma ister.
+- **Fayans:** Sırlı seramik karoya günlük dilde verilen ad; en çok duvar karosu için kullanılır. Adı İtalya'daki Faenza kentinden gelir.
+- **File:** Mozaik parçalarını bir arada tutan ağ ve bu ağla birleşmiş tabaka. En yaygın ölçü 30×30 cm'dir.
+- **Fire:** Kesim, kırık ve köşelerde artan karolar için hesaba eklenen pay. Düz döşemede %10, çapraz ve desenlide %15 alınır.
+- **Kalibre:** Fırından çıkan karoların gerçek ölçüsüne göre ayrıldığı grup. Aynı yüzeyde tek kalibre kullanılmalıdır.
+- **Kaymazlık sınıfı:** Zeminin tutunmasını gösteren sınıf. Ayakkabıyla basılan alanda R9'dan R13'e, çıplak ayakta A, B ve C diye artar.
+- **Lapatto:** Yarı parlak, kısmen cilalanmış porselen yüzey. Mat ile cilalı arasında durur.
+- **Mozaik:** Kenarı genellikle 1–5 cm olan küçük parçaların file üzerinde birleştiği kaplama.
+- **Nominal ölçü:** Karonun adlandırıldığı yuvarlak ölçü. Üretim ölçüsü bundan birkaç milimetre küçük olabilir.
+- **PEI sınıfı:** Sırlı karonun yüzey aşınmasına dayanımı; 0'dan 5'e kadar artar (EN ISO 10545-7). Konut zemini için genellikle PEI 3 ve üzeri seçilir.
+- **Porselen karo:** Su emmesi %0,5 ve altında olan yoğun gövdeli karo. Zemin, ıslak alan ve dış mekân için uygundur.
+- **Rektifiye:** Karonun kenarlarının pişirildikten sonra taşlanarak tam ölçüye getirilmesi. Yaklaşık 2 mm dar derze izin verir.
+- **Sır:** Seramiğin üstünde eriyip camlaşan ince tabaka. Rengi ve parlaklığı verir, yüzeyi su geçirmez yapar.
+- **Sıraltı:** Desenin pişmiş ya da kurumuş gövdeye boyanıp üstünün saydam sırla kaplandığı teknik. İznik çinileri böyle yapılır.
+- **Su emme:** Karonun ağırlığına oranla içine alabildiği su. Sınıflandırmanın temelidir: porselende %0,5 ve altı, duvar karosunda genellikle %10'un üzeri.
+- **Su yalıtımı:** Islak alanda karonun altına sürülen geçirimsiz tabaka. Karo ve derz tek başına yalıtım sayılmaz.
+- **Süpürgelik:** Zemin ile duvarın birleştiği çizgiyi ve hareket payını kapatan alçak şerit.
+- **Şaşırtmalı döşeme:** Her sıranın bir öncekine göre yarım ya da üçte bir karo kaydırıldığı düzen.
+- **Terrakota:** Sırsız pişmiş toprak. Sıcak kiremit tonlu ve gözeneklidir.
+- **Terrazzo:** Taş ve mermer kırıklarının çimento ya da reçineyle birleştirilip silindiği zemin. Türkiye'de mozaik zemin ya da karo mozaik diye de bilinir.
+- **Ton:** Aynı ürünün üretim partisine göre ayrılan renk grubu. Kutuların üstünde numarayla yazar; bir yüzeyde tek ton kullanılır.
+- **Zellige:** Fas geleneğinden gelen, elle kesilen sırlı küçük karo. Ton ve yüzey farkları karakterinin parçasıdır.
+
+## Malzemeler
+
+### Duvar seramiği
+
+https://okanberk-dev.github.io/fayans/malzeme/duvar-seramigi/
+
+Duvar seramiği, günlük dilde fayans diye bilinen; gözenekli gövdeli, sırlı yüzeyli ve iç mekân duvarları için üretilen hafif karodur. Parlak ve canlı sırların en iyi durduğu yer duvardır. Mutfak tezgah arasından duş nişine, renk ve ışıkla oynamak istediğiniz yüzeyler için.
+
+- Su emme: Genellikle %10'un üzerinde (BIII grubu)
+- Kullanım: İç mekân duvarları
+- Derz: 2–3 mm
+- Fire payı: Düz döşemede %10, çapraz ve balıksırtında %15
+- Bakım: Sırlı yüzey nemli bezle silinir, emprenye istemez
+- Nerede kullanılır: Mutfak tezgah arası, Banyo ve duş duvarları, Lavabo arkası ve nişler, Vurgu duvarları
+
+**Fayans ile duvar seramiği aynı şey mi?** Günlük dilde evet. Fayans, adını İtalya'nın Faenza kentinden alan sırlı seramiğin Türkçedeki karşılığıdır ve en çok duvar karosu için kullanılır. Teknik belgelerde aynı ürün duvar karosu ya da duvar seramiği diye geçer.
+
+**Duvar seramiği zemine döşenir mi?** Önerilmez. Duvar seramikleri gözenekli gövdeleri ve sırlarıyla yürüme yükü ve aşınma için tasarlanmamıştır. Zemin için porselen karo seçin.
+
+**Parlak sırlı karo mutfakta leke tutar mı?** Sırlı yüzey su ve leke geçirmez, silinerek temizlenir. Tezgah arasında en hassas bölge derzdir; leke tutmayan epoksi derz tercih edilebilir.
+
+### Mermer görünümlü porselen
+
+https://okanberk-dev.github.io/fayans/malzeme/mermer-gorunumlu-porselen/
+
+Mermer görünümlü porselen, doğal mermerin damar desenini porselen karo yüzeyine taşıyan ve mermere göre çok daha az bakım isteyen karodur. Mermerin akışkan damarları, porselenin dayanıklılığıyla. Büyük ebatlarda az derzle geniş, kesintisiz yüzeyler için.
+
+- Su emme: %0,5 ve altı (BIa grubu)
+- Kullanım: İç mekân zemini ve duvarları
+- Derz: Rektifiyeli karoda yaklaşık 2 mm, karoyla aynı tonda
+- Fire payı: %10; damarlar eşlenerek döşeniyorsa %15
+- Bakım: Emprenye istemez; asitli sıvılardan mermer gibi etkilenmez
+- Nerede kullanılır: Salon ve giriş zemini, Banyo zemini ve duvarları, Mutfak tezgah arası, Lavabo ve dolap arkası duvarları
+
+**Mermer görünümlü porselen ile doğal mermer arasındaki fark nedir?** Doğal mermer gözeneklidir; limon ve sirke gibi asitli sıvılardan etkilenir ve düzenli emprenye ister. Porselen karo ise çok düşük su emmesi sayesinde leke tutmaz ve emprenye gerektirmez.
+
+**Cilalı porselen banyoda kullanılır mı?** Duvarda kullanılabilir. Islak zeminlerde kaymazlık değeri düşük olabileceği için mat ya da yarı mat yüzey tercih edin.
+
+### Terrazzo görünümlü porselen
+
+https://okanberk-dev.github.io/fayans/malzeme/terrazzo-gorunumlu-porselen/
+
+Terrazzo görünümlü porselen, taş ve mermer kırıklarının bağlayıcıyla birleştirildiği geleneksel terrazzo (mozaik) zemini andıran porselen karodur. Kırıkların neşesi, porselenin pratikliği. Renkli kırıklar mekânın tekstil ve aksesuar renklerini birbirine bağlar.
+
+- Su emme: %0,5 ve altı (BIa grubu)
+- Kullanım: Mutfak, banyo, giriş ve mağaza zemini
+- Derz: 2–3 mm, zemin tonuna yakın açık gri
+- Fire payı: Düz döşemede %10
+- Bakım: Cila ve emprenye istemez
+- Nerede kullanılır: Mutfak ve yemek alanı zemini, Giriş holü, Kafe ve mağaza zemini, Banyo zemini
+
+**Gerçek terrazzo ile terrazzo görünümlü porselen arasındaki fark nedir?** Geleneksel terrazzo yerinde dökülüp silinir ya da hazır plaka olarak üretilir; derzsiz görünür ama uygulaması uzun sürer. Terrazzo görünümlü porselen hazır karodur; daha hızlı döşenir, leke tutmaz ve ince derzlerle görünür.
+
+### Beton ve taş görünümlü porselen
+
+https://okanberk-dev.github.io/fayans/malzeme/beton-ve-tas-gorunumlu-porselen/
+
+Beton ve taş görünümlü porselen; brüt beton, traverten ve koyu taş gibi doğal yüzeylerin dokusunu taşıyan, sade ve geniş alanlar için kullanılan porselen karodur. Sakin, mat ve dokulu yüzeyler. Geniş zeminlerde büyük ebatla az derz, sade bir arka plan.
+
+- Su emme: %0,5 ve altı (BIa grubu)
+- Kullanım: Zemin ve duvar; uygun ürünlerde dış mekân
+- Derz: Rektifiyeli karoda yaklaşık 2 mm, ton-sür-ton
+- Fire payı: %10
+- Uygulama: 60×120 cm ve üzerinde çift taraflı yapıştırma
+- Nerede kullanılır: Salon ve açık plan yaşam alanları, Ofis ve mağaza zemini, Banyo zemini ve duvarları, Uygun ürünlerde balkon ve teras
+
+**Taş görünümlü porselen dış mekânda kullanılır mı?** Porselen karo, su emmesi çok düşük olduğu için dış mekâna en uygun karo türüdür. Yine de ürünün dona dayanıklı olduğunun beyan edilmesine ve dış mekân için yeterli kaymazlık sınıfına sahip olmasına dikkat edin.
+
+**Büyük ebatlı karoyu kim döşemeli?** 60×120 cm ve üzeri karolar düzgün bir zemin, uygun yapıştırıcı ve çift taraflı sürme ister. Büyük ebat deneyimi olan bir uygulayıcıyla çalışmanızı öneririz.
+
+### Desenli karo
+
+https://okanberk-dev.github.io/fayans/malzeme/desenli-karo/
+
+Desenli karo, yüzeyindeki motif yan yana gelen karolarla tamamlanan, çoğunlukla 20×20 cm ölçüsünde üretilen dekoratif karodur. Çimento karo geleneğinden gelen bir dil. Tek karoda yarım kalan çizgiler, dört karo bir araya geldiğinde desene dönüşür.
+
+- Yaygın ölçü: 20×20 cm
+- Kullanım: Zemin, tezgah arası, vurgu duvarı
+- Derz: 2 mm, desenin zemin renginde
+- Fire payı: %15; kesimler desene göre hizalanır
+- Döşeme: Odanın ortasından başlanır
+- Nerede kullanılır: Mutfak ve banyo zemini, Giriş holünde halı etkisi, Tezgah arası ve vurgu duvarı, Merdiven rıhtları
+
+**Desenli karoda neden daha fazla fire gerekir?** Desenin kenarlarda ve kesimlerde doğru devam etmesi için karolar hizalanarak kesilir; bu da düz karoya göre daha fazla artık çıkarır. Genellikle %15 fire önerilir.
+
+**Desenli karo hangi derz rengiyle kullanılır?** Desenin zemin rengine yakın bir derz, motifin derz çizgisiyle bölünmesini önler ve deseni öne çıkarır.
+
+### Mozaik
+
+https://okanberk-dev.github.io/fayans/malzeme/mozaik/
+
+Mozaik, genellikle 1–5 cm kenarlı küçük parçaların file (ağ) arkalı tabakalar hâlinde birleştirildiği kaplama malzemesidir. Küçük parçalar, esnek yüzeyler. Kavisli duvarlar, nişler ve duş zemini gibi zor geometrilerde kolayca şekil alır.
+
+- Parça ölçüsü: Genellikle 1–5 cm
+- File: 30×30 cm, yaklaşık 0,09 m²
+- Kullanım: Duş, niş, tezgah arası, kavisli yüzey
+- Derz: 1,5–2 mm
+- Fire payı: %10
+- Nerede kullanılır: Duş nişi ve duş zemini, Tezgah arası, Kavisli duvarlar ve kolonlar, Vurgu bantları
+
+**Mozaik nasıl hesaplanır?** Mozaik file (tabaka) hâlinde gelir. Kaplanacak alanı bir filenin alanına bölün: 30×30 cm file 0,09 m²'dir. Kutu içeriği ürün sayfasında yazar; fayans hesaplama aracına kutu m² değerini girerek kutu sayısını bulabilirsiniz.
+
+**Mozaik için derz rengi nasıl seçilir?** Çok sayıda derz çizgisi olduğundan ton-sür-ton ya da karodan hafif açık bir derz yüzeyi sakin tutar. Kontrast derz ise ızgarayı belirginleştirir.
+
+### Pişmiş toprak
+
+https://okanberk-dev.github.io/fayans/malzeme/pismis-toprak/
+
+Pişmiş toprak (terrakota) karo, kilin pişirilmesiyle elde edilen, sıcak kiremit tonlu ve gözenekli bir zemin karosudur. Toprağın sıcak tonu ve el emeği karakteri. Mutfak, kış bahçesi ve desenli karoya çerçeve olarak.
+
+- Yüzey: Sırsız, gözenekli
+- Kullanım: Mutfak, veranda, çerçeve zemini
+- Derz: 5 mm ve üzeri, sıcak gri ya da bej
+- Fire payı: %10
+- Bakım: Uygulamadan sonra emprenye, sonra dönemsel yenileme
+- Nerede kullanılır: Mutfak zemini, Kış bahçesi ve veranda, Desenli karoya çerçeve, Rustik ve Akdeniz tarzı mekânlar
+
+**Pişmiş toprak karo bakım ister mi?** Evet. Sırsız pişmiş toprak gözenekli olduğu için uygulamadan sonra emprenye edilmesi ve kullanım yoğunluğuna göre bakımının yenilenmesi önerilir.
+
+## Ürünler
+
+| Ürün | Tür | Yüzey | Kullanım | Ebat (cm) | Kutu |
+| --- | --- | --- | --- | --- | --- |
+| [Kobalt Sır](https://okanberk-dev.github.io/fayans/urun/kobalt-sir/) | mavi duvar seramiği | Parlak | Duvar | 7,5×15, 10×10 ve 15×15 | 7,5×15: 44 adet, 0,495 m²; 10×10: 50 adet, 0,50 m²; 15×15: 44 adet, 0,99 m² |
+| [Damar Beyaz](https://okanberk-dev.github.io/fayans/urun/damar-beyaz/) | mermer görünümlü porselen karo | Mat | Duvar, Zemin | 60×120 | 60×120: 2 adet, 1,44 m² |
+| [Mıcır Açık](https://okanberk-dev.github.io/fayans/urun/micir-acik/) | terrazzo görünümlü porselen karo | Mat | Zemin | 40×40 | 40×40: 8 adet, 1,28 m² |
+| [Pergel](https://okanberk-dev.github.io/fayans/urun/pergel/) | desenli seramik karo | Mat | Duvar, Zemin | 20×20 | 20×20: 25 adet, 1,00 m² |
+| [Zümrüt Sır](https://okanberk-dev.github.io/fayans/urun/zumrut-sir/) | yeşil duvar seramiği | Parlak | Duvar | 7,5×30 ve 10×10 | 7,5×30: 44 adet, 0,99 m²; 10×10: 50 adet, 0,50 m² |
+| [Damar Gece](https://okanberk-dev.github.io/fayans/urun/damar-gece/) | siyah mermer görünümlü karo | Cilalı | Zemin | 60×60 | 60×60: 4 adet, 1,44 m² |
+| [Beton Gri](https://okanberk-dev.github.io/fayans/urun/beton-gri/) | beton görünümlü porselen karo | Mat | Zemin | 80×80 | 80×80: 3 adet, 1,92 m² |
+| [Traverten Kum](https://okanberk-dev.github.io/fayans/urun/traverten-kum/) | traverten görünümlü porselen karo | Mat | Duvar, Zemin | 60×120 | 60×120: 2 adet, 1,44 m² |
+| [Kireç Sır](https://okanberk-dev.github.io/fayans/urun/kirec-sir/) | kırık beyaz duvar seramiği | Parlak | Duvar | 10×10 ve 15×15 | 10×10: 50 adet, 0,50 m²; 15×15: 44 adet, 0,99 m² |
+| [Derin Mavi](https://okanberk-dev.github.io/fayans/urun/derin-mavi/) | mavi seramik mozaik | Parlak | Duvar | 30×30 | 30×30: 11 adet, 0,99 m² |
+| [Antrasit](https://okanberk-dev.github.io/fayans/urun/antrasit/) | antrasit porselen karo | Mat | Zemin | 60×120 | 60×120: 2 adet, 1,44 m² |
+| [Toprak](https://okanberk-dev.github.io/fayans/urun/toprak/) | pişmiş toprak karo | Mat | Zemin | 20×20 | 20×20: 25 adet, 1,00 m² |
+
+### Birlikte kullanılan karolar
+
+- Kobalt Sır ile Damar Beyaz: Zeminde beyaz mermer damarı kobaltın ritmini sakinleştirir.
+- Kobalt Sır ile Kireç Sır: Aynı seriden kırık beyaz; bant ya da dama düzeninde birlikte döşenir.
+- Kobalt Sır ile Toprak: Kiremit tonu maviyi ısıtır, Akdeniz mutfağı hissi verir.
+- Zümrüt Sır ile Mıcır Açık: Açık terrazzo zemin koyu yeşili dengeler.
+- Zümrüt Sır ile Traverten Kum: Kum tonu yeşilin yanında doğal ve sıcak durur.
+- Zümrüt Sır ile Kireç Sır: Aynı seriden kırık beyazla yarım duvar düzeni kurulur.
+- Kireç Sır ile Pergel: Duvar sakin kalır, desenli zemin öne çıkar.
+- Kireç Sır ile Kobalt Sır: Aynı seriden kobaltla bant ya da dama düzeni kurulur.
+- Kireç Sır ile Mıcır Açık: Terrazzo kırıkları beyaz duvara renk taşır.
+- Damar Beyaz ile Kobalt Sır: Tezgah arasındaki mavi sıra, zeminin damarıyla dengelenir.
+- Damar Beyaz ile Antrasit: Aynı ebatta açık ve koyu; giriş ile salonu ayırır.
+- Damar Beyaz ile Zümrüt Sır: Banyoda yeşil duvar, mermer görünümlü zemin.
+- Damar Gece ile Kireç Sır: Kırık beyaz duvar siyah zemini yumuşatır.
+- Damar Gece ile Damar Beyaz: Duvarda açık, zeminde koyu mermer.
+- Damar Gece ile Traverten Kum: Kum tonu duvar, siyah zeminle sıcak bir kontrast kurar.
+- Mıcır Açık ile Zümrüt Sır: Banyoda koyu yeşil duvarın altında açık bir zemin.
+- Mıcır Açık ile Derin Mavi: Mozaik duvarın mavisi kırıklarda tekrar eder.
+- Mıcır Açık ile Beton Gri: Aynı mekânda kırıklı ve düz gri alanları ayırır.
+- Beton Gri ile Kobalt Sır: Gri zemin, parlak mavi duvarı öne çıkarır.
+- Beton Gri ile Traverten Kum: Soğuk gri ile sıcak kum tonu birbirini dengeler.
+- Beton Gri ile Derin Mavi: Gri zemin üstünde mavi mozaik niş.
+- Antrasit ile Traverten Kum: Koyu zemin, açık traverten duvar.
+- Antrasit ile Damar Beyaz: Aynı ebatta açık ve koyu iki alan.
+- Antrasit ile Kireç Sır: Kırık beyaz sırlı duvar koyu zemini aydınlatır.
+- Traverten Kum ile Antrasit: Açık duvar, koyu zemin.
+- Traverten Kum ile Zümrüt Sır: Kum tonu zemin, yeşil duvarın yanında doğal durur.
+- Traverten Kum ile Damar Gece: Siyah mermer görünümlü zeminle güçlü bir kontrast.
+- Pergel ile Toprak: Aynı 20×20 cm ölçüyle çerçeve; derzler hizada buluşur.
+- Pergel ile Kireç Sır: Kırık beyaz duvar, deseni öne çıkarır.
+- Pergel ile Antrasit: Desenli alanı koyu ve düz bir zeminle çevreler.
+- Derin Mavi ile Mıcır Açık: Terrazzo zemindeki mavi kırıklar mozaikle buluşur.
+- Derin Mavi ile Kireç Sır: Mozaik nişin çevresinde sakin, kırık beyaz duvar.
+- Derin Mavi ile Beton Gri: Gri zemin mavi tonları öne çıkarır.
+- Toprak ile Pergel: Desenli karonun çevresinde sıcak bir çerçeve.
+- Toprak ile Kireç Sır: Kireç tonlu duvarla Akdeniz mutfağı.
+- Toprak ile Kobalt Sır: Kiremit zemin, kobalt tezgah arası.
+
+## Sık sorulan sorular
+
+**Fayans ile seramik aynı şey mi?** Günlük dilde çoğu zaman evet. Fayans sırlı duvar karosunun yaygın adıdır; seramik ise duvar ve yer karolarının tamamını kapsayan daha geniş bir terimdir. Teknik belgelerde ayrım su emme oranına göre yapılır.
+
+**Seramik ile porselen karo arasındaki fark nedir?** Temel fark su emme oranıdır. Porselen karo %0,5 ve altında su emer; yoğun gövdesi sayesinde zemin, ıslak alan ve dış mekân için uygundur. Duvar seramiği daha gözenekli ve hafiftir; iç mekân duvarlarında ve canlı sırlar istenen yüzeylerde kullanılır.
+
+**Banyo zemininde hangi karoyu kullanmalıyım?** Kaymazlık sınıfı R10 ve üzeri, mat yüzeyli porselen karo. Parlak ve cilalı yüzeyler ıslakken kaygan olabilir.
+
+**Ürünleri görmeden nasıl karar verebilirim?** Ürün sayfalarındaki döşeme önizleyicide derz rengini, derz genişliğini ve döşeme düzenini deneyebilirsiniz. Karoyu odada deneyin sayfası ise seçtiğiniz karoyu gerçek ölçüsüyle bir banyoya döşer; odayı gün ışığında ve akşam görürsünüz. Kesin karar için numune isteyin; rengi mekânın kendi ışığında görün.
+
+**Sitedeki görseller fotoğraf mı?** Hayır. Ürün ve mekân görselleri üç boyutlu görselleştirmedir; karolar gerçek ölçüleriyle döşenmiştir. Ekran ayarları rengi değiştirebilir, son karar için numuneye bakın.
+
+**Kaç kutu karo almalıyım?** Alanı en × boy ile hesaplayın, boşlukları çıkarın, düz döşemede %10, çapraz ya da desenli döşemede %15 fire ekleyin ve kutu m²'sine bölüp yukarı yuvarlayın. Fayans hesaplama aracı bunu sizin için yapar.
+
+**1 m² için kaç adet fayans gerekir?** 10.000'i karonun santimetre cinsinden en × boy çarpımına bölün. 10×10 cm karodan 100, 20×20 cm karodan 25, 60×120 cm karodan 1,39 adet gider.
+
+**Aynı üründen sonradan ek alırsam renk farkı olur mu?** Karolar üretim partisine göre ton ve kalibre farkı gösterebilir. İhtiyacın tamamını aynı partiden almak ve onarım için bir kutu fazladan saklamak önerilir.
+
+**Nasıl sipariş verebilirim?** Sitede online satış yok; siparişler teklifle ilerler. Ürün sayfasında kutu sayısını hesaplayın ve "Bize ulaşın" düğmesine basın: ürün, ebat ve kutu sayısı iletişim formuna kendiliğinden eklenir. Formu gönderdiğinizde size fiyat teklifiyle dönüyoruz; teklifi onayladığınızda ödeme ve teslimat ayrıntılarını paylaşıyoruz.
+
+**Fiyatlar neden sitede yazmıyor?** Fiyat; ürüne, ebada ve kutu sayısına göre teklifle verilir. Ürün sayfasındaki hesabı yapıp formu gönderdiğinizde miktar teklife hazır olur.
+

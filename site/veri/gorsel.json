@@ -1,0 +1,683 @@
+{
+ "_doku": {
+  "antrasit": {
+   "ozet": "c59aced3bf69",
+   "renk": "#3C3D42"
+  },
+  "beton": {
+   "ozet": "b3c516168019",
+   "renk": "#9D9E99"
+  },
+  "damar-beyaz": {
+   "ozet": "1d9957c271c1",
+   "renk": "#EDEEEB"
+  },
+  "damar-gece": {
+   "ozet": "0b9677083c5b",
+   "renk": "#18191C"
+  },
+  "kirec-sir": {
+   "ozet": "582425f133fb",
+   "renk": "#EFECE5"
+  },
+  "kobalt-sir": {
+   "ozet": "05ee1b0618f1",
+   "renk": "#223EAB"
+  },
+  "kum": {
+   "ozet": "dc0ef58e4206",
+   "renk": "#D6CDBE"
+  },
+  "micir": {
+   "ozet": "2a4521ceaefb",
+   "renk": "#DFDCD5"
+  },
+  "mozaik": {
+   "ozet": "76e0097f0a70",
+   "renk": "#5974B9"
+  },
+  "pergel": {
+   "ozet": "89c90408b224",
+   "renk": "#ACB1C8"
+  },
+  "terrakota": {
+   "ozet": "25931e33c341",
+   "renk": "#B96444"
+  },
+  "traverten": {
+   "ozet": "739976396a1d",
+   "renk": "#D7C8AE"
+  },
+  "zumrut-sir": {
+   "ozet": "fffb45e8baec",
+   "renk": "#115B44"
+  }
+ },
+ "_oda": {
+  "boylar": [
+   1200,
+   2400
+  ],
+  "boyut": [
+   2400,
+   1500
+  ],
+  "duvar": [
+   -2.1,
+   0,
+   4.2,
+   2.75
+  ],
+  "kamera": [
+   0,
+   -5.0,
+   1.55
+  ],
+  "kaydir": [
+   0.0,
+   -0.154125
+  ],
+  "notr": 0.6,
+  "olcek": {
+   "gun": 2.5,
+   "gunyansi": 16,
+   "lamba": 4,
+   "lambayansi": 16
+  },
+  "ozet": "8291dc29a8bb",
+  "sinir": 0.27831,
+  "yari": [
+   0.5625,
+   0.3515625
+  ],
+  "zemin": [
+   -2.1,
+   -2.4,
+   4.2,
+   2.4
+  ]
+ },
+ "duvar/dar": {
+  "ad": "sirli-duvar-dar",
+  "boy": 1080,
+  "en": 1080,
+  "ozet": "fbccfcdbf4eb",
+  "renk": "#EBE8E4",
+  "w": [
+   720,
+   1080
+  ]
+ },
+ "duvar/genis": {
+  "ad": "sirli-duvar-genis",
+  "boy": 900,
+  "en": 2400,
+  "ozet": "9830d60e835f",
+  "renk": "#E5E2DE",
+  "w": [
+   720,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "duvar/orta": {
+  "ad": "sirli-duvar-orta",
+  "boy": 900,
+  "en": 1800,
+  "ozet": "583ac4807e57",
+  "renk": "#E9E7E2",
+  "w": [
+   720,
+   1080,
+   1600,
+   1800
+  ]
+ },
+ "kart/antrasit": {
+  "ad": "antrasit-antrasit-porselen-karo",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "e062ae66b8c0",
+  "renk": "#2B2C33",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/beton-gri": {
+  "ad": "beton-gri-beton-gorunumlu-porselen-karo",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "4da2ede19d8f",
+  "renk": "#959691",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/damar-beyaz": {
+  "ad": "damar-beyaz-mermer-gorunumlu-porselen-karo",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "bb7558249455",
+  "renk": "#E3E3E2",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/damar-gece": {
+  "ad": "damar-gece-siyah-mermer-gorunumlu-karo",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "e8cfe03daa36",
+  "renk": "#2B2C30",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/derin-mavi": {
+  "ad": "derin-mavi-mavi-seramik-mozaik",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "37b35eb2f2d4",
+  "renk": "#536CAE",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/kirec-sir": {
+  "ad": "kirec-sir-kirik-beyaz-duvar-seramigi",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "c1cd684f6c96",
+  "renk": "#DEDBD5",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/kobalt-sir": {
+  "ad": "kobalt-sir-mavi-duvar-seramigi",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "45ac81453063",
+  "renk": "#3F57AB",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/micir-acik": {
+  "ad": "micir-acik-terrazzo-gorunumlu-porselen-karo",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "6c911aa2fc5b",
+  "renk": "#D8D5CE",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/pergel": {
+  "ad": "pergel-desenli-seramik-karo",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "b6a632dcf2b7",
+  "renk": "#A1A8C1",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/toprak": {
+  "ad": "toprak-pismis-toprak-karo",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "ccc61ad6c87a",
+  "renk": "#AB5630",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/traverten-kum": {
+  "ad": "traverten-kum-traverten-gorunumlu-porselen-karo",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "a7487fdecd10",
+  "renk": "#D0C0A7",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/zumrut-sir": {
+  "ad": "zumrut-sir-yesil-duvar-seramigi",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "209e9eb0e40c",
+  "renk": "#3A7360",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "mekan/banyo": {
+  "ad": "banyo-dikey-zumrut-terrazzo-zemin",
+  "boy": 1200,
+  "en": 1920,
+  "ozet": "09839c54951f",
+  "renk": "#6A907A",
+  "w": [
+   640,
+   1080,
+   1600,
+   1920
+  ]
+ },
+ "mekan/derz": {
+  "ad": "kobalt-fayans-uc-derz-rengi",
+  "boy": 1000,
+  "en": 2400,
+  "ozet": "da8006ad9e4c",
+  "renk": "#344EA6",
+  "w": [
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "mekan/eksik": {
+  "ad": "bir-karosu-eksik-duvar",
+  "boy": 1000,
+  "en": 2000,
+  "ozet": "8cc848b9b67a",
+  "renk": "#314CA5",
+  "w": [
+   640,
+   1080,
+   1600,
+   2000
+  ]
+ },
+ "mekan/giris": {
+  "ad": "giris-pergel-hali-pismis-toprak-cerceve",
+  "boy": 1200,
+  "en": 1920,
+  "ozet": "3a3c00ab978e",
+  "renk": "#CDBBB5",
+  "w": [
+   640,
+   1080,
+   1600,
+   1920
+  ]
+ },
+ "mekan/mutfak": {
+  "ad": "mutfak-kobalt-tezgah-arasi-beyaz-mermer-zemin",
+  "boy": 1200,
+  "en": 1920,
+  "ozet": "2568a41cb8d0",
+  "renk": "#A9A9B8",
+  "w": [
+   640,
+   1080,
+   1600,
+   1920
+  ]
+ },
+ "mekan/yasam": {
+  "ad": "yasam-traverten-duvar-antrasit-zemin",
+  "boy": 1200,
+  "en": 1920,
+  "ozet": "fd72b8827aed",
+  "renk": "#9C8F7B",
+  "w": [
+   640,
+   1080,
+   1600,
+   1920
+  ]
+ },
+ "odada/antrasit": {
+  "ad": "antrasit-antrasit-porselen-karo-banyoda",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "4c819cc1383a",
+  "renk": "#B7B7A9",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/beton-gri": {
+  "ad": "beton-gri-beton-gorunumlu-porselen-karo-banyoda",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "9be936c5e910",
+  "renk": "#8A93AC",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/damar-beyaz": {
+  "ad": "damar-beyaz-mermer-gorunumlu-porselen-karo-banyoda",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "ff2049206673",
+  "renk": "#B7B8AC",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/damar-gece": {
+  "ad": "damar-gece-siyah-mermer-gorunumlu-karo-banyoda",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "d3a38fddf262",
+  "renk": "#B3AC95",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/derin-mavi": {
+  "ad": "derin-mavi-mavi-seramik-mozaik-banyoda",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "b77fb9ab8001",
+  "renk": "#9AA3B1",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/kirec-sir": {
+  "ad": "kirec-sir-kirik-beyaz-duvar-seramigi-banyoda",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "e21892c8fe2b",
+  "renk": "#DBD9C9",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/kobalt-sir": {
+  "ad": "kobalt-sir-mavi-duvar-seramigi-banyoda",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "bbde78d5ec44",
+  "renk": "#9BA3BB",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/micir-acik": {
+  "ad": "micir-acik-terrazzo-gorunumlu-porselen-karo-banyoda",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "9c7af674c6f1",
+  "renk": "#A7B0BD",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/pergel": {
+  "ad": "pergel-desenli-seramik-karo-banyoda",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "3e4a7ab348df",
+  "renk": "#CFD0C7",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/toprak": {
+  "ad": "toprak-pismis-toprak-karo-banyoda",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "74c625377bb5",
+  "renk": "#D5C0AA",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/traverten-kum": {
+  "ad": "traverten-kum-traverten-gorunumlu-porselen-karo-banyoda",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "d712440337d7",
+  "renk": "#D5CBAE",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/zumrut-sir": {
+  "ad": "zumrut-sir-yesil-duvar-seramigi-banyoda",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "38a808d454ce",
+  "renk": "#96AA96",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "yuzey/antrasit": {
+  "ad": "antrasit-antrasit-porselen-karo",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "994c5bb29588",
+  "renk": "#4B4B4E",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/beton-gri": {
+  "ad": "beton-gri-beton-gorunumlu-porselen-karo",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "9b43a7ba3168",
+  "renk": "#A0A19A",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/damar-beyaz": {
+  "ad": "damar-beyaz-mermer-gorunumlu-porselen-karo",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "5d2d01831ac0",
+  "renk": "#E4E4E0",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/damar-gece": {
+  "ad": "damar-gece-siyah-mermer-gorunumlu-karo",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "5098d1e2a397",
+  "renk": "#38393C",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/derin-mavi": {
+  "ad": "derin-mavi-mavi-seramik-mozaik",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "2057b37cf42c",
+  "renk": "#586BA2",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/kirec-sir": {
+  "ad": "kirec-sir-kirik-beyaz-duvar-seramigi",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "d782faa5330f",
+  "renk": "#D6D2CB",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/kobalt-sir": {
+  "ad": "kobalt-sir-mavi-duvar-seramigi",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "417f9b706034",
+  "renk": "#4B5FA8",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/micir-acik": {
+  "ad": "micir-acik-terrazzo-gorunumlu-porselen-karo",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "644dea183418",
+  "renk": "#DCD8CF",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/pergel": {
+  "ad": "pergel-desenli-seramik-karo",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "1881ff9857a6",
+  "renk": "#AFB2C2",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/toprak": {
+  "ad": "toprak-pismis-toprak-karo",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "b6242663705d",
+  "renk": "#B3603D",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/traverten-kum": {
+  "ad": "traverten-kum-traverten-gorunumlu-porselen-karo",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "ab3892174c3b",
+  "renk": "#D7C7AF",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/zumrut-sir": {
+  "ad": "zumrut-sir-yesil-duvar-seramigi",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "48fef39e44c4",
+  "renk": "#467664",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ }
+}
