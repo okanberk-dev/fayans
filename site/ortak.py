@@ -9,6 +9,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
+import gorseller
 import icerik as I
 
 KOK_DIZIN = Path(__file__).resolve().parent.parent
@@ -20,23 +21,23 @@ URUNLER = json.loads((SITE / "veri" / "urunler.json").read_text(encoding="utf-8"
 KATEGORI = {k["slug"]: k for k in I.KATEGORILER}
 URUN = {u["slug"]: u for u in URUNLER}
 REHBER = {r["slug"]: r for r in I.REHBERLER}
-AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
-BUGUN = os.environ.get("SIRLI_TARIH") or date.today().isoformat()
+AYLAR = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+BUGUN = os.environ.get("TAYLAND_TARIH") or date.today().isoformat()
 
 TUR = {
-    "duvar-seramigi": "duvar seramiği",
-    "mermer-gorunumlu-porselen": "mermer görünümlü porselen karo",
-    "terrazzo-gorunumlu-porselen": "terrazzo görünümlü porselen karo",
-    "beton-ve-tas-gorunumlu-porselen": "taş görünümlü porselen karo",
-    "desenli-karo": "desenli seramik karo",
-    "mozaik": "seramik mozaik",
-    "pismis-toprak": "pişmiş toprak karo",
+    "ceramic-wall-tiles": "ceramic wall tile",
+    "marble-effect-porcelain": "marble-effect porcelain tile",
+    "terrazzo-effect-porcelain": "terrazzo-effect porcelain tile",
+    "concrete-and-stone-effect-porcelain": "stone-effect porcelain tile",
+    "patterned-tiles": "patterned ceramic tile",
+    "mosaic-tiles": "ceramic mosaic",
+    "terracotta-tiles": "terracotta tile",
 }
 TUR_URUN = {
-    "beton-gri": "beton görünümlü porselen karo",
-    "traverten-kum": "traverten görünümlü porselen karo",
+    "concrete-grey": "concrete-effect porcelain tile",
+    "travertine-sand": "travertine-effect porcelain tile",
 }
-DERZ_RENK = [("#EDEBE4", "Kireç beyazı"), ("#BDBCB6", "Açık gri"), ("#6E7177", "Koyu gri"), ("#1B1C1E", "Siyah")]
+DERZ_RENK = [("#EDEBE4", "Off-white"), ("#BDBCB6", "Light grey"), ("#6E7177", "Dark grey"), ("#1B1C1E", "Black")]
 
 GORSEL = {}      # veri/gorsel.json; build.py doldurur
 SURUM = {"v": ""}  # CSS ve JS'in içerik özeti; tarayıcı önbelleği güncellemede tazelenir
@@ -53,29 +54,28 @@ def bos(v):
     return v is None or str(v).strip() == "" or "[" in str(v)
 
 
-def tarih_tr(iso):
+def tarih_yazi(iso):
     y, a, g = iso.split("-")
-    return f"{int(g)} {AYLAR[int(a) - 1]} {y}"
+    return f"{int(g)}\u00a0{AYLAR[int(a) - 1]}\u00a0{y}"
 
 
-def sayi_tr(x, ondalik=2):
-    s = f"{x + 1e-9:,.{ondalik}f}"  # 0,495 → 0,50 (ikili kayan nokta aşağı yuvarlamasın)
-    return s.replace(",", "X").replace(".", ",").replace("X", ".")
+def sayi_yaz(x, ondalik=2):
+    return f"{x + 1e-9:,.{ondalik}f}"  # 0.495 → 0.50 (ikili kayan nokta aşağı yuvarlamasın)
 
 
 def sayi_kisa(x, en_cok=4):
-    """Gereksiz sıfırları atar: 0,0100 → 0,01."""
-    s = sayi_tr(x, en_cok)
-    return s.rstrip("0").rstrip(",") if "," in s else s
+    """Gereksiz sıfırları atar: 0.0100 → 0.01."""
+    s = sayi_yaz(x, en_cok)
+    return s.rstrip("0").rstrip(".") if "." in s else s
 
 
-def m2_tr(x):
-    """Kutu alanı: 0,50 ama 0,495."""
-    return sayi_tr(x) if abs(round(x, 2) - x) < 1e-6 else sayi_kisa(x)
+def m2_yaz(x):
+    """Kutu alanı: 0.50 ama 0.495."""
+    return sayi_yaz(x) if abs(round(x, 2) - x) < 1e-6 else sayi_kisa(x)
 
 
 def ebat_sayi(ebat):
-    return [float(p.replace(",", ".")) for p in ebat.split("×")]
+    return [float(p) for p in ebat.split("×")]
 
 
 def ebat_x(ebat):
@@ -89,26 +89,13 @@ def kutu_m2(ebat, adet):
 
 
 def bas_harf(s):
-    """Cümle düzeni: yalnızca ilk harf büyük (i → İ)."""
-    return ("İ" if s[:1] == "i" else s[:1].upper()) + s[1:]
+    """Cümle düzeni: yalnızca ilk harf büyük."""
+    return s[:1].upper() + s[1:]
 
 
-def ek_dir(kelime):
-    """Türkçe ek-fiil: duvar seramiği → seramiğidir, karo → karodur, mozaik → mozaiktir."""
-    son_unlu = next((c for c in reversed(kelime.lower()) if c in "aıeioöuü"), "e")
-    unlu = {"a": "ı", "ı": "ı", "e": "i", "i": "i", "o": "u", "u": "u", "ö": "ü", "ü": "ü"}[son_unlu]
-    sert = kelime[-1].lower() in "çfhkpsşt"
-    return kelime + ("t" if sert else "d") + unlu + "r"
-
-
-def ek_dan(ad, kesme=True):
-    """Ayrılma hâli: Kobalt Sır'dan, Damar Beyaz'dan, Toprak'tan, Beton Gri'den."""
-    son_unlu = next((c for c in reversed(ad.lower()) if c in "aıeioöuü"), "e")
-    return ad + ("'" if kesme else "") + ("t" if ad[-1].lower() in "çfhkpsşt" else "d") + ("a" if son_unlu in "aıou" else "e") + "n"
-
-
-def ek_da(ad, kesme=True):
-    return ek_dan(ad, kesme)[:-1]
+def cogul(ad):
+    """blue ceramic wall tile → blue ceramic wall tiles; mozaik sayılmaz, olduğu gibi kalır."""
+    return ad + "s" if ad.endswith("tile") else ad
 
 
 def duz_metin(h):
@@ -116,20 +103,20 @@ def duz_metin(h):
 
 
 _BIRIM = re.compile(r"(?<=\d) (?=(?:m²|cm|mm|kg|m|TL)(?![^\W_]))")
-_ARALIK = re.compile(r"\d+(?:,\d+)?–\d+(?:,\d+)?\u00a0(?:mm|cm|m²|kg|m)(?![^\W_])")
+_ARALIK = re.compile(r"\d+(?:\.\d+)?–\d+(?:\.\d+)?\u00a0(?:mm|cm|m²|kg|m)(?![^\W_])")
 _KESME = re.compile(r"(?<=[^\W_])(?:'|&#x27;)(?=[^\W_])")
 _YANYANA = re.compile(r"(<(script|style|svg|textarea|select)\b.*?</\2>)|(</(?:a|button|strong|span|small)>)(?=<(?:a|button|strong|span|small)\b)", re.S)
 _TIRNAK = re.compile(r'(?:"|&quot;)(?=\S)([^"&<>]{1,90}?)(?<=\S)(?:"|&quot;)')
 
 
 def kesme(metin):
-    """Sır'ın → Sır’ın"""
+    """tile's → tile’s"""
     return _KESME.sub("’", metin)
 
 
 def tipografi(h):
     """Kesme işaretlerini ve tırnakları kıvırır, sayıyı biriminden ayırmaz, "2–3 mm" satır sonunda bölünmez. Betiklere dokunmaz.
-    Yan yana ögelerin arasına boşluk koyar: metni düz okuyan tarayıcılar "ulaşınNumune" diye birleştirmesin."""
+    Yan yana ögelerin arasına boşluk koyar: metni düz okuyan tarayıcılar "usSamples" diye birleştirmesin."""
     def duzelt(m):
         if m[1]:
             return m[1]
@@ -159,32 +146,25 @@ def tur(u):
 
 
 def tur_ad(u):
-    """Renkli ve aranan ad: mavi duvar seramiği."""
+    """Renkli ve aranan ad: blue ceramic wall tile."""
     return I.URUN_EK.get(u["slug"], {}).get("ad") or tur(u)
 
 
 def alan_cumle(alanlar):
-    if alanlar == ["Duvar"]:
-        return "Duvarda kullanılır."
-    if alanlar == ["Zemin"]:
-        return "Zeminde kullanılır."
-    return "Duvarda ve zeminde kullanılabilir."
+    return {"Wall": "Use it on walls.", "Floor": "Use it on floors."}.get(" ".join(alanlar), "Use it on walls and floors.")
 
 
 def ebat_metni(u):
     ebatlar = [x["ebat"] for x in u["ebatlar"]]
-    return ebatlar[0] if len(ebatlar) == 1 else ", ".join(ebatlar[:-1]) + " ve " + ebatlar[-1]
+    return ebatlar[0] if len(ebatlar) == 1 else ", ".join(ebatlar[:-1]) + " and " + ebatlar[-1]
 
 
 def kisa_bilgi(u):
-    # "mat yüzeyli, mermer görünümlü bir porselen karodur" ama "parlak yüzeyli bir duvar seramiğidir"
-    sifat, ayrac, ad = tur(u).rpartition("görünümlü " if "görünümlü " in tur(u) else "desenli ")
-    bas = f"{u['ad']}, {u['yuzey'].lower()} yüzeyli{', ' if ayrac else ' '}{sifat}{ayrac}bir {ek_dir(ad)}."
     if u.get("parca"):
-        olcu = f"{u['parca']} cm parçalardan oluşur ve {u['varsayilan']} cm file hâlinde gelir."
+        olcu = f"It is made of {u['parca']} cm pieces on {u['varsayilan']} cm mesh sheets."
     else:
-        olcu = f"{ebat_metni(u)} cm {'ölçüsünde' if len(u['ebatlar']) == 1 else 'ölçülerinde'} üretilir."
-    return f"{bas} {olcu} {alan_cumle(u['alan'])}"
+        olcu = f"It comes in {ebat_metni(u)} cm."
+    return f"{u['ad']} is a {u['yuzey'].lower()} {tur(u)}. {olcu} {alan_cumle(u['alan'])}"
 
 
 def sirali_urunler():
@@ -192,17 +172,17 @@ def sirali_urunler():
 
 
 def fire_orani(u):
-    return 15 if u["kategori"] == "desenli-karo" else 10
+    return 15 if u["kategori"] == "patterned-tiles" else 10
 
 
-KOSUL_BIRIM = {"teslimat_suresi": "iş günü", "iade_suresi": "gün"}  # cümlede zaten yazan birimler
+KOSUL_BIRIM = {"teslimat_suresi": "(?:working|business) days?", "iade_suresi": "days?"}  # cümlede zaten yazan birimler
 FIYAT_VAR = any(isinstance(u.get("fiyat"), (int, float)) for u in URUNLER)
 
 
 def kosul(ad):
     """site.json'daki "kosullar" alanı; boşsa None döner ve eksikler listesine yazılır.
 
-    Cümlenin içine yerleşir: sondaki nokta ve cümlede zaten geçen birim ("3–5 iş günü") atılır.
+    Cümlenin içine yerleşir: sondaki nokta ve cümlede zaten geçen birim ("3–5 working days") atılır.
     """
     v = AYAR["kosullar"].get(ad)
     if bos(v):
@@ -242,7 +222,7 @@ def kok_yolu(yol):
 
 
 # ——— Görseller ———
-KLASOR = {"kart": "karo", "yuzey": "yuzey", "mekan": "mekan", "duvar": "duvar", "odada": "odada"}
+KLASOR = {t: k for t, (k, _) in gorseller.TUR.items()}  # tür → docs/assets/ altındaki klasör
 _sayfa_gorselleri = []
 
 
@@ -314,20 +294,31 @@ def tarihleri_yaz():
 
 # ——— Sayfa iskeleti ———
 MENU = [
-    ("koleksiyonlar", "koleksiyonlar/", "Koleksiyonlar"),
-    ("odada", "odada-dene/", "Odada deneyin"),
-    ("ilham", "ilham/", "Mekânlar"),
-    ("rehber", "rehber/", "Rehber"),
-    ("hesaplama", "fayans-hesaplama/", "Hesaplama"),
-    ("hakkimizda", "hakkimizda/", "Hakkımızda"),
+    ("tiles", "tiles/", "Tiles"),
+    ("room", "room-visualiser/", "Try in a room"),
+    ("inspiration", "inspiration/", "Rooms"),
+    ("guides", "guides/", "Guides"),
+    ("calculator", "tile-calculator/", "Tile calculator"),
+    ("about", "about/", "About"),
 ]
 CURRENT = ' aria-current="page"'
 ARA_IKON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm5 11.5L21 21" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>'
 
 
+# Karolardan kurulu T: üstte üç, altta iki karo; biri kobalt. Favicon (build.py) ve paylaşım görselleri de buradan çizilir.
+LOGO_KARO = [(0, 0, 0), (1, 0, 0), (2, 0, 1), (1, 1, 0), (1, 2, 0)]  # sütun, satır, kobalt mı
+LOGO_BOY, LOGO_ADIM = 12, 14  # karo ve adım; araları derz
+
+
+def logo_yol(kobalt, dx=0, dy=0, kat=1):
+    """İşaretin tek renkteki karoları, SVG path olarak."""
+    b = LOGO_BOY * kat
+    return "".join(f"M{dx + x * LOGO_ADIM * kat:g} {dy + y * LOGO_ADIM * kat:g}h{b:g}v{b:g}h-{b:g}z" for x, y, m in LOGO_KARO if m == kobalt)
+
+
 def logo_html(kok):
-    return (f'<a class="logo" href="{kok}" aria-label="{e(AYAR["ad"])} ana sayfa">'
-            '<svg class="logo-isaret" viewBox="0 0 41 41" aria-hidden="true"><path d="M0 0h19v19H0zM0 22h19v19H0zM22 22h19v19H22z"/><path class="mavi" d="M22 0h19v19H22z"/></svg>'
+    return (f'<a class="logo" href="{kok}" aria-label="{e(AYAR["ad"])} home">'
+            f'<svg class="logo-isaret" viewBox="0 0 40 40" aria-hidden="true"><path d="{logo_yol(0)}"/><path class="mavi" d="{logo_yol(1)}"/></svg>'
             f'<span>{e(AYAR["kisa_ad"])}</span></a>')
 
 
@@ -354,23 +345,23 @@ def adres_metni():
 
 def ust_html(kok, aktif):
     ogeler = "".join(f'<li><a href="{kok}{yol}"{CURRENT if anahtar == aktif else ""}>{ad}</a></li>' for anahtar, yol, ad in MENU)
-    alt = [f'<a href="{kok}ara/">Sitede ara</a>', f'<a href="{kok}sss/">Sık sorulan sorular</a>']
+    alt = [f'<a href="{kok}search/">Search</a>', f'<a href="{kok}faq/">Questions and answers</a>']
     if not bos(AYAR["telefon"]):
         alt.append(telefon_bag(AYAR["telefon"]))
     if not bos(AYAR["eposta"]):
         alt.append(eposta_bag(AYAR["eposta"]))
-    return f'''<a class="atla" href="#icerik">İçeriğe geç</a>
+    return f'''<a class="atla" href="#content">Skip to content</a>
 <header class="ust">
   <div class="kap ust-ic">
     {logo_html(kok)}
-    <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+    <nav class="ana-menu" id="ana-menu" aria-label="Main menu">
       <ul>{ogeler}</ul>
-      <div class="menu-alt">{"".join(alt)}</div>
+      <div class="menu-alt"><a class="dar" href="{kok}contact/#form">Contact us</a> {"".join(alt)}</div>
     </nav>
     <div class="ust-eylem">
-      <a class="ikon" href="{kok}ara/" aria-label="Sitede ara">{ARA_IKON}</a>
-      <a class="dugme kucuk" href="{kok}iletisim/#form">Bize ulaşın</a>
-      <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+      <a class="ikon" href="{kok}search/" aria-label="Search the site">{ARA_IKON}</a>
+      <a class="dugme kucuk" href="{kok}contact/#form">Contact us</a>
+      <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="ana-menu">Menu</button>
     </div>
   </div>
 </header>'''
@@ -378,27 +369,27 @@ def ust_html(kok, aktif):
 
 def alt_html(kok):
     iletisim = [x for x in (e(adres_metni() or ""), "" if bos(AYAR["telefon"]) else telefon_bag(AYAR["telefon"]), "" if bos(AYAR["eposta"]) else eposta_bag(AYAR["eposta"])) if x]
-    malzeme = "".join(f'<li><a href="{kok}malzeme/{k["slug"]}/">{e(k["ad"])}</a></li>' for k in I.KATEGORILER)
-    rehber = "".join(f'<li><a href="{kok}rehber/{r["slug"]}/">{e(r["kisa_baslik"])}</a></li>' for r in I.REHBERLER + [I.SOZLUK])
+    malzeme = "".join(f'<li><a href="{kok}materials/{k["slug"]}/">{e(k["ad"])}</a></li>' for k in I.KATEGORILER)
+    rehber = "".join(f'<li><a href="{kok}guides/{r["slug"]}/">{e(r["kisa_baslik"])}</a></li>' for r in I.REHBERLER + [I.SOZLUK])
     sosyal = "".join(f'<li><a href="{e(v)}" rel="me noopener">{e(k.capitalize())}</a></li>' for k, v in AYAR["sosyal"].items() if v)
     return f'''<footer class="alt">
   <div class="bordur" aria-hidden="true"></div>
   <div class="kap alt-ic">
     <div class="alt-marka">
       {logo_html(kok)}
-      <p>Duvar seramiği, porselen karo ve mozaik. Dokusu, rengi ve derziyle birlikte.</p>
+      <p>Ceramic wall tiles, porcelain and mosaic. See texture, colour and grout together.</p>
       {f"<address>{'<br>'.join(iletisim)}</address>" if iletisim else ""}
-      <p><a class="bag" href="{kok}iletisim/#form">Bize ulaşın</a></p>
+      <p><a class="bag" href="{kok}contact/#form">Contact us</a></p>
     </div>
-    <nav aria-label="Malzemeler"><h2>Malzemeler</h2><ul>{malzeme}<li><a href="{kok}koleksiyonlar/">Tüm ürünler</a></li></ul></nav>
-    <nav aria-label="Rehber ve araçlar"><h2>Rehber ve araçlar</h2><ul>{rehber}<li><a href="{kok}odada-dene/">Karoyu odada deneyin</a></li><li><a href="{kok}fayans-hesaplama/">Fayans hesaplama</a></li><li><a href="{kok}derz-hesaplama/">Derz hesaplama</a></li></ul></nav>
-    <nav aria-label="Kurumsal"><h2>Kurumsal</h2><ul>
-      <li><a href="{kok}hakkimizda/">Hakkımızda</a></li><li><a href="{kok}iletisim/">İletişim</a></li><li><a href="{kok}ilham/">Mekânlar</a></li>
-      <li><a href="{kok}sss/">Sık sorulan sorular</a></li><li><a href="{kok}teslimat/">Teslimat</a></li>
-      <li><a href="{kok}iade-ve-degisim/">İade ve değişim</a></li><li><a href="{kok}kvkk/">KVKK aydınlatma metni</a></li>{sosyal}
+    <nav aria-label="Materials"><h2>Materials</h2><ul>{malzeme}<li><a href="{kok}tiles/">All tiles</a></li></ul></nav>
+    <nav aria-label="Guides and tools"><h2>Guides and tools</h2><ul>{rehber}<li><a href="{kok}room-visualiser/">Try tiles in a room</a></li><li><a href="{kok}tile-calculator/">Tile calculator</a></li><li><a href="{kok}grout-calculator/">Grout calculator</a></li></ul></nav>
+    <nav aria-label="Company"><h2>Company</h2><ul>
+      <li><a href="{kok}about/">About</a></li><li><a href="{kok}contact/">Contact</a></li><li><a href="{kok}inspiration/">Rooms</a></li>
+      <li><a href="{kok}faq/">Questions and answers</a></li><li><a href="{kok}delivery/">Delivery</a></li>
+      <li><a href="{kok}returns/">Returns and exchanges</a></li><li><a href="{kok}privacy/">Privacy notice</a></li>{sosyal}
     </ul></nav>
   </div>
-  <div class="kap alt-son"><p>© {BUGUN[:4]} {e(AYAR["ad"])}</p><p>Ürün ve mekân görselleri üç boyutlu görselleştirmedir.</p></div>
+  <div class="kap alt-son"><p>© {BUGUN[:4]} {e(AYAR["ad"])}</p><p>Product and room pictures are 3D visualisations.</p></div>
 </footer>'''
 
 
@@ -406,7 +397,7 @@ def konum_html(kok, konum):
     if not konum:
         return ""
     ogeler = [f'<li><a href="{kok}{yol}">{e(ad)}</a></li>' for ad, yol in konum[:-1]] + [f'<li><span aria-current="page">{e(konum[-1][0])}</span></li>']
-    return f'<nav class="konum" aria-label="Konum"><div class="kap"><ol>{"".join(ogeler)}</ol></div></nav>'
+    return f'<nav class="konum" aria-label="Breadcrumb"><div class="kap"><ol>{"".join(ogeler)}</ol></div></nav>'
 
 
 # Site sahipliğini doğrulayan etiketler: site.json'daki "dogrulama" alanı, yalnızca anasayfada
@@ -431,9 +422,9 @@ def sayfa(yol, *, baslik, aciklama, govde, sema=None, konum=None, noindex=False,
         gorseller = [ana] + [g for g in gorseller if g[0] != ana[0]]
     title = f"{baslik} | {AYAR['ad']}" if marka and len(baslik) + len(AYAR["ad"]) + 3 <= 60 else baslik
     tarih = sayfa_tarihi(yol, f"{title}\n{aciklama}\n{duz_metin(ic)}", ilk or I.YAYIN) if yol != "404.html" else {"ilk": BUGUN, "son": BUGUN}
-    ic = ic.replace("{SON}", tarih["son"]).replace("{SON_TR}", tarih_tr(tarih["son"]))
+    ic = ic.replace("{SON}", tarih["son"]).replace("{SON_YAZI}", tarih_yazi(tarih["son"]))
     url = mutlak("" if yol == "404.html" else yol)
-    og = og if og and (CIKTI / "assets" / "og" / f"{og}.jpg").exists() else "sirli"
+    og = og if og and (CIKTI / "assets" / "og" / f"{og}.jpg").exists() else "home"
     ld = "" if yol == "404.html" else json.dumps(
         {"@context": "https://schema.org", "@graph": graf(yol=yol, url=url, title=title, aciklama=aciklama, konum=konum, tur=tur_, tarih=tarih, gorseller=gorseller, ek=sema, kelime=len(duz_metin(ic).split()))},
         ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -444,7 +435,7 @@ def sayfa(yol, *, baslik, aciklama, govde, sema=None, konum=None, noindex=False,
     makale = f'<meta property="article:published_time" content="{tarih["ilk"]}">\n<meta property="article:modified_time" content="{tarih["son"]}">\n' if og_tur == "article" else ""
     dogrulama = "" if yol else "".join(f'<meta name="{DOGRULAMA[k]}" content="{e(v)}">\n' for k, v in AYAR.get("dogrulama", {}).items() if k in DOGRULAMA and not bos(v))
     belge = f'''<!DOCTYPE html>
-<html lang="tr" data-kok="{kok}" data-v="{SURUM["v"]}">
+<html lang="en" data-kok="{kok}" data-v="{SURUM["v"]}">
 <head>
 <meta charset="utf-8">{f"{chr(10)}<base href={chr(34)}{temel()}{chr(34)}>" if yol == "404.html" else ""}
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -453,7 +444,7 @@ def sayfa(yol, *, baslik, aciklama, govde, sema=None, konum=None, noindex=False,
 <meta name="robots" content="{robots}">
 {ust_etiket}<meta property="og:type" content="{og_tur}">
 <meta property="og:site_name" content="{e(AYAR["ad"])}">
-<meta property="og:locale" content="tr_TR">
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(aciklama)}">
 <meta property="og:url" content="{e(url)}">
@@ -468,16 +459,16 @@ def sayfa(yol, *, baslik, aciklama, govde, sema=None, konum=None, noindex=False,
 <link rel="manifest" href="{kok}site.webmanifest">
 <link rel="preload" href="{kok}assets/fonts/general-sans-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{kok}assets/fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{kok}assets/sirli.css{v}">
+<link rel="stylesheet" href="{kok}assets/site.css{v}">
 <script>document.documentElement.className='js'</script>
-<script src="{kok}assets/sirli.js{v}" defer></script>
+<script src="{kok}assets/site.js{v}" defer></script>
 {f'<script type="application/ld+json">{ld}</script>' if ld else ""}
 {HIZLI_GECIS}
 </head>
 <body{f' class="{sinif}"' if sinif else ""}>
 {ust_html(kok, aktif)}
 {konum_html(kok, konum)}
-<main id="icerik">
+<main id="content">
 {ic}
 </main>
 {alt_html(kok)}
@@ -508,12 +499,12 @@ def urun_kart(u, kok, seviye="h3", filtre=False, neden="", sizes="(min-width: 11
         w, h = ebat_sayi(u["varsayilan"])
         veri = (f' data-urun-oge data-malzeme="{e(u["malzeme"])}" data-yuzey="{e(u["yuzey"])}" data-alan="{e(" ".join(u["alan"]))}" data-renk="{e(" ".join(u["renkler"]))}"'
                 f' data-ad="{e(u["ad"])}" data-sira="{u["yeni"]}" data-alan-cm2="{w * h:g}"')
-    fiyat = f'<p class="fiyat">{sayi_tr(u["fiyat"], 0)} TL / m²</p>' if isinstance(u.get("fiyat"), (int, float)) else ""
+    fiyat = f'<p class="fiyat">{sayi_yaz(u["fiyat"], 0)} TL per m²</p>' if isinstance(u.get("fiyat"), (int, float)) else ""
     yakin = f' data-yakin="{kok}{gorsel_url("yuzey", u["slug"], 640, "avif")}"' if f"yuzey/{u['slug']}" in GORSEL else ""
     alt_satir = f"<p>{e(neden)}</p>" if neden else f'<p>{e(bas_harf(tur_ad(u)))}</p><p class="olcu">{e(ebatlar_kisa(u))} cm, {e(u["yuzey"].lower())}</p>'
     return f'''<li class="urun"{veri}>
-  <a href="{kok}urun/{u["slug"]}/"{yakin}>
-    <span class="urun-gorsel" style="view-transition-name:urun-{u["slug"]}">{resim(kok, "kart", u["slug"], f"{u['ad']}: {tur_ad(u)}, döşenmiş yüzey", sizes, oncelik=oncelik)}</span>
+  <a href="{kok}tiles/{u["slug"]}/"{yakin}>
+    <span class="urun-gorsel" style="view-transition-name:urun-{u["slug"]}">{resim(kok, "kart", u["slug"], f"{u['ad']}: {tur_ad(u)}, laid with grout", sizes, oncelik=oncelik)}</span>
     <{seviye}>{e(u["ad"])}</{seviye}>
   </a>
   {alt_satir}{fiyat}

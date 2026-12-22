@@ -15,24 +15,25 @@ from pathlib import Path
 import icerik as I
 
 KOK_DIZIN = Path(__file__).resolve().parent.parent
-KAYNAK = Path(os.environ.get("SIRLI_GORSELLER", KOK_DIZIN / "gorseller"))
+KAYNAK = Path(os.environ.get("TAYLAND_GORSELLER", KOK_DIZIN / "gorseller"))
 DOKULAR = KOK_DIZIN / "dokular"
 ASSETS = KOK_DIZIN / "docs" / "assets"
 LISTE = KOK_DIZIN / "site" / "veri" / "gorsel.json"
 
 # tür: (çıktı klasörü, genişlikler)
 TUR = {
-    "kart": ("karo", (320, 480, 640, 1080)),
-    "yuzey": ("yuzey", (640, 1080, 1600)),
-    "mekan": ("mekan", (640, 1080, 1600, 2400)),
-    "duvar": ("duvar", (720, 1080, 1600, 2400)),
-    "odada": ("odada", (480, 640, 1080, 1600, 2400)),
+    "kart": ("tiles", (320, 480, 640, 1080)),
+    "yuzey": ("surfaces", (640, 1080, 1600)),
+    "mekan": ("rooms", (640, 1080, 1600, 2400)),
+    "duvar": ("walls", (720, 1080, 1600, 2400)),
+    "odada": ("in-room", (480, 640, 1080, 1600, 2400)),
 }
 AVIF_KALITE, WEBP_KALITE = 66, 80
 AVIF_RENK = "4:4:4"                    # renk tam çözünürlükte: koyu karo ile açık derzin sınırı keskin kalır
 ORNEK_BOY = 176                        # seçicilerdeki küçük karo
 ODA_BOY = (1200, 2400)                 # canlı odanın ışık katmanları; yansımalar tek boydur
 ODA_KATMAN = {"gun": "jpg", "lamba": "jpg", "maske": "png", "gunyansi": "jpg", "lambayansi": "jpg"}
+ODA_AD = {"gun": "day", "lamba": "evening", "maske": "mask", "gunyansi": "day-reflection", "lambayansi": "evening-reflection"}  # yayındaki adı; oda.js da kullanır
 
 HARF = str.maketrans("çğıöşüâîûÇĞİÖŞÜ", "cgiosuaiucgiosu")
 
@@ -42,7 +43,7 @@ def slug_yap(metin):
 
 
 def dosya_adi(tur, slug):
-    """Dosya adı görselde ne olduğunu söyler: kobalt-sir-mavi-duvar-seramigi."""
+    """Dosya adı görselde ne olduğunu söyler: cobalt-glaze-blue-ceramic-wall-tile."""
     if tur in ("kart", "yuzey"):
         ad = I.URUN_EK.get(slug, {}).get("ad", "")
         return slug + ("-" + slug_yap(ad) if ad else "")
@@ -50,11 +51,11 @@ def dosya_adi(tur, slug):
         m = next((m for m in I.MEKANLAR if m["slug"] == slug), None)
         if m:
             return f"{slug}-{slug_yap(m['baslik'])}"
-        return {"derz": "kobalt-fayans-uc-derz-rengi", "eksik": "bir-karosu-eksik-duvar"}.get(slug, slug)
+        return {"derz": "cobalt-tiles-three-grout-colours", "eksik": "wall-with-one-missing-tile"}.get(slug, slug)
     if tur == "odada":
         ad = I.URUN_EK.get(slug, {}).get("ad", "")
-        return f"{slug}-{slug_yap(ad)}-banyoda" if ad else f"banyo-{slug}"
-    return {"genis": "sirli-duvar-genis", "orta": "sirli-duvar-orta", "dar": "sirli-duvar-dar"}.get(slug, slug)
+        return f"{slug}-{slug_yap(ad)}-in-bathroom" if ad else f"bathroom-{slug}"
+    return "off-white-tile-wall-" + {"genis": "wide", "orta": "medium", "dar": "tall"}.get(slug, slug)
 
 
 def _ozet(yol, ayar=""):
@@ -104,11 +105,11 @@ def _oda(is_):
     hedef.mkdir(parents=True, exist_ok=True)
     im = Image.open(kaynak).convert("RGB")
     if ad.endswith("yansi"):
-        im.save(hedef / f"{ad}.webp", quality=84, method=6)
+        im.save(hedef / f"{ODA_AD[ad]}.webp", quality=84, method=6)
         return
     for w in oda_boylari(im.width):
         k = im if w == im.width else im.resize((w, round(im.height * w / im.width)), Image.BOX if ad == "maske" else Image.LANCZOS)
-        k.save(hedef / f"{ad}-{w}.webp", **({"lossless": True, "method": 6} if ad == "maske" else {"quality": 86, "method": 6}))
+        k.save(hedef / f"{ODA_AD[ad]}-{w}.webp", **({"lossless": True, "method": 6} if ad == "maske" else {"quality": 86, "method": 6}))
 
 
 def oda_boylari(en):
@@ -130,14 +131,14 @@ def uret(zorla=False):
             if zorla or not tam:
                 isler.append((tur, jpg.stem, jpg, ozet))
     dokular = []
-    (ASSETS / "doku").mkdir(parents=True, exist_ok=True)
+    (ASSETS / "textures").mkdir(parents=True, exist_ok=True)
     doku_bilgi = liste.setdefault("_doku", {})
     for jpg in sorted(DOKULAR.glob("*.jpg")):
-        hedef, ozet = ASSETS / "doku" / f"{jpg.stem}.webp", _ozet(jpg)
+        hedef, ozet = ASSETS / "textures" / f"{jpg.stem}.webp", _ozet(jpg)
         eski = doku_bilgi.get(jpg.stem)
         if zorla or not hedef.exists() or not isinstance(eski, dict) or eski["ozet"] != ozet:
             dokular.append((jpg, hedef, ozet))
-    ornekler = [(KAYNAK / "kart" / f"{b.split('/')[1]}.jpg", ASSETS / "karo" / "ornek" / f"{b.split('/')[1]}.webp") for b in sorted(set(liste) | {f"{t}/{s}" for t, s, *_ in isler}) if b.startswith("kart/")]
+    ornekler = [(KAYNAK / "kart" / f"{b.split('/')[1]}.jpg", ASSETS / "tiles" / "swatches" / f"{b.split('/')[1]}.webp") for b in sorted(set(liste) | {f"{t}/{s}" for t, s, *_ in isler}) if b.startswith("kart/")]
     degisen = {s for t, s, *_ in isler if t == "kart"}
     ornekler = [(j, h) for j, h in ornekler if j.exists() and (not h.exists() or j.stem in degisen)]
     oda = []
@@ -146,7 +147,7 @@ def uret(zorla=False):
         ozet = hashlib.sha1("".join(_ozet(f) for f in katmanlar.values()).encode() + (KAYNAK / "oda" / "oda.json").read_bytes()).hexdigest()[:12]
         eski = liste.get("_oda", {})
         if zorla or eski.get("ozet") != ozet or not all((ASSETS / x).exists() for x in oda_dosyalari(liste)):
-            oda = [(ad, f, ASSETS / "oda") for ad, f in katmanlar.items()]
+            oda = [(ad, f, ASSETS / "room") for ad, f in katmanlar.items()]
     if isler or dokular or ornekler or oda:
         try:
             import PIL  # noqa: F401
@@ -170,13 +171,13 @@ def uret(zorla=False):
 
 def oda_dosyalari(liste):
     b = liste.get("_oda", {}).get("boylar", [])
-    return {f"oda/{ad}.webp" if ad.endswith("yansi") else f"oda/{ad}-{w}.webp" for ad in ODA_KATMAN for w in b}
+    return {f"room/{y}.webp" if ad.endswith("yansi") else f"room/{y}-{w}.webp" for ad, y in ODA_AD.items() for w in b}
 
 
 def dosyalar(liste):
     """Listedeki görsellerin docs/assets/ altındaki dosya yolları."""
     return ({f"{TUR[a.split('/')[0]][0]}/{b['ad']}-{w}.{u}" for a, b in liste.items() if a[0] != "_" for w in b["w"] for u in ("avif", "webp")}
-            | {f"doku/{ad}.webp" for ad in liste.get("_doku", {})} | {f"karo/ornek/{a.split('/')[1]}.webp" for a in liste if a.startswith("kart/")} | oda_dosyalari(liste))
+            | {f"textures/{ad}.webp" for ad in liste.get("_doku", {})} | {f"tiles/swatches/{a.split('/')[1]}.webp" for a in liste if a.startswith("kart/")} | oda_dosyalari(liste))
 
 
 if __name__ == "__main__":

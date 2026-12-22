@@ -1,8 +1,8 @@
 {
-  "name": "Sırlı Seramik",
-  "short_name": "Sırlı",
-  "description": "Sırlı Seramik; duvar seramiği, porselen karo, mozaik ve desenli karoyu dokusu, rengi ve derziyle birlikte seçmenize yardım eden bir karo markasıdır.",
-  "lang": "tr",
+  "name": "Tayland Tiles",
+  "short_name": "Tayland Tiles",
+  "description": "Tayland Tiles is a tile brand that helps you choose ceramic wall tiles, porcelain, mosaic and patterned tiles together with their texture, colour and grout.",
+  "lang": "en",
   "dir": "ltr",
   "id": "./",
   "start_url": "./",

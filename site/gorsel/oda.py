@@ -334,7 +334,7 @@ def calistir(cikti, hizli=False, katmanlar=KATMAN, ornek=None):
     from pathlib import Path
 
     from PIL import Image
-    gecici = Path(tempfile.gettempdir()) / ("sirli-oda-deneme" if hizli else "sirli-oda")
+    gecici = Path(tempfile.gettempdir()) / ("tayland-oda-deneme" if hizli else "tayland-oda")
     gecici.mkdir(parents=True, exist_ok=True)
     cikti = gecici if hizli else cikti / "oda"
     cikti.mkdir(parents=True, exist_ok=True)

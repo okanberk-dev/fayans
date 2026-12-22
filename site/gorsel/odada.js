@@ -9,14 +9,14 @@ require('./sunucu')(async ({ adres, tarayici, KOK }) => {
   // İki sayfa yan yana çalışır
   await Promise.all([0, 1].map(async no => {
     const s = await tarayici.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
-    await s.addInitScript(() => { window.SirliYavasOlur = true; Object.defineProperty(window, 'innerWidth', { value: 4000 }); }); // en büyük katmanlar yüklensin
+    await s.addInitScript(() => { window.TaylandYavasOlur = true; Object.defineProperty(window, 'innerWidth', { value: 4000 }); }); // en büyük katmanlar yüklensin
     for (const [i, [ad, [duvar, zemin]]] of isler.entries()) {
       if (i % 2 !== no) continue;
       await s.goto('about:blank'); // yalnızca # değişince tarayıcı sayfayı yeniden yüklemez
-      await s.goto(`${adres}odada-dene/#duvar=${duvar}&zemin=${zemin}`);
+      await s.goto(`${adres}room-visualiser/#wall=${duvar}&floor=${zemin}`);
       await s.waitForSelector('[data-oda].canli', { timeout: 90000 });
       const v = await s.evaluate(async boy => {
-        const o = document.querySelector('[data-oda]').sirliOda.cizici(); o.boy = boy; o.ciz();
+        const o = document.querySelector('[data-oda]').taylandOda.cizici(); o.boy = boy; o.ciz();
         return document.querySelector('[data-oda] canvas').toDataURL('image/jpeg', .93);
       }, boyut);
       fs.writeFileSync(path.join(hedef, ad + '.jpg'), Buffer.from(v.split(',')[1], 'base64'));

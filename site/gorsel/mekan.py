@@ -145,13 +145,13 @@ def mutfak(gen, yuk, ornek):
     dunya((.86, .92, 1), .55)
     sv, me = siva("#EFEDE6"), mese()
     # zemin, arka duvar, sağ duvar, tavan
-    dose_urun("damar-beyaz", 5.6, 4.4, yer=(0, -1.9, 0), kaydir=(-.35, .02), derz_renk="#CFCFCB")
+    dose_urun("white-vein", 5.6, 4.4, yer=(0, -1.9, 0), kaydir=(-.35, .02), derz_renk="#CFCFCB")
     kutu("arka", (6.4, .1, 3.4), (0, .35, 1.7), sv, pah=0)
     kutu("sag", (.1, 6, 3.4), (2.75, -2.6, 1.7), sv, pah=0)
     kutu("tavan", (6.4, 6, .1), (0, -2.6, 2.92), duz_mat("tavan", hexd("#F4F3EF"), .95), pah=0)
     pencere_golgesi(-2.45, -2.5, -.9, .95, 2.35, sv, (2, 2))
     # sırlı duvar: tezgâh üstünden rafa kadar, uçtan uca
-    dose_urun("kobalt-sir", 5.2, .92, yer=(.15, .291, 1.37), don=ARKA, kaydir=(.01, .003))
+    dose_urun("cobalt-glaze", 5.2, .92, yer=(.15, .291, 1.37), don=ARKA, kaydir=(.01, .003))
     # alt dolaplar
     dolap = duz_mat("dolap", hexd("#E7E3D8"), .42)
     kutu("govde", (5.2, .56, .74), (.15, .02, .49), duz_mat("ic", hexd("#CFCBBF"), .6), pah=0)
@@ -169,7 +169,7 @@ def mutfak(gen, yuk, ornek):
                 kutu("cerceve", (w - .13, .006, .58), (cx, -.283, .483), duz_mat("dolap2", hexd("#DFDACD"), .45), pah=.002)
             silindir("dugme", .011, .022, (cx + (w / 2 - .035) * (1 if i % 2 else -1), -.297, .77), (math.pi / 2, 0, 0), pirinc(), pah=.003)
     # tezgâh
-    kutu("tezgah", (5.24, .64, .04), (.15, -.01, .885), baski_mat("damar-beyaz", 1.9, .30, kaydir=False, kabarti=.0, ton=.0, ayna=.5, masif=True), pah=.003)
+    kutu("tezgah", (5.24, .64, .04), (.15, -.01, .885), baski_mat("white-vein", 1.9, .30, kaydir=False, kabarti=.0, ton=.0, ayna=.5, masif=True), pah=.003)
     # raf ve üstündekiler
     kutu("raf", (3.5, .24, .036), (.55, .17, 1.855), me, pah=.003)
     for x in (-.95, .55, 2.05):
@@ -223,19 +223,19 @@ def banyo(gen, yuk, ornek):
     sahne_kur(gen, yuk, ornek, pozlama=.18)
     dunya((.88, .93, 1), .5)
     sv, pm = siva("#EDEBE4"), pirinc()
-    dose_urun("micir-acik", 4.6, 4.4, yer=(0, -1.75, 0), kaydir=(-.1, .02))
+    dose_urun("light-speckle", 4.6, 4.4, yer=(0, -1.75, 0), kaydir=(-.1, .02))
     H = 2.75
     # arka duvar: dikey zümrüt, sağa dönüp nişli duvara bağlanır
     def nis(cx, cy):
         return not (.62 < cx < 1.13 and .02 - 1.375 + 1.02 < cy < -1.375 + 1.35)
-    dose_urun("zumrut-sir", 3.5, H, yer=(.35, .45, H / 2), don=ARKA, kaydir=(.0, .0))
-    dose_urun("zumrut-sir", 2.0, H, yer=(1.75, -.55, H / 2), don=(math.pi / 2, 0, -math.pi / 2), kaydir=(.0, .0), tohum=5)
+    dose_urun("emerald-glaze", 3.5, H, yer=(.35, .45, H / 2), don=ARKA, kaydir=(.0, .0))
+    dose_urun("emerald-glaze", 2.0, H, yer=(1.75, -.55, H / 2), don=(math.pi / 2, 0, -math.pi / 2), kaydir=(.0, .0), tohum=5)
     kutu("arka2", (4.8, .1, 3.2), (0, .52, 1.6), sv, pah=0)
     kutu("sag2", (.1, 6, 3.2), (1.83, -2.4, 1.6), sv, pah=0)
     kutu("tavan", (6, 6, .1), (0, -2.4, H + .05), duz_mat("tavan", hexd("#F4F3EF"), .95), pah=0)
     pencere_golgesi(-2.05, -2.35, -1.0, 1.15, 2.35, sv, (2, 2))
     # duvar önü oturma çıkıntısı (karo kaplı değil; terrazzo tabla)
-    mic = baski_mat("micir", .8, .42, kaydir=False, kabarti=0, ton=0, ayna=.5, masif=True)
+    mic = baski_mat("speckle", .8, .42, kaydir=False, kabarti=0, ton=0, ayna=.5, masif=True)
     kutu("ban", (1.35, .36, .42), (1.05, .25, .21), mic, pah=.004)
     # duş: tavandan pirinç tepe, kumanda, el duşu
     boru("kol", [(.42, .43, 2.20), (.42, .10, 2.20)], .011, pm)
@@ -294,8 +294,8 @@ def giris(gen, yuk, ornek):
     a = .202
     # ortada 9×20 karoluk Pergel halısı; pişmiş toprak aynı ızgarayı kapıya ve duvarlara taşır
     pg, orta = 4.5 * a, -1.97
-    dose_urun("pergel", 9 * a, 20 * a, yer=(0, orta, 0), kaydir=(.001, .001))
-    dose_urun("toprak", 17 * a, 32 * a, yer=(0, orta, 0), derz=.002, derin=.0024, kaydir=(.001, .001), tohum=3,
+    dose_urun("compass", 9 * a, 20 * a, yer=(0, orta, 0), kaydir=(.001, .001))
+    dose_urun("terra", 17 * a, 32 * a, yer=(0, orta, 0), derz=.002, derin=.0024, kaydir=(.001, .001), tohum=3,
               sec=lambda cx, cy: abs(cx) > pg or abs(cy) > 10 * a)
     # duvarlar ve lambri
     kutu("arka", (W + 1, .1, 3.3), (0, .72, 1.65), sv, pah=0)
@@ -364,8 +364,8 @@ def yasam(gen, yuk, ornek):
     sahne_kur(gen, yuk, ornek, pozlama=.12)
     dunya((.90, .94, 1), .42)
     sv = siva("#EFECE4")
-    dose_urun("antrasit", 6.4, 4.8, karo=(1.20, .60), yer=(0, -1.9, 0), kaydir=(-.3, .0), derz_renk="#2F3033")
-    dose_urun("traverten-kum", 5.6, 3.0, yer=(.3, .45, 1.5), don=ARKA, kaydir=(-.45, .0))
+    dose_urun("anthracite", 6.4, 4.8, karo=(1.20, .60), yer=(0, -1.9, 0), kaydir=(-.3, .0), derz_renk="#2F3033")
+    dose_urun("travertine-sand", 5.6, 3.0, yer=(.3, .45, 1.5), don=ARKA, kaydir=(-.45, .0))
     kutu("sag", (.1, 6, 3.3), (2.95, -2.2, 1.65), sv, pah=0)
     kutu("tavan", (8, 7, .1), (0, -2.4, 3.02), duz_mat("tavan", hexd("#F5F4F0"), .95), pah=0)
     pencere_golgesi(-2.5, -2.5, -.35, .12, 2.55, sv, (2, 2))
@@ -383,7 +383,7 @@ def yasam(gen, yuk, ornek):
     for x, r, m in ((X - .70, .10, kumas("#C1694A", 300, .8)), (X + .66, -.13, kumas("#2B448F", 300, .7))):
         minder("yastik", (.47, .20, .45), (x, -.13, .66), m, .05, sisme=.30, don=(-.34, r, r * .8))
     # sehpa: traverten silindir + pişmiş toprak kâse
-    tv = baski_mat("traverten", .9, .45, kaydir=False, kabarti=.05, ton=0, ayna=.4, masif=True)
+    tv = baski_mat("travertine", .9, .45, kaydir=False, kabarti=.05, ton=0, ayna=.4, masif=True)
     silindir("sehpa", .36, .30, (-.78, -.98, .15), mat=tv, pah=.008, dilim=128)
     kase = [(0, .004), (.045, .004), (.052, .012), (.095, .040), (.140, .078), (.150, .092), (.144, .092), (.130, .076), (.088, .046), (.0, .028)]
     torna("kase", kase, (-.72, -1.02, .30), seramik("#2140B0", .14))
@@ -419,7 +419,7 @@ def derz(gen, yuk, ornek):
     a, g = .1025, 1.23
     h = g * yuk / gen
     for i, r in enumerate(("#EDEBE4", "#6E7177", "#17181A")):
-        dose_urun("kobalt-sir", 4 * a, h * 1.1, yer=((i - 1) * 4 * a, 0, 0), kaydir=(.00125, -.02), derz_renk=r, tohum=21 + i)
+        dose_urun("cobalt-glaze", 4 * a, h * 1.1, yer=((i - 1) * 4 * a, 0, 0), kaydir=(.00125, -.02), derz_renk=r, tohum=21 + i)
     kamera((0, 0, 3.6), (0, 0, 0), odak=36 * 3.6 / (12 * a))
     pencere((-.40, .34, 3.6), (0, 0, 0), (.62, .60), 12, goz=(2, 2))
     pencere((.62, .20, 3.6), (0, 0, 0), (.40, .46), 5, goz=(1, 2))
@@ -433,7 +433,7 @@ def eksik(gen, yuk, ornek):
     a, g = .1025, 12 * .1025
     h = g * yuk / gen
     bosluk = (3.5 * a, -.5 * a)
-    dose_urun("kobalt-sir", g * 1.02, h * 1.1, kaydir=(g * .01 + .00125, (h * .55) % a - a + .00125), taban=False,
+    dose_urun("cobalt-glaze", g * 1.02, h * 1.1, kaydir=(g * .01 + .00125, (h * .55) % a - a + .00125), taban=False,
               sec=lambda x, y: abs(x - bosluk[0]) > .06 or abs(y - bosluk[1]) > .06)
     dm, y_ = derz_mat(hexd("#DEDCD5")), a / 2  # derz, boşluğun çevresinde dört parça
     for x0, x1, y0, y1 in ((-1, bosluk[0] - y_, -1, 1), (bosluk[0] + y_, 1, -1, 1), (bosluk[0] - y_, bosluk[0] + y_, bosluk[1] + y_, 1), (bosluk[0] - y_, bosluk[0] + y_, -1, bosluk[1] - y_)):
@@ -453,5 +453,5 @@ def eksik(gen, yuk, ornek):
     alan_isik((-1.5, 1.6, 1.3), (0, 0, 0), (.8, .8), 62, (1, .97, .93))
 
 
-SAHNE = {"mutfak": mutfak, "banyo": banyo, "giris": giris, "yasam": yasam, "derz": derz, "eksik": eksik}
+SAHNE = {"kitchen": mutfak, "bathroom": banyo, "hallway": giris, "living-room": yasam, "derz": derz, "eksik": eksik}
 OLCU = {"derz": (2400, 1000), "eksik": (2000, 1000)}

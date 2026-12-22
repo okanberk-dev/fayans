@@ -3,11 +3,11 @@
 """Ürün ve mekân görsellerini Blender (Cycles) ile üretir → gorseller/
 
     python3.13 -m venv ortam && ortam/bin/pip install bpy pillow
-    ortam/bin/python site/gorsel/render.py kart kobalt-sir      # döşenmiş karonun önden çekimi
-    ortam/bin/python site/gorsel/render.py yuzey pergel         # ışığı yalayan yakın çekim
-    ortam/bin/python site/gorsel/render.py mekan mutfak         # döşenmiş oda (mutfak, banyo, giris, yasam, derz, eksik)
+    ortam/bin/python site/gorsel/render.py kart cobalt-glaze    # döşenmiş karonun önden çekimi
+    ortam/bin/python site/gorsel/render.py yuzey compass        # ışığı yalayan yakın çekim
+    ortam/bin/python site/gorsel/render.py mekan kitchen        # döşenmiş oda (kitchen, bathroom, hallway, living-room, derz, eksik)
     ortam/bin/python site/gorsel/render.py oda                  # canlı odanın ışık katmanları (oda.py)
-    ortam/bin/python site/gorsel/render.py --hizli kart pergel  # küçük deneme
+    ortam/bin/python site/gorsel/render.py --hizli kart compass # küçük deneme
     ortam/bin/python site/gorsel/render.py hepsi
 
 Görseller fotoğraf değil, üç boyutlu görselleştirmedir. Gerçek ürün fotoğrafı geldiğinde
@@ -28,18 +28,18 @@ MOZAIK = [(hexd(h), a) for h, a in (("#142870", .20), ("#2140B0", .30), ("#3A62C
 
 # Malzeme ve ışık ayarı; karo ölçüsü, derz ve kadraj olcu.py'dedir (site önizleyicisi de oradan okur)
 MALZEME = {
-    "kobalt-sir": dict(mat=lambda: sir_mat(hexd("#2443BC"), hexd("#10236F"), hexd("#4A70DE"))),
-    "zumrut-sir": dict(mat=lambda: sir_mat(hexd("#12664C"), hexd("#06382A"), hexd("#3C9A76"))),
-    "kirec-sir": dict(mat=lambda: sir_mat(hexd("#F2EFE8"), hexd("#E4DFD5"), hexd("#FBFAF6"), golge=.5)),
-    "damar-beyaz": dict(mat=lambda: baski_mat("damar-beyaz", 1.5, .42, kabarti=.02, ton=.03)),
-    "damar-gece": dict(mat=lambda: baski_mat("damar-gece", 1.5, .10, parlak=True, ton=.06), yansi=4, isilti=27),
-    "micir-acik": dict(mat=lambda: baski_mat("micir", .8, .5, kabarti=.02, ton=.03)),
-    "beton-gri": dict(mat=lambda: baski_mat("beton", 1.8, .55, kabarti=.12, ton=.08)),
-    "antrasit": dict(mat=lambda: baski_mat("antrasit", 1.2, .5, kabarti=.16, ton=.10)),
-    "traverten-kum": dict(mat=lambda: baski_mat("traverten", 1.35, .5, kabarti=.10, ton=.05)),
-    "pergel": dict(mat=lambda: baski_mat("pergel", .404, .6, kaydir=False, kabarti=.05, ton=.05)),
-    "derin-mavi": dict(mat=lambda: sir_mat(None, hexd("#10236F"), hexd("#8FB0EC"), cogul=MOZAIK, dalga=.7, golge=.6)),
-    "toprak": dict(mat=lambda: baski_mat("terrakota", .8, .72, kabarti=.35, ton=.26, ayna=.2)),
+    "cobalt-glaze": dict(mat=lambda: sir_mat(hexd("#2443BC"), hexd("#10236F"), hexd("#4A70DE"))),
+    "emerald-glaze": dict(mat=lambda: sir_mat(hexd("#12664C"), hexd("#06382A"), hexd("#3C9A76"))),
+    "chalk-glaze": dict(mat=lambda: sir_mat(hexd("#F2EFE8"), hexd("#E4DFD5"), hexd("#FBFAF6"), golge=.5)),
+    "white-vein": dict(mat=lambda: baski_mat("white-vein", 1.5, .42, kabarti=.02, ton=.03)),
+    "night-vein": dict(mat=lambda: baski_mat("night-vein", 1.5, .10, parlak=True, ton=.06), yansi=4, isilti=27),
+    "light-speckle": dict(mat=lambda: baski_mat("speckle", .8, .5, kabarti=.02, ton=.03)),
+    "concrete-grey": dict(mat=lambda: baski_mat("concrete", 1.8, .55, kabarti=.12, ton=.08)),
+    "anthracite": dict(mat=lambda: baski_mat("anthracite", 1.2, .5, kabarti=.16, ton=.10)),
+    "travertine-sand": dict(mat=lambda: baski_mat("travertine", 1.35, .5, kabarti=.10, ton=.05)),
+    "compass": dict(mat=lambda: baski_mat("compass", .404, .6, kaydir=False, kabarti=.05, ton=.05)),
+    "deep-blue": dict(mat=lambda: sir_mat(None, hexd("#10236F"), hexd("#8FB0EC"), cogul=MOZAIK, dalga=.7, golge=.6)),
+    "terra": dict(mat=lambda: baski_mat("terracotta", .8, .72, kabarti=.35, ton=.26, ayna=.2)),
 }
 URUN = {s: {**OLCU[s], **m} for s, m in MALZEME.items()}
 
@@ -87,7 +87,7 @@ def calistir(tur, slug, hizli=False):
         import mekan
         gen, yuk = mekan.OLCU.get(slug, (1920, 1200))
         mekan.SAHNE[slug](*((640, 640 * yuk // gen, 18) if hizli else (gen, yuk, 64)))
-    yol = Path(tempfile.gettempdir()) / ("sirli-deneme" if hizli else "sirli-render") / tur / f"{slug}.png"
+    yol = Path(tempfile.gettempdir()) / ("tayland-deneme" if hizli else "tayland-render") / tur / f"{slug}.png"
     yol.parent.mkdir(parents=True, exist_ok=True)
     render(yol)
     if not hizli:

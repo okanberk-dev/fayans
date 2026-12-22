@@ -3,7 +3,7 @@
 import math
 
 import icerik as I
-from ortak import e, ebat_sayi, kutu_m2, m2_tr, sayi_kisa, sayi_tr, sirali_urunler, tablo
+from ortak import e, ebat_sayi, kutu_m2, m2_yaz, sayi_kisa, sayi_yaz, sirali_urunler, tablo
 
 W, H = 288, 192
 
@@ -47,19 +47,19 @@ def _yakin(p, *noktalar):
 
 
 def cizim(ad, etiket):
-    if ad == "duz":
+    if ad == "straight":
         p = _sirali(69, 33, 3)
         return _svg(etiket, p, _yakin(p, (108, 90), (108, 126)))
-    if ad == "sasirtmali":
+    if ad == "half-offset":
         p = _sirali(69, 33, 3, .5, 2)
         return _svg(etiket, p, _yakin(p, (108, 90), (144, 126)))
-    if ad == "ucte":
+    if ad == "third-offset":
         p = _sirali(93, 33, 3, 1 / 3, 3)
         return _svg(etiket, p, _yakin(p, (90, 54), (120, 90), (150, 20)))
-    if ad == "dikey":
+    if ad == "vertical":
         p = _sirali(27, 93, 3)
         return _svg(etiket, p, _yakin(p, (105, 48), (135, 48)))
-    if ad == "capraz":
+    if ad == "diagonal":
         p, b = [], 47.0
         ad_ = b + 3
         for i in range(-6, 8):
@@ -68,7 +68,7 @@ def cizim(ad, etiket):
                 if -b < cx < W + b and -b < cy < H + b:
                     p.append((cx - b / 2, cy - b / 2, b, b, 45))
         return _svg(etiket, p, _yakin(p, (W / 2, H / 2)))
-    if ad == "baliksirti":
+    if ad == "herringbone":
         # n×1 birimlik karolar; ızgara 45° döndürülür
         n, u, d = 3, 24.0, 3
         p, k = [], math.sqrt(.5)
@@ -86,14 +86,14 @@ def cizim(ad, etiket):
                 if -80 < X < W + 80 and -80 < Y < H + 80:
                     p.append((X - w / 2, Y - h / 2, w, h, 45))
         return _svg(etiket, p, _yakin(p, (W / 2 - 14, H / 2 + 6), (W / 2 + 22, H / 2 + 6)))
-    if ad == "sepet":
+    if ad == "basketweave":
         p, b = [], 48
         for r in range(-1, 5):
             for c in range(-1, 7):
                 x, y = c * b, r * b
                 p += [(x, y, b - 3, b / 2 - 3), (x, y + b / 2, b - 3, b / 2 - 3)] if (r + c) % 2 else [(x, y, b / 2 - 3, b - 3), (x + b / 2, y, b / 2 - 3, b - 3)]
         return _svg(etiket, p, _yakin(p, (108, 60), (132, 60), (160, 56), (160, 82)))
-    if ad == "hali":
+    if ad == "tile-rug":
         p, b = [], 24
         for r in range(8):
             for c in range(12):
@@ -104,24 +104,24 @@ def cizim(ad, etiket):
 
 
 DUZENLER = [
-    ("duz", "Düz", "Derzler iki yönde de üst üste gelir. En hızlı uygulanan ve en az kesim isteyen düzendir; küçük ölçü farkını saklamaz, bu yüzden kalibresi eşit karo ister."),
-    ("sasirtmali", "Yarım şaşırtmalı", "Her sıra karonun yarısı kadar kayar. Klasik metro ve tuğla görünümü verir. Küçük ve orta boy karolar içindir."),
-    ("ucte", "Üçte bir şaşırtmalı", "Her sıra karo boyunun üçte biri kadar kayar. Uzun ve büyük karolarda yarım kaydırmanın yerini alır."),
-    ("dikey", "Dikey", "Dikdörtgen karo dik durur, derzler hizalıdır. Gözü yukarı taşır; alçak tavanlı banyo ve dar tezgah arası için iyi bir seçimdir."),
-    ("capraz", "Çapraz", "Kare karolar 45° döner. Dar mekânda köşegen çizgiler alanı geniş gösterir; duvar diplerinde üçgen kesim çıkar."),
-    ("baliksirti", "Balıksırtı", "Dikdörtgen karolar birbirine dik oturur ve zikzak kurar. Her karo iki yönden hizalandığı için uygulaması yavaştır."),
-    ("sepet", "Sepet örgü", "Yatay ve dikey ikililer sırayla dizilir, dokuma gibi görünür. Niş, giriş ve küçük zeminlerde güzel durur."),
-    ("hali", "Halı", "Desenli karo ortada kalır, düz karo çerçeve olur. Çerçevenin genişliği duvar dibindeki kesimi karşılar."),
+    ("straight", "Straight", "The grout lines run through in both directions. It is the quickest layout and needs the fewest cuts. It does not hide differences in size, so use tiles of a single calibre."),
+    ("half-offset", "Half offset", "Each row shifts by half a tile, for the classic metro or brick look. It suits small and medium tiles."),
+    ("third-offset", "Third offset", "Each row shifts by a third of the tile length. It replaces the half offset for long and large tiles."),
+    ("vertical", "Vertical", "Rectangular tiles stand upright with the grout lines aligned. It leads the eye up, which suits bathrooms with a low ceiling and narrow splashbacks."),
+    ("diagonal", "Diagonal", "Square tiles are turned by 45°. The diagonal lines make a narrow space look wider, and the cuts along the walls are triangles."),
+    ("herringbone", "Herringbone", "Rectangular tiles meet at right angles and form a zigzag. Every tile is aligned in two directions, so the work is slow."),
+    ("basketweave", "Basketweave", "Horizontal and vertical pairs alternate, like a woven basket. It looks good in niches, hallways and on small floors."),
+    ("tile-rug", "Tile rug", "Patterned tiles sit in the middle and plain tiles form the frame. The width of the frame takes up the cuts along the walls."),
 ]
 
 
 def desenler_html():
     return '<ul class="cizimler">' + "".join(
-        f'<li id="{ad}">{cizim(ad, f"{baslik} döşeme düzeninin çizimi")}<h3>{baslik}</h3><p>{metin}</p></li>' for ad, baslik, metin in DUZENLER) + "</ul>"
+        f'<li id="{ad}">{cizim(ad, f"Drawing of the {baslik.lower()} tile pattern")}<h3>{baslik}</h3><p>{metin}</p></li>' for ad, baslik, metin in DUZENLER) + "</ul>"
 
 
 # ——— Hesaplanan tablolar: sayılar elle yazılmaz ———
-EBATLAR = ["7,5×15", "7,5×30", "10×10", "10×20", "15×15", "20×20", "20×60", "25×40", "30×30", "30×60", "30×90", "40×40", "45×45", "60×60", "60×120", "80×80", "90×90", "100×100", "120×120", "120×240"]
+EBATLAR = ["7.5×15", "7.5×30", "10×10", "10×20", "15×15", "20×20", "20×60", "25×40", "30×30", "30×60", "30×90", "40×40", "45×45", "60×60", "60×120", "80×80", "90×90", "100×100", "120×120", "120×240"]
 
 
 def tablo_ebat():
@@ -130,20 +130,20 @@ def tablo_ebat():
         w, h = ebat_sayi(eb)
         m2 = w * h / 10000
         adet = 1 / m2
-        s.append((f"{eb} cm", f"{sayi_kisa(m2)} m²", sayi_tr(adet, 0 if abs(adet - round(adet)) < 1e-6 else 2), sayi_tr(math.ceil(11 / m2 - 1e-9), 0)))
-    return tablo("Karo ebatlarına göre 1 metrekaredeki adet", ["Ebat", "1 karonun alanı", "1 m²'deki adet", "10 m² için, %10 fireyle"], s, "sayi")
+        s.append((f"{eb} cm", f"{sayi_kisa(m2)} m²", sayi_yaz(adet, 0 if abs(adet - round(adet)) < 1e-6 else 2), sayi_yaz(math.ceil(11 / m2 - 1e-9), 0)))
+    return tablo("Number of tiles per square metre by size", ["Size", "Area of 1 tile", "Tiles per m²", "For 10 m² with 10% wastage"], s, "sayi")
 
 
 def tablo_tezgah():
     s = []
-    for ad, h, d in (("10×10 cm", 10, .25), ("7,5×15 cm, yatay", 7.5, .25), ("7,5×30 cm, dikey", 30, .25), ("15×15 cm", 15, .25), ("20×20 cm", 20, .2), ("30×30 cm mozaik file", 30, .15), ("60×120 cm, yatay", 60, 0)):
+    for ad, h, d in (("10×10 cm", 10, .25), ("7.5×15 cm, horizontal", 7.5, .25), ("7.5×30 cm, vertical", 30, .25), ("15×15 cm", 15, .25), ("20×20 cm", 20, .2), ("30×30 cm mosaic sheet", 30, .15), ("60×120 cm, horizontal", 60, 0)):
         huc = []
         for bosluk in (50, 55, 60):
             n = (bosluk + d) / (h + d)
             tam = abs(n - round(n)) <= .13 and round(n) >= 1
-            huc.append(f"<strong>{sayi_tr(n, 1)}</strong>" if tam else sayi_tr(n, 1))
+            huc.append(f"<strong>{sayi_yaz(n, 1)}</strong>" if tam else sayi_yaz(n, 1))
         s.append((ad, *huc))
-    return tablo("Tezgah arası yüksekliğine göre karo sırası sayısı", ["Karo", "50 cm boşluk", "55 cm boşluk", "60 cm boşluk"], s, "sayi")
+    return tablo("Rows of tiles by splashback height", ["Tile", "50 cm gap", "55 cm gap", "60 cm gap"], s, "sayi")
 
 
 def tablo_kutu():
@@ -152,9 +152,9 @@ def tablo_kutu():
         for x in u["ebatlar"]:
             kutular.setdefault(kutu_m2(x["ebat"], x["kutu_adet"]), []).append(x["ebat"])
     alanlar = (3, 5, 10, 15, 20, 30, 50)
-    s = [(", ".join(dict.fromkeys(sorted(kutular[k], key=ebat_sayi))) + " cm", f"{m2_tr(k)} m²", *[math.ceil(a * 1.1 / k - 1e-9) for a in alanlar])
+    s = [(", ".join(dict.fromkeys(sorted(kutular[k], key=ebat_sayi))) + " cm", f"{m2_yaz(k)} m²", *[math.ceil(a * 1.1 / k - 1e-9) for a in alanlar])
          for k in sorted(kutular, key=lambda k: min(map(ebat_sayi, kutular[k])))]
-    return tablo("Ebada ve net alana göre kutu sayısı, yüzde 10 fire dahil", ["Ebat", "Bir kutu"] + [f"{a} m²" for a in alanlar], s, "sayi")
+    return tablo("Boxes by tile size and net area, including 10% wastage", ["Size", "One box"] + [f"{a} m²" for a in alanlar], s, "sayi")
 
 
 def derz_kg(a, b, kalinlik, derz):
@@ -164,10 +164,10 @@ def derz_kg(a, b, kalinlik, derz):
 
 def tablo_derz():
     s = []
-    for eb, kal in (("2,5×2,5", 5), ("7,5×15", 8), ("10×10", 8), ("15×15", 8), ("20×20", 8), ("30×60", 9), ("60×60", 9), ("60×120", 9), ("80×80", 10)):
+    for eb, kal in (("2.5×2.5", 5), ("7.5×15", 8), ("10×10", 8), ("15×15", 8), ("20×20", 8), ("30×60", 9), ("60×60", 9), ("60×120", 9), ("80×80", 10)):
         a, b = ebat_sayi(eb)
-        s.append((f"{eb} cm", f"{kal} mm", *[f"{sayi_tr(derz_kg(a, b, kal, d))} kg" for d in (2, 3, 5)]))
-    return tablo("Karo ebadına ve derz genişliğine göre 1 metrekare için derz sarfiyatı", ["Karo", "Kalınlık", "2 mm derz", "3 mm derz", "5 mm derz"], s, "sayi")
+        s.append((f"{eb} cm", f"{kal} mm", *[sayi_yaz(derz_kg(a, b, kal, d)) for d in (2, 3, 5)]))
+    return tablo("Grout consumption per square metre by tile size and joint width", ["Tile", "Thickness", "2 mm joint, kg", "3 mm joint, kg", "5 mm joint, kg"], s, "sayi")
 
 
 def yerlestir(govde, kok):
@@ -175,4 +175,4 @@ def yerlestir(govde, kok):
     for ad, f in (("{desenler}", desenler_html), ("{tablo:ebat}", tablo_ebat), ("{tablo:tezgah}", tablo_tezgah), ("{tablo:kutu}", tablo_kutu), ("{tablo:derz}", tablo_derz)):
         if ad in govde:
             govde = govde.replace(ad, f())
-    return govde.replace('<div class="tablo-kutu"><table>', '<div class="tablo-kutu" tabindex="0" role="group" aria-label="Tablo"><table>').replace("{kok}", kok)
+    return govde.replace('<div class="tablo-kutu"><table>', '<div class="tablo-kutu" tabindex="0" role="group" aria-label="Table"><table>').replace("{kok}", kok)

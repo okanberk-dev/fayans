@@ -4,53 +4,53 @@
   1500
  ],
  "esler": {
-  "kobalt-sir": [
-   "kobalt-sir",
-   "damar-beyaz"
+  "cobalt-glaze": [
+   "cobalt-glaze",
+   "white-vein"
   ],
-  "zumrut-sir": [
-   "zumrut-sir",
-   "micir-acik"
+  "emerald-glaze": [
+   "emerald-glaze",
+   "light-speckle"
   ],
-  "kirec-sir": [
-   "kirec-sir",
-   "micir-acik"
+  "chalk-glaze": [
+   "chalk-glaze",
+   "light-speckle"
   ],
-  "damar-beyaz": [
-   "damar-beyaz",
-   "antrasit"
+  "white-vein": [
+   "white-vein",
+   "anthracite"
   ],
-  "damar-gece": [
-   "traverten-kum",
-   "damar-gece"
+  "night-vein": [
+   "travertine-sand",
+   "night-vein"
   ],
-  "micir-acik": [
-   "derin-mavi",
-   "micir-acik"
+  "light-speckle": [
+   "deep-blue",
+   "light-speckle"
   ],
-  "beton-gri": [
-   "kobalt-sir",
-   "beton-gri"
+  "concrete-grey": [
+   "cobalt-glaze",
+   "concrete-grey"
   ],
-  "antrasit": [
-   "kirec-sir",
-   "antrasit"
+  "anthracite": [
+   "chalk-glaze",
+   "anthracite"
   ],
-  "traverten-kum": [
-   "traverten-kum",
-   "traverten-kum"
+  "travertine-sand": [
+   "travertine-sand",
+   "travertine-sand"
   ],
-  "pergel": [
-   "kirec-sir",
-   "pergel"
+  "compass": [
+   "chalk-glaze",
+   "compass"
   ],
-  "derin-mavi": [
-   "derin-mavi",
-   "beton-gri"
+  "deep-blue": [
+   "deep-blue",
+   "concrete-grey"
   ],
-  "toprak": [
-   "kirec-sir",
-   "toprak"
+  "terra": [
+   "chalk-glaze",
+   "terra"
   ]
  }
 }

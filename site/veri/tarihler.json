@@ -1,202 +1,202 @@
 {
  "": {
   "ilk": "2026-12-10",
-  "ozet": "71c09abe52ca",
+  "ozet": "a0149bdc981c",
   "son": "2026-12-22"
  },
- "ara/": {
+ "about/": {
   "ilk": "2026-12-10",
-  "ozet": "0c3ff57291e6",
+  "ozet": "ab864901f2c0",
   "son": "2026-12-22"
  },
- "derz-hesaplama/": {
+ "contact/": {
+  "ilk": "2026-12-10",
+  "ozet": "dd3b2712f35a",
+  "son": "2026-12-22"
+ },
+ "delivery/": {
+  "ilk": "2026-12-10",
+  "ozet": "b3dea86133ed",
+  "son": "2026-12-22"
+ },
+ "faq/": {
+  "ilk": "2026-12-10",
+  "ozet": "1deaedd3cc51",
+  "son": "2026-12-22"
+ },
+ "grout-calculator/": {
   "ilk": "2026-12-22",
-  "ozet": "0dc36de7b014",
+  "ozet": "16a8ae37a0ad",
   "son": "2026-12-22"
  },
- "fayans-hesaplama/": {
+ "guides/": {
   "ilk": "2026-12-10",
-  "ozet": "31ad20624e6a",
+  "ozet": "f2323986cf52",
   "son": "2026-12-22"
  },
- "hakkimizda/": {
+ "guides/ceramic-or-porcelain/": {
   "ilk": "2026-12-10",
-  "ozet": "e596f56dc7f0",
+  "ozet": "79ca66954dc7",
   "son": "2026-12-22"
  },
- "iade-ve-degisim/": {
+ "guides/choosing-bathroom-tiles/": {
   "ilk": "2026-12-10",
-  "ozet": "119ffb1c9957",
+  "ozet": "395c37cecf40",
   "son": "2026-12-22"
  },
- "iletisim/": {
+ "guides/how-to-choose-grout-colour/": {
   "ilk": "2026-12-10",
-  "ozet": "e9e4b545d24e",
+  "ozet": "d1229abb9e8b",
   "son": "2026-12-22"
  },
- "ilham/": {
-  "ilk": "2026-12-10",
-  "ozet": "2928f30bec2d",
-  "son": "2026-12-22"
- },
- "koleksiyonlar/": {
-  "ilk": "2026-12-10",
-  "ozet": "b53f2b43c731",
-  "son": "2026-12-22"
- },
- "kvkk/": {
-  "ilk": "2026-12-10",
-  "ozet": "c3bcc7223140",
-  "son": "2026-12-22"
- },
- "malzeme/beton-ve-tas-gorunumlu-porselen/": {
-  "ilk": "2026-12-10",
-  "ozet": "078019c9ccd9",
-  "son": "2026-12-22"
- },
- "malzeme/desenli-karo/": {
-  "ilk": "2026-12-10",
-  "ozet": "5960ab7ba779",
-  "son": "2026-12-22"
- },
- "malzeme/duvar-seramigi/": {
-  "ilk": "2026-12-10",
-  "ozet": "098dd343c040",
-  "son": "2026-12-22"
- },
- "malzeme/mermer-gorunumlu-porselen/": {
-  "ilk": "2026-12-10",
-  "ozet": "67f5b40292e2",
-  "son": "2026-12-22"
- },
- "malzeme/mozaik/": {
-  "ilk": "2026-12-10",
-  "ozet": "9f04a9f677a5",
-  "son": "2026-12-22"
- },
- "malzeme/pismis-toprak/": {
-  "ilk": "2026-12-10",
-  "ozet": "2a52d6630e68",
-  "son": "2026-12-22"
- },
- "malzeme/terrazzo-gorunumlu-porselen/": {
-  "ilk": "2026-12-10",
-  "ozet": "a1c693d39097",
-  "son": "2026-12-22"
- },
- "odada-dene/": {
+ "guides/kitchen-splashback-tiles/": {
   "ilk": "2026-12-22",
-  "ozet": "ad224ce2b949",
+  "ozet": "add51e1d7cbb",
   "son": "2026-12-22"
  },
- "rehber/": {
-  "ilk": "2026-12-10",
-  "ozet": "e6552a15da9c",
-  "son": "2026-12-22"
- },
- "rehber/banyo-icin-karo-secimi/": {
-  "ilk": "2026-12-10",
-  "ozet": "860a3cde978d",
-  "son": "2026-12-22"
- },
- "rehber/derz-rengi-nasil-secilir/": {
-  "ilk": "2026-12-10",
-  "ozet": "e0d4ad8076fe",
-  "son": "2026-12-22"
- },
- "rehber/karo-doseme-sekilleri/": {
+ "guides/tile-glossary/": {
   "ilk": "2026-12-22",
-  "ozet": "8aa9f33c73a8",
+  "ozet": "3143816fc9e9",
   "son": "2026-12-22"
  },
- "rehber/karo-olculeri/": {
+ "guides/tile-laying-patterns/": {
   "ilk": "2026-12-22",
-  "ozet": "e5fe5189ccc2",
+  "ozet": "869d9d090a95",
   "son": "2026-12-22"
  },
- "rehber/karo-sozlugu/": {
+ "guides/tile-sizes/": {
   "ilk": "2026-12-22",
-  "ozet": "e4ef9c531222",
+  "ozet": "c0195c0328b6",
   "son": "2026-12-22"
  },
- "rehber/mutfak-tezgah-arasi/": {
+ "inspiration/": {
+  "ilk": "2026-12-10",
+  "ozet": "dc0446fa07b5",
+  "son": "2026-12-22"
+ },
+ "materials/ceramic-wall-tiles/": {
+  "ilk": "2026-12-10",
+  "ozet": "89c33b38d0c7",
+  "son": "2026-12-22"
+ },
+ "materials/concrete-and-stone-effect-porcelain/": {
+  "ilk": "2026-12-10",
+  "ozet": "5c41704ca1c5",
+  "son": "2026-12-22"
+ },
+ "materials/marble-effect-porcelain/": {
+  "ilk": "2026-12-10",
+  "ozet": "07476ea36565",
+  "son": "2026-12-22"
+ },
+ "materials/mosaic-tiles/": {
+  "ilk": "2026-12-10",
+  "ozet": "5df3362427ef",
+  "son": "2026-12-22"
+ },
+ "materials/patterned-tiles/": {
+  "ilk": "2026-12-10",
+  "ozet": "764bb1abd799",
+  "son": "2026-12-22"
+ },
+ "materials/terracotta-tiles/": {
+  "ilk": "2026-12-10",
+  "ozet": "0de2b549d549",
+  "son": "2026-12-22"
+ },
+ "materials/terrazzo-effect-porcelain/": {
+  "ilk": "2026-12-10",
+  "ozet": "db376e461bc5",
+  "son": "2026-12-22"
+ },
+ "privacy/": {
+  "ilk": "2026-12-10",
+  "ozet": "5ba68ff3db20",
+  "son": "2026-12-22"
+ },
+ "returns/": {
+  "ilk": "2026-12-10",
+  "ozet": "ff2bf9736f59",
+  "son": "2026-12-22"
+ },
+ "room-visualiser/": {
   "ilk": "2026-12-22",
-  "ozet": "5df8758f6a58",
+  "ozet": "90da409496d1",
   "son": "2026-12-22"
  },
- "rehber/seramik-mi-porselen-mi/": {
+ "search/": {
   "ilk": "2026-12-10",
-  "ozet": "90dbee0b9e47",
+  "ozet": "6e420bba5479",
   "son": "2026-12-22"
  },
- "sss/": {
+ "tile-calculator/": {
   "ilk": "2026-12-10",
-  "ozet": "5a492f9a2da7",
+  "ozet": "628d674cd418",
   "son": "2026-12-22"
  },
- "teslimat/": {
+ "tiles/": {
   "ilk": "2026-12-10",
-  "ozet": "3189fbc6023f",
+  "ozet": "cb0aa689d419",
   "son": "2026-12-22"
  },
- "urun/antrasit/": {
+ "tiles/anthracite/": {
   "ilk": "2026-12-10",
-  "ozet": "5734a5a9c445",
+  "ozet": "ea8f36e54fdc",
   "son": "2026-12-22"
  },
- "urun/beton-gri/": {
+ "tiles/chalk-glaze/": {
   "ilk": "2026-12-10",
-  "ozet": "31587fe180aa",
+  "ozet": "402e1f004e34",
   "son": "2026-12-22"
  },
- "urun/damar-beyaz/": {
+ "tiles/cobalt-glaze/": {
   "ilk": "2026-12-10",
-  "ozet": "90a61a93577b",
+  "ozet": "8af54772bf81",
   "son": "2026-12-22"
  },
- "urun/damar-gece/": {
+ "tiles/compass/": {
   "ilk": "2026-12-10",
-  "ozet": "954024822d2d",
+  "ozet": "6b5ffc1ce884",
   "son": "2026-12-22"
  },
- "urun/derin-mavi/": {
+ "tiles/concrete-grey/": {
   "ilk": "2026-12-10",
-  "ozet": "77837ec50e6f",
+  "ozet": "b074441e7d70",
   "son": "2026-12-22"
  },
- "urun/kirec-sir/": {
+ "tiles/deep-blue/": {
   "ilk": "2026-12-10",
-  "ozet": "a34451d6a374",
+  "ozet": "e925bc6a1314",
   "son": "2026-12-22"
  },
- "urun/kobalt-sir/": {
+ "tiles/emerald-glaze/": {
   "ilk": "2026-12-10",
-  "ozet": "e101c8821202",
+  "ozet": "fbfd89c0e0cd",
   "son": "2026-12-22"
  },
- "urun/micir-acik/": {
+ "tiles/light-speckle/": {
   "ilk": "2026-12-10",
-  "ozet": "a6e7eebbc8ad",
+  "ozet": "1f82e79bbe5a",
   "son": "2026-12-22"
  },
- "urun/pergel/": {
+ "tiles/night-vein/": {
   "ilk": "2026-12-10",
-  "ozet": "e3c3a4880245",
+  "ozet": "314d55303c3c",
   "son": "2026-12-22"
  },
- "urun/toprak/": {
+ "tiles/terra/": {
   "ilk": "2026-12-10",
-  "ozet": "afe5fb1d9cd6",
+  "ozet": "02db332f6093",
   "son": "2026-12-22"
  },
- "urun/traverten-kum/": {
+ "tiles/travertine-sand/": {
   "ilk": "2026-12-10",
-  "ozet": "5012dff499a0",
+  "ozet": "910f9295d6c9",
   "son": "2026-12-22"
  },
- "urun/zumrut-sir/": {
+ "tiles/white-vein/": {
   "ilk": "2026-12-10",
-  "ozet": "52bd39c51240",
+  "ozet": "a7f27620a147",
   "son": "2026-12-22"
  }
 }

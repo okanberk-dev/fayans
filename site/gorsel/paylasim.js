@@ -4,12 +4,12 @@ const fs = require('fs'), yol = require('path');
 
 require('./sunucu')(async ({ adres, tarayici, KOK, DOCS }) => {
   const veri = yol.join(KOK, 'site', 'veri'), durumYolu = yol.join(veri, 'paylasim-durum.json');
-  const { marka, liste } = JSON.parse(fs.readFileSync(yol.join(veri, 'paylasim.json'), 'utf8'));
+  const { marka, logo: yollar, liste } = JSON.parse(fs.readFileSync(yol.join(veri, 'paylasim.json'), 'utf8'));
   const durum = fs.existsSync(durumYolu) && !process.argv.includes('--hepsi') ? JSON.parse(fs.readFileSync(durumYolu, 'utf8')) : {};
   const og = yol.join(DOCS, 'assets', 'og');
   const ctx = await tarayici.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
   const kac = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const logo = '<svg viewBox="0 0 41 41"><path d="M0 0h19v19H0zM0 22h19v19H0zM22 22h19v19H22z"/><path fill="#2140B0" d="M22 0h19v19H22z"/></svg>';
+  const logo = `<svg viewBox="0 0 40 40"><path d="${yollar[0]}"/><path fill="#2140B0" d="${yollar[1]}"/></svg>`;
   const stil = `@font-face{font-family:GS;src:url(${adres}assets/fonts/general-sans-500.woff2);font-weight:500}@font-face{font-family:GS;src:url(${adres}assets/fonts/general-sans-400.woff2);font-weight:400}
     *{box-sizing:border-box}body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;background:#D6D5CF;color:#121417;font-family:GS;-webkit-font-smoothing:antialiased}
     .duvar{position:absolute;inset:0;display:grid;gap:6px}.duvar img{width:100%;height:100%;object-fit:cover;min-width:0;min-height:0}
@@ -21,7 +21,7 @@ require('./sunucu')(async ({ adres, tarayici, KOK, DOCS }) => {
 
   // Anasayfa: başlığın sırın altında durduğu duvarın kendisi, 16 karo eninde
   async function duvar(sayfa) {
-    await sayfa.addInitScript(() => { window.SirliYavasOlur = true; addEventListener('DOMContentLoaded', () => {
+    await sayfa.addInitScript(() => { window.TaylandYavasOlur = true; addEventListener('DOMContentLoaded', () => {
       const s = document.createElement('style');
       s.textContent = '.ust,main>:not(.kahraman),.alt{display:none!important}.kahraman-alt{opacity:0;height:0;padding:0!important}.kahraman{--kol:16!important;--sat:8.4!important}';
       document.head.append(s);

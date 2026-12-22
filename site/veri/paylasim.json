@@ -1,307 +1,311 @@
 {
- "marka": "Sırlı",
+ "marka": "Tayland Tiles",
+ "logo": [
+  "M0 0h12v12h-12zM14 0h12v12h-12zM14 14h12v12h-12zM14 28h12v12h-12z",
+  "M28 0h12v12h-12z"
+ ],
  "liste": [
   {
-   "ad": "sirli",
+   "ad": "home",
    "gorseller": [],
-   "baslik": "Sırrı yüzeyinde.",
-   "alt": "Duvar seramiği, porselen karo ve mozaik",
-   "ozet": "85fadec81818"
+   "baslik": "See it on the wall.",
+   "alt": "Ceramic wall tiles, porcelain and mosaic",
+   "ozet": "7f9c4ad502d7"
   },
   {
-   "ad": "koleksiyonlar",
+   "ad": "tiles",
    "gorseller": [
-    "assets/karo/kobalt-sir-mavi-duvar-seramigi-640.webp",
-    "assets/karo/damar-beyaz-mermer-gorunumlu-porselen-karo-640.webp",
-    "assets/karo/micir-acik-terrazzo-gorunumlu-porselen-karo-640.webp",
-    "assets/karo/pergel-desenli-seramik-karo-640.webp",
-    "assets/karo/toprak-pismis-toprak-karo-640.webp",
-    "assets/karo/derin-mavi-mavi-seramik-mozaik-640.webp",
-    "assets/karo/zumrut-sir-yesil-duvar-seramigi-640.webp",
-    "assets/karo/traverten-kum-traverten-gorunumlu-porselen-karo-640.webp"
+    "assets/tiles/cobalt-glaze-blue-ceramic-wall-tile-640.webp",
+    "assets/tiles/white-vein-marble-effect-porcelain-tile-640.webp",
+    "assets/tiles/light-speckle-terrazzo-effect-porcelain-tile-640.webp",
+    "assets/tiles/compass-patterned-ceramic-tile-640.webp",
+    "assets/tiles/terra-terracotta-floor-tile-640.webp",
+    "assets/tiles/deep-blue-blue-ceramic-mosaic-640.webp",
+    "assets/tiles/emerald-glaze-green-ceramic-wall-tile-640.webp",
+    "assets/tiles/travertine-sand-travertine-effect-porcelain-tile-640.webp"
    ],
-   "baslik": "Karo ve fayans modelleri",
-   "alt": "Renge, malzemeye ve kullanım yerine göre",
-   "ozet": "31a0a9bcaf4a"
+   "baslik": "Wall and floor tiles",
+   "alt": "By colour, material and use",
+   "ozet": "3a05a9a20b29"
   },
   {
-   "ad": "odada-dene",
+   "ad": "room-visualiser",
    "gorseller": [
-    "assets/odada/kobalt-sir-mavi-duvar-seramigi-banyoda-1600.webp"
+    "assets/in-room/cobalt-glaze-blue-ceramic-wall-tile-in-bathroom-1600.webp"
    ],
-   "baslik": "Karoyu odada deneyin",
-   "alt": "Duvar, zemin, derz ve akşam ışığı",
-   "ozet": "e091adf224f3"
+   "baslik": "Try tiles in a room",
+   "alt": "Walls, floor, grout and evening light",
+   "ozet": "b7e26b9c4fc0"
   },
   {
-   "ad": "ilham",
+   "ad": "inspiration",
    "gorseller": [
-    "assets/mekan/mutfak-kobalt-tezgah-arasi-beyaz-mermer-zemin-1600.webp"
+    "assets/rooms/kitchen-cobalt-splashback-white-marble-effect-floor-1600.webp"
    ],
-   "baslik": "Karo kombinasyonları",
-   "alt": "Mutfak, banyo, giriş ve salon",
-   "ozet": "ddae28574eba"
+   "baslik": "Tile combinations",
+   "alt": "Kitchen, bathroom, hallway and living room",
+   "ozet": "48aaa77509fc"
   },
   {
-   "ad": "rehber",
+   "ad": "guides",
    "gorseller": [
-    "assets/mekan/banyo-dikey-zumrut-terrazzo-zemin-1600.webp"
+    "assets/rooms/bathroom-vertical-emerald-terrazzo-effect-floor-1600.webp"
    ],
-   "baslik": "Karo ve fayans rehberi",
-   "alt": "Malzeme, ebat, derz ve döşeme",
-   "ozet": "2f983e625c00"
+   "baslik": "Tile guides",
+   "alt": "Material, size, grout and laying",
+   "ozet": "4ba565bbd67c"
   },
   {
-   "ad": "fayans-hesaplama",
+   "ad": "tile-calculator",
    "gorseller": [
-    "assets/yuzey/zumrut-sir-yesil-duvar-seramigi-1600.webp"
+    "assets/surfaces/emerald-glaze-green-ceramic-wall-tile-1600.webp"
    ],
-   "baslik": "Kaç kutu fayans gerekir?",
-   "alt": "Fayans hesaplama aracı",
-   "ozet": "9c0fe4370af8"
+   "baslik": "How many boxes do I need?",
+   "alt": "Tile calculator",
+   "ozet": "ae531c53b0a7"
   },
   {
-   "ad": "derz-hesaplama",
+   "ad": "grout-calculator",
    "gorseller": [
-    "assets/mekan/kobalt-fayans-uc-derz-rengi-1600.webp"
+    "assets/rooms/cobalt-tiles-three-grout-colours-1600.webp"
    ],
-   "baslik": "Kaç kilo derz gerekir?",
-   "alt": "Derz dolgusu hesaplama aracı",
-   "ozet": "bd746bf6244f"
+   "baslik": "How much grout do I need?",
+   "alt": "Grout calculator",
+   "ozet": "b264ef57d57a"
   },
   {
-   "ad": "rehber-karo-sozlugu",
+   "ad": "guide-tile-glossary",
    "gorseller": [
-    "assets/yuzey/kirec-sir-kirik-beyaz-duvar-seramigi-1600.webp"
+    "assets/surfaces/chalk-glaze-off-white-ceramic-wall-tile-1600.webp"
    ],
-   "baslik": "Karo ve fayans sözlüğü",
-   "alt": "36 terim",
-   "ozet": "c32f26ab91b3"
+   "baslik": "Tile glossary",
+   "alt": "37 terms",
+   "ozet": "e3a147690271"
   },
   {
-   "ad": "kobalt-sir",
+   "ad": "cobalt-glaze",
    "gorseller": [
-    "assets/yuzey/kobalt-sir-mavi-duvar-seramigi-1600.webp"
+    "assets/surfaces/cobalt-glaze-blue-ceramic-wall-tile-1600.webp"
    ],
-   "baslik": "Kobalt Sır",
-   "alt": "Mavi duvar seramiği",
-   "ozet": "0becff776927"
+   "baslik": "Cobalt Glaze",
+   "alt": "Blue ceramic wall tile",
+   "ozet": "025de22d5531"
   },
   {
-   "ad": "damar-beyaz",
+   "ad": "white-vein",
    "gorseller": [
-    "assets/yuzey/damar-beyaz-mermer-gorunumlu-porselen-karo-1600.webp"
+    "assets/surfaces/white-vein-marble-effect-porcelain-tile-1600.webp"
    ],
-   "baslik": "Damar Beyaz",
-   "alt": "Mermer görünümlü porselen karo",
-   "ozet": "3a00a135babb"
+   "baslik": "White Vein",
+   "alt": "Marble-effect porcelain tile",
+   "ozet": "6f8f4cc981f9"
   },
   {
-   "ad": "micir-acik",
+   "ad": "light-speckle",
    "gorseller": [
-    "assets/yuzey/micir-acik-terrazzo-gorunumlu-porselen-karo-1600.webp"
+    "assets/surfaces/light-speckle-terrazzo-effect-porcelain-tile-1600.webp"
    ],
-   "baslik": "Mıcır Açık",
-   "alt": "Terrazzo görünümlü porselen karo",
-   "ozet": "2fa5161129ec"
+   "baslik": "Light Speckle",
+   "alt": "Terrazzo-effect porcelain tile",
+   "ozet": "ba6b5f1e0954"
   },
   {
-   "ad": "pergel",
+   "ad": "compass",
    "gorseller": [
-    "assets/yuzey/pergel-desenli-seramik-karo-1600.webp"
+    "assets/surfaces/compass-patterned-ceramic-tile-1600.webp"
    ],
-   "baslik": "Pergel",
-   "alt": "Desenli seramik karo",
-   "ozet": "23a78d1cb70a"
+   "baslik": "Compass",
+   "alt": "Patterned ceramic tile",
+   "ozet": "e2223191db2f"
   },
   {
-   "ad": "zumrut-sir",
+   "ad": "emerald-glaze",
    "gorseller": [
-    "assets/yuzey/zumrut-sir-yesil-duvar-seramigi-1600.webp"
+    "assets/surfaces/emerald-glaze-green-ceramic-wall-tile-1600.webp"
    ],
-   "baslik": "Zümrüt Sır",
-   "alt": "Yeşil duvar seramiği",
-   "ozet": "472513d6987b"
+   "baslik": "Emerald Glaze",
+   "alt": "Green ceramic wall tile",
+   "ozet": "63019ed48227"
   },
   {
-   "ad": "damar-gece",
+   "ad": "night-vein",
    "gorseller": [
-    "assets/yuzey/damar-gece-siyah-mermer-gorunumlu-karo-1600.webp"
+    "assets/surfaces/night-vein-black-marble-effect-tile-1600.webp"
    ],
-   "baslik": "Damar Gece",
-   "alt": "Siyah mermer görünümlü karo",
-   "ozet": "5f1db0fe3530"
+   "baslik": "Night Vein",
+   "alt": "Black marble-effect tile",
+   "ozet": "49bf910317d8"
   },
   {
-   "ad": "beton-gri",
+   "ad": "concrete-grey",
    "gorseller": [
-    "assets/yuzey/beton-gri-beton-gorunumlu-porselen-karo-1600.webp"
+    "assets/surfaces/concrete-grey-concrete-effect-porcelain-tile-1600.webp"
    ],
-   "baslik": "Beton Gri",
-   "alt": "Beton görünümlü porselen karo",
-   "ozet": "398d5883fd03"
+   "baslik": "Concrete Grey",
+   "alt": "Concrete-effect porcelain tile",
+   "ozet": "f6811d849c57"
   },
   {
-   "ad": "traverten-kum",
+   "ad": "travertine-sand",
    "gorseller": [
-    "assets/yuzey/traverten-kum-traverten-gorunumlu-porselen-karo-1600.webp"
+    "assets/surfaces/travertine-sand-travertine-effect-porcelain-tile-1600.webp"
    ],
-   "baslik": "Traverten Kum",
-   "alt": "Traverten görünümlü porselen karo",
-   "ozet": "412176133f08"
+   "baslik": "Travertine Sand",
+   "alt": "Travertine-effect porcelain tile",
+   "ozet": "10b5ffcd9040"
   },
   {
-   "ad": "kirec-sir",
+   "ad": "chalk-glaze",
    "gorseller": [
-    "assets/yuzey/kirec-sir-kirik-beyaz-duvar-seramigi-1600.webp"
+    "assets/surfaces/chalk-glaze-off-white-ceramic-wall-tile-1600.webp"
    ],
-   "baslik": "Kireç Sır",
-   "alt": "Kırık beyaz duvar seramiği",
-   "ozet": "f5e62ab64364"
+   "baslik": "Chalk Glaze",
+   "alt": "Off-white ceramic wall tile",
+   "ozet": "511a40221245"
   },
   {
-   "ad": "derin-mavi",
+   "ad": "deep-blue",
    "gorseller": [
-    "assets/yuzey/derin-mavi-mavi-seramik-mozaik-1600.webp"
+    "assets/surfaces/deep-blue-blue-ceramic-mosaic-1600.webp"
    ],
-   "baslik": "Derin Mavi",
-   "alt": "Mavi seramik mozaik",
-   "ozet": "3d908e23812e"
+   "baslik": "Deep Blue",
+   "alt": "Blue ceramic mosaic",
+   "ozet": "486a18e64c7f"
   },
   {
-   "ad": "antrasit",
+   "ad": "anthracite",
    "gorseller": [
-    "assets/yuzey/antrasit-antrasit-porselen-karo-1600.webp"
+    "assets/surfaces/anthracite-dark-grey-porcelain-tile-1600.webp"
    ],
-   "baslik": "Antrasit",
-   "alt": "Antrasit porselen karo",
-   "ozet": "4633604f9f6d"
+   "baslik": "Anthracite",
+   "alt": "Dark grey porcelain tile",
+   "ozet": "f8a6f627cc31"
   },
   {
-   "ad": "toprak",
+   "ad": "terra",
    "gorseller": [
-    "assets/yuzey/toprak-pismis-toprak-karo-1600.webp"
+    "assets/surfaces/terra-terracotta-floor-tile-1600.webp"
    ],
-   "baslik": "Toprak",
-   "alt": "Pişmiş toprak karo",
-   "ozet": "ae130427bc98"
+   "baslik": "Terra",
+   "alt": "Terracotta floor tile",
+   "ozet": "f017fd93cb0d"
   },
   {
-   "ad": "malzeme-duvar-seramigi",
+   "ad": "material-ceramic-wall-tiles",
    "gorseller": [
-    "assets/karo/kobalt-sir-mavi-duvar-seramigi-1080.webp"
+    "assets/tiles/cobalt-glaze-blue-ceramic-wall-tile-1080.webp"
    ],
-   "baslik": "Duvar seramiği",
-   "alt": "Kobalt Sır, Zümrüt Sır, Kireç Sır",
-   "ozet": "2c84705d3a9a"
+   "baslik": "Ceramic wall tiles",
+   "alt": "Cobalt Glaze, Emerald Glaze, Chalk Glaze",
+   "ozet": "e9609be82e69"
   },
   {
-   "ad": "malzeme-mermer-gorunumlu-porselen",
+   "ad": "material-marble-effect-porcelain",
    "gorseller": [
-    "assets/karo/damar-beyaz-mermer-gorunumlu-porselen-karo-1080.webp"
+    "assets/tiles/white-vein-marble-effect-porcelain-tile-1080.webp"
    ],
-   "baslik": "Mermer görünümlü porselen",
-   "alt": "Damar Beyaz, Damar Gece",
-   "ozet": "29e733f89484"
+   "baslik": "Marble-effect porcelain",
+   "alt": "White Vein, Night Vein",
+   "ozet": "ea50d362e469"
   },
   {
-   "ad": "malzeme-terrazzo-gorunumlu-porselen",
+   "ad": "material-terrazzo-effect-porcelain",
    "gorseller": [
-    "assets/karo/micir-acik-terrazzo-gorunumlu-porselen-karo-1080.webp"
+    "assets/tiles/light-speckle-terrazzo-effect-porcelain-tile-1080.webp"
    ],
-   "baslik": "Terrazzo görünümlü porselen",
-   "alt": "Mıcır Açık",
-   "ozet": "28558da06292"
+   "baslik": "Terrazzo-effect porcelain",
+   "alt": "Light Speckle",
+   "ozet": "bd0d3cae684a"
   },
   {
-   "ad": "malzeme-beton-ve-tas-gorunumlu-porselen",
+   "ad": "material-concrete-and-stone-effect-porcelain",
    "gorseller": [
-    "assets/karo/beton-gri-beton-gorunumlu-porselen-karo-1080.webp"
+    "assets/tiles/concrete-grey-concrete-effect-porcelain-tile-1080.webp"
    ],
-   "baslik": "Beton ve taş görünümlü porselen",
-   "alt": "Beton Gri, Traverten Kum, Antrasit",
-   "ozet": "d706d99d0bcb"
+   "baslik": "Concrete and stone-effect porcelain",
+   "alt": "Concrete Grey, Travertine Sand, Anthracite",
+   "ozet": "ddabcb52979d"
   },
   {
-   "ad": "malzeme-desenli-karo",
+   "ad": "material-patterned-tiles",
    "gorseller": [
-    "assets/karo/pergel-desenli-seramik-karo-1080.webp"
+    "assets/tiles/compass-patterned-ceramic-tile-1080.webp"
    ],
-   "baslik": "Desenli karo",
-   "alt": "Pergel",
-   "ozet": "9d7863521e12"
+   "baslik": "Patterned tiles",
+   "alt": "Compass",
+   "ozet": "72900fb176ed"
   },
   {
-   "ad": "malzeme-mozaik",
+   "ad": "material-mosaic-tiles",
    "gorseller": [
-    "assets/karo/derin-mavi-mavi-seramik-mozaik-1080.webp"
+    "assets/tiles/deep-blue-blue-ceramic-mosaic-1080.webp"
    ],
-   "baslik": "Mozaik",
-   "alt": "Derin Mavi",
-   "ozet": "a8c1d45c1a74"
+   "baslik": "Mosaic tiles",
+   "alt": "Deep Blue",
+   "ozet": "cb578183d6f2"
   },
   {
-   "ad": "malzeme-pismis-toprak",
+   "ad": "material-terracotta-tiles",
    "gorseller": [
-    "assets/karo/toprak-pismis-toprak-karo-1080.webp"
+    "assets/tiles/terra-terracotta-floor-tile-1080.webp"
    ],
-   "baslik": "Pişmiş toprak",
-   "alt": "Toprak",
-   "ozet": "e9d6565b7977"
+   "baslik": "Terracotta tiles",
+   "alt": "Terra",
+   "ozet": "d8aaa438e923"
   },
   {
-   "ad": "rehber-seramik-mi-porselen-mi",
+   "ad": "guide-ceramic-or-porcelain",
    "gorseller": [
-    "assets/yuzey/damar-beyaz-mermer-gorunumlu-porselen-karo-1600.webp"
+    "assets/surfaces/white-vein-marble-effect-porcelain-tile-1600.webp"
    ],
-   "baslik": "Seramik mi porselen mi?",
-   "alt": "Karo ve fayans rehberi",
-   "ozet": "54367b70ecaa"
+   "baslik": "Ceramic or porcelain?",
+   "alt": "Tile guide",
+   "ozet": "bff66309a78c"
   },
   {
-   "ad": "rehber-derz-rengi-nasil-secilir",
+   "ad": "guide-how-to-choose-grout-colour",
    "gorseller": [
-    "assets/mekan/kobalt-fayans-uc-derz-rengi-1600.webp"
+    "assets/rooms/cobalt-tiles-three-grout-colours-1600.webp"
    ],
-   "baslik": "Derz rengi nasıl seçilir?",
-   "alt": "Karo ve fayans rehberi",
-   "ozet": "0b0ff288f5c6"
+   "baslik": "How to choose a grout colour",
+   "alt": "Tile guide",
+   "ozet": "07887a39b8a7"
   },
   {
-   "ad": "rehber-banyo-icin-karo-secimi",
+   "ad": "guide-choosing-bathroom-tiles",
    "gorseller": [
-    "assets/mekan/banyo-dikey-zumrut-terrazzo-zemin-1600.webp"
+    "assets/rooms/bathroom-vertical-emerald-terrazzo-effect-floor-1600.webp"
    ],
-   "baslik": "Banyo için karo seçimi",
-   "alt": "Karo ve fayans rehberi",
-   "ozet": "f5864f74db75"
+   "baslik": "Choosing bathroom tiles",
+   "alt": "Tile guide",
+   "ozet": "43e3946f2757"
   },
   {
-   "ad": "rehber-karo-doseme-sekilleri",
+   "ad": "guide-tile-laying-patterns",
    "gorseller": [
-    "assets/yuzey/zumrut-sir-yesil-duvar-seramigi-1600.webp"
+    "assets/surfaces/emerald-glaze-green-ceramic-wall-tile-1600.webp"
    ],
-   "baslik": "Karo döşeme şekilleri",
-   "alt": "Karo ve fayans rehberi",
-   "ozet": "a9cd4d617cfb"
+   "baslik": "Tile laying patterns",
+   "alt": "Tile guide",
+   "ozet": "2381085b45ab"
   },
   {
-   "ad": "rehber-karo-olculeri",
+   "ad": "guide-tile-sizes",
    "gorseller": [
-    "assets/yuzey/beton-gri-beton-gorunumlu-porselen-karo-1600.webp"
+    "assets/surfaces/concrete-grey-concrete-effect-porcelain-tile-1600.webp"
    ],
-   "baslik": "Karo ölçüleri ve m² tablosu",
-   "alt": "Karo ve fayans rehberi",
-   "ozet": "ff4966ef410b"
+   "baslik": "Tile sizes and tiles per m²",
+   "alt": "Tile guide",
+   "ozet": "9cba8e223282"
   },
   {
-   "ad": "rehber-mutfak-tezgah-arasi",
+   "ad": "guide-kitchen-splashback-tiles",
    "gorseller": [
-    "assets/mekan/mutfak-kobalt-tezgah-arasi-beyaz-mermer-zemin-1600.webp"
+    "assets/rooms/kitchen-cobalt-splashback-white-marble-effect-floor-1600.webp"
    ],
-   "baslik": "Mutfak tezgah arası",
-   "alt": "Karo ve fayans rehberi",
-   "ozet": "bfbd8482bfe5"
+   "baslik": "Kitchen splashback tiles",
+   "alt": "Tile guide",
+   "ozet": "84c861057a7e"
   }
  ]
 }

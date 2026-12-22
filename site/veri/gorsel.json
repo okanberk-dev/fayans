@@ -1,56 +1,56 @@
 {
  "_doku": {
-  "antrasit": {
+  "anthracite": {
    "ozet": "c59aced3bf69",
    "renk": "#3C3D42"
   },
-  "beton": {
-   "ozet": "b3c516168019",
-   "renk": "#9D9E99"
-  },
-  "damar-beyaz": {
-   "ozet": "1d9957c271c1",
-   "renk": "#EDEEEB"
-  },
-  "damar-gece": {
-   "ozet": "0b9677083c5b",
-   "renk": "#18191C"
-  },
-  "kirec-sir": {
+  "chalk-glaze": {
    "ozet": "582425f133fb",
    "renk": "#EFECE5"
   },
-  "kobalt-sir": {
+  "cobalt-glaze": {
    "ozet": "05ee1b0618f1",
    "renk": "#223EAB"
   },
-  "kum": {
-   "ozet": "dc0ef58e4206",
-   "renk": "#D6CDBE"
-  },
-  "micir": {
-   "ozet": "2a4521ceaefb",
-   "renk": "#DFDCD5"
-  },
-  "mozaik": {
-   "ozet": "76e0097f0a70",
-   "renk": "#5974B9"
-  },
-  "pergel": {
+  "compass": {
    "ozet": "89c90408b224",
    "renk": "#ACB1C8"
   },
-  "terrakota": {
+  "concrete": {
+   "ozet": "b3c516168019",
+   "renk": "#9D9E99"
+  },
+  "emerald-glaze": {
+   "ozet": "fffb45e8baec",
+   "renk": "#115B44"
+  },
+  "mosaic": {
+   "ozet": "76e0097f0a70",
+   "renk": "#5974B9"
+  },
+  "night-vein": {
+   "ozet": "0b9677083c5b",
+   "renk": "#18191C"
+  },
+  "sand": {
+   "ozet": "dc0ef58e4206",
+   "renk": "#D6CDBE"
+  },
+  "speckle": {
+   "ozet": "2a4521ceaefb",
+   "renk": "#DFDCD5"
+  },
+  "terracotta": {
    "ozet": "25931e33c341",
    "renk": "#B96444"
   },
-  "traverten": {
+  "travertine": {
    "ozet": "739976396a1d",
    "renk": "#D7C8AE"
   },
-  "zumrut-sir": {
-   "ozet": "fffb45e8baec",
-   "renk": "#115B44"
+  "white-vein": {
+   "ozet": "1d9957c271c1",
+   "renk": "#EDEEEB"
   }
  },
  "_oda": {
@@ -98,7 +98,7 @@
   ]
  },
  "duvar/dar": {
-  "ad": "sirli-duvar-dar",
+  "ad": "off-white-tile-wall-tall",
   "boy": 1080,
   "en": 1080,
   "ozet": "fbccfcdbf4eb",
@@ -109,7 +109,7 @@
   ]
  },
  "duvar/genis": {
-  "ad": "sirli-duvar-genis",
+  "ad": "off-white-tile-wall-wide",
   "boy": 900,
   "en": 2400,
   "ozet": "9830d60e835f",
@@ -122,7 +122,7 @@
   ]
  },
  "duvar/orta": {
-  "ad": "sirli-duvar-orta",
+  "ad": "off-white-tile-wall-medium",
   "boy": 900,
   "en": 1800,
   "ozet": "583ac4807e57",
@@ -134,8 +134,8 @@
    1800
   ]
  },
- "kart/antrasit": {
-  "ad": "antrasit-antrasit-porselen-karo",
+ "kart/anthracite": {
+  "ad": "anthracite-dark-grey-porcelain-tile",
   "boy": 1200,
   "en": 1200,
   "ozet": "e062ae66b8c0",
@@ -147,60 +147,8 @@
    1080
   ]
  },
- "kart/beton-gri": {
-  "ad": "beton-gri-beton-gorunumlu-porselen-karo",
-  "boy": 1200,
-  "en": 1200,
-  "ozet": "4da2ede19d8f",
-  "renk": "#959691",
-  "w": [
-   320,
-   480,
-   640,
-   1080
-  ]
- },
- "kart/damar-beyaz": {
-  "ad": "damar-beyaz-mermer-gorunumlu-porselen-karo",
-  "boy": 1200,
-  "en": 1200,
-  "ozet": "bb7558249455",
-  "renk": "#E3E3E2",
-  "w": [
-   320,
-   480,
-   640,
-   1080
-  ]
- },
- "kart/damar-gece": {
-  "ad": "damar-gece-siyah-mermer-gorunumlu-karo",
-  "boy": 1200,
-  "en": 1200,
-  "ozet": "e8cfe03daa36",
-  "renk": "#2B2C30",
-  "w": [
-   320,
-   480,
-   640,
-   1080
-  ]
- },
- "kart/derin-mavi": {
-  "ad": "derin-mavi-mavi-seramik-mozaik",
-  "boy": 1200,
-  "en": 1200,
-  "ozet": "37b35eb2f2d4",
-  "renk": "#536CAE",
-  "w": [
-   320,
-   480,
-   640,
-   1080
-  ]
- },
- "kart/kirec-sir": {
-  "ad": "kirec-sir-kirik-beyaz-duvar-seramigi",
+ "kart/chalk-glaze": {
+  "ad": "chalk-glaze-off-white-ceramic-wall-tile",
   "boy": 1200,
   "en": 1200,
   "ozet": "c1cd684f6c96",
@@ -212,8 +160,8 @@
    1080
   ]
  },
- "kart/kobalt-sir": {
-  "ad": "kobalt-sir-mavi-duvar-seramigi",
+ "kart/cobalt-glaze": {
+  "ad": "cobalt-glaze-blue-ceramic-wall-tile",
   "boy": 1200,
   "en": 1200,
   "ozet": "45ac81453063",
@@ -225,21 +173,8 @@
    1080
   ]
  },
- "kart/micir-acik": {
-  "ad": "micir-acik-terrazzo-gorunumlu-porselen-karo",
-  "boy": 1200,
-  "en": 1200,
-  "ozet": "6c911aa2fc5b",
-  "renk": "#D8D5CE",
-  "w": [
-   320,
-   480,
-   640,
-   1080
-  ]
- },
- "kart/pergel": {
-  "ad": "pergel-desenli-seramik-karo",
+ "kart/compass": {
+  "ad": "compass-patterned-ceramic-tile",
   "boy": 1200,
   "en": 1200,
   "ozet": "b6a632dcf2b7",
@@ -251,12 +186,12 @@
    1080
   ]
  },
- "kart/toprak": {
-  "ad": "toprak-pismis-toprak-karo",
+ "kart/concrete-grey": {
+  "ad": "concrete-grey-concrete-effect-porcelain-tile",
   "boy": 1200,
   "en": 1200,
-  "ozet": "ccc61ad6c87a",
-  "renk": "#AB5630",
+  "ozet": "4da2ede19d8f",
+  "renk": "#959691",
   "w": [
    320,
    480,
@@ -264,12 +199,12 @@
    1080
   ]
  },
- "kart/traverten-kum": {
-  "ad": "traverten-kum-traverten-gorunumlu-porselen-karo",
+ "kart/deep-blue": {
+  "ad": "deep-blue-blue-ceramic-mosaic",
   "boy": 1200,
   "en": 1200,
-  "ozet": "a7487fdecd10",
-  "renk": "#D0C0A7",
+  "ozet": "37b35eb2f2d4",
+  "renk": "#536CAE",
   "w": [
    320,
    480,
@@ -277,8 +212,8 @@
    1080
   ]
  },
- "kart/zumrut-sir": {
-  "ad": "zumrut-sir-yesil-duvar-seramigi",
+ "kart/emerald-glaze": {
+  "ad": "emerald-glaze-green-ceramic-wall-tile",
   "boy": 1200,
   "en": 1200,
   "ozet": "209e9eb0e40c",
@@ -290,8 +225,73 @@
    1080
   ]
  },
- "mekan/banyo": {
-  "ad": "banyo-dikey-zumrut-terrazzo-zemin",
+ "kart/light-speckle": {
+  "ad": "light-speckle-terrazzo-effect-porcelain-tile",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "6c911aa2fc5b",
+  "renk": "#D8D5CE",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/night-vein": {
+  "ad": "night-vein-black-marble-effect-tile",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "e8cfe03daa36",
+  "renk": "#2B2C30",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/terra": {
+  "ad": "terra-terracotta-floor-tile",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "ccc61ad6c87a",
+  "renk": "#AB5630",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/travertine-sand": {
+  "ad": "travertine-sand-travertine-effect-porcelain-tile",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "a7487fdecd10",
+  "renk": "#D0C0A7",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "kart/white-vein": {
+  "ad": "white-vein-marble-effect-porcelain-tile",
+  "boy": 1200,
+  "en": 1200,
+  "ozet": "bb7558249455",
+  "renk": "#E3E3E2",
+  "w": [
+   320,
+   480,
+   640,
+   1080
+  ]
+ },
+ "mekan/bathroom": {
+  "ad": "bathroom-vertical-emerald-terrazzo-effect-floor",
   "boy": 1200,
   "en": 1920,
   "ozet": "09839c54951f",
@@ -304,7 +304,7 @@
   ]
  },
  "mekan/derz": {
-  "ad": "kobalt-fayans-uc-derz-rengi",
+  "ad": "cobalt-tiles-three-grout-colours",
   "boy": 1000,
   "en": 2400,
   "ozet": "da8006ad9e4c",
@@ -317,7 +317,7 @@
   ]
  },
  "mekan/eksik": {
-  "ad": "bir-karosu-eksik-duvar",
+  "ad": "wall-with-one-missing-tile",
   "boy": 1000,
   "en": 2000,
   "ozet": "8cc848b9b67a",
@@ -329,8 +329,8 @@
    2000
   ]
  },
- "mekan/giris": {
-  "ad": "giris-pergel-hali-pismis-toprak-cerceve",
+ "mekan/hallway": {
+  "ad": "hallway-compass-rug-terracotta-border",
   "boy": 1200,
   "en": 1920,
   "ozet": "3a3c00ab978e",
@@ -342,8 +342,8 @@
    1920
   ]
  },
- "mekan/mutfak": {
-  "ad": "mutfak-kobalt-tezgah-arasi-beyaz-mermer-zemin",
+ "mekan/kitchen": {
+  "ad": "kitchen-cobalt-splashback-white-marble-effect-floor",
   "boy": 1200,
   "en": 1920,
   "ozet": "2568a41cb8d0",
@@ -355,8 +355,8 @@
    1920
   ]
  },
- "mekan/yasam": {
-  "ad": "yasam-traverten-duvar-antrasit-zemin",
+ "mekan/living-room": {
+  "ad": "living-room-travertine-effect-wall-anthracite-floor",
   "boy": 1200,
   "en": 1920,
   "ozet": "fd72b8827aed",
@@ -368,8 +368,8 @@
    1920
   ]
  },
- "odada/antrasit": {
-  "ad": "antrasit-antrasit-porselen-karo-banyoda",
+ "odada/anthracite": {
+  "ad": "anthracite-dark-grey-porcelain-tile-in-bathroom",
   "boy": 1500,
   "en": 2400,
   "ozet": "4c819cc1383a",
@@ -382,64 +382,8 @@
    2400
   ]
  },
- "odada/beton-gri": {
-  "ad": "beton-gri-beton-gorunumlu-porselen-karo-banyoda",
-  "boy": 1500,
-  "en": 2400,
-  "ozet": "9be936c5e910",
-  "renk": "#8A93AC",
-  "w": [
-   480,
-   640,
-   1080,
-   1600,
-   2400
-  ]
- },
- "odada/damar-beyaz": {
-  "ad": "damar-beyaz-mermer-gorunumlu-porselen-karo-banyoda",
-  "boy": 1500,
-  "en": 2400,
-  "ozet": "ff2049206673",
-  "renk": "#B7B8AC",
-  "w": [
-   480,
-   640,
-   1080,
-   1600,
-   2400
-  ]
- },
- "odada/damar-gece": {
-  "ad": "damar-gece-siyah-mermer-gorunumlu-karo-banyoda",
-  "boy": 1500,
-  "en": 2400,
-  "ozet": "d3a38fddf262",
-  "renk": "#B3AC95",
-  "w": [
-   480,
-   640,
-   1080,
-   1600,
-   2400
-  ]
- },
- "odada/derin-mavi": {
-  "ad": "derin-mavi-mavi-seramik-mozaik-banyoda",
-  "boy": 1500,
-  "en": 2400,
-  "ozet": "b77fb9ab8001",
-  "renk": "#9AA3B1",
-  "w": [
-   480,
-   640,
-   1080,
-   1600,
-   2400
-  ]
- },
- "odada/kirec-sir": {
-  "ad": "kirec-sir-kirik-beyaz-duvar-seramigi-banyoda",
+ "odada/chalk-glaze": {
+  "ad": "chalk-glaze-off-white-ceramic-wall-tile-in-bathroom",
   "boy": 1500,
   "en": 2400,
   "ozet": "e21892c8fe2b",
@@ -452,8 +396,8 @@
    2400
   ]
  },
- "odada/kobalt-sir": {
-  "ad": "kobalt-sir-mavi-duvar-seramigi-banyoda",
+ "odada/cobalt-glaze": {
+  "ad": "cobalt-glaze-blue-ceramic-wall-tile-in-bathroom",
   "boy": 1500,
   "en": 2400,
   "ozet": "bbde78d5ec44",
@@ -466,22 +410,8 @@
    2400
   ]
  },
- "odada/micir-acik": {
-  "ad": "micir-acik-terrazzo-gorunumlu-porselen-karo-banyoda",
-  "boy": 1500,
-  "en": 2400,
-  "ozet": "9c7af674c6f1",
-  "renk": "#A7B0BD",
-  "w": [
-   480,
-   640,
-   1080,
-   1600,
-   2400
-  ]
- },
- "odada/pergel": {
-  "ad": "pergel-desenli-seramik-karo-banyoda",
+ "odada/compass": {
+  "ad": "compass-patterned-ceramic-tile-in-bathroom",
   "boy": 1500,
   "en": 2400,
   "ozet": "3e4a7ab348df",
@@ -494,12 +424,12 @@
    2400
   ]
  },
- "odada/toprak": {
-  "ad": "toprak-pismis-toprak-karo-banyoda",
+ "odada/concrete-grey": {
+  "ad": "concrete-grey-concrete-effect-porcelain-tile-in-bathroom",
   "boy": 1500,
   "en": 2400,
-  "ozet": "74c625377bb5",
-  "renk": "#D5C0AA",
+  "ozet": "9be936c5e910",
+  "renk": "#8A93AC",
   "w": [
    480,
    640,
@@ -508,12 +438,12 @@
    2400
   ]
  },
- "odada/traverten-kum": {
-  "ad": "traverten-kum-traverten-gorunumlu-porselen-karo-banyoda",
+ "odada/deep-blue": {
+  "ad": "deep-blue-blue-ceramic-mosaic-in-bathroom",
   "boy": 1500,
   "en": 2400,
-  "ozet": "d712440337d7",
-  "renk": "#D5CBAE",
+  "ozet": "b77fb9ab8001",
+  "renk": "#9AA3B1",
   "w": [
    480,
    640,
@@ -522,8 +452,8 @@
    2400
   ]
  },
- "odada/zumrut-sir": {
-  "ad": "zumrut-sir-yesil-duvar-seramigi-banyoda",
+ "odada/emerald-glaze": {
+  "ad": "emerald-glaze-green-ceramic-wall-tile-in-bathroom",
   "boy": 1500,
   "en": 2400,
   "ozet": "38a808d454ce",
@@ -536,8 +466,78 @@
    2400
   ]
  },
- "yuzey/antrasit": {
-  "ad": "antrasit-antrasit-porselen-karo",
+ "odada/light-speckle": {
+  "ad": "light-speckle-terrazzo-effect-porcelain-tile-in-bathroom",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "9c7af674c6f1",
+  "renk": "#A7B0BD",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/night-vein": {
+  "ad": "night-vein-black-marble-effect-tile-in-bathroom",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "d3a38fddf262",
+  "renk": "#B3AC95",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/terra": {
+  "ad": "terra-terracotta-floor-tile-in-bathroom",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "74c625377bb5",
+  "renk": "#D5C0AA",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/travertine-sand": {
+  "ad": "travertine-sand-travertine-effect-porcelain-tile-in-bathroom",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "d712440337d7",
+  "renk": "#D5CBAE",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "odada/white-vein": {
+  "ad": "white-vein-marble-effect-porcelain-tile-in-bathroom",
+  "boy": 1500,
+  "en": 2400,
+  "ozet": "ff2049206673",
+  "renk": "#B7B8AC",
+  "w": [
+   480,
+   640,
+   1080,
+   1600,
+   2400
+  ]
+ },
+ "yuzey/anthracite": {
+  "ad": "anthracite-dark-grey-porcelain-tile",
   "boy": 1000,
   "en": 1600,
   "ozet": "994c5bb29588",
@@ -548,56 +548,8 @@
    1600
   ]
  },
- "yuzey/beton-gri": {
-  "ad": "beton-gri-beton-gorunumlu-porselen-karo",
-  "boy": 1000,
-  "en": 1600,
-  "ozet": "9b43a7ba3168",
-  "renk": "#A0A19A",
-  "w": [
-   640,
-   1080,
-   1600
-  ]
- },
- "yuzey/damar-beyaz": {
-  "ad": "damar-beyaz-mermer-gorunumlu-porselen-karo",
-  "boy": 1000,
-  "en": 1600,
-  "ozet": "5d2d01831ac0",
-  "renk": "#E4E4E0",
-  "w": [
-   640,
-   1080,
-   1600
-  ]
- },
- "yuzey/damar-gece": {
-  "ad": "damar-gece-siyah-mermer-gorunumlu-karo",
-  "boy": 1000,
-  "en": 1600,
-  "ozet": "5098d1e2a397",
-  "renk": "#38393C",
-  "w": [
-   640,
-   1080,
-   1600
-  ]
- },
- "yuzey/derin-mavi": {
-  "ad": "derin-mavi-mavi-seramik-mozaik",
-  "boy": 1000,
-  "en": 1600,
-  "ozet": "2057b37cf42c",
-  "renk": "#586BA2",
-  "w": [
-   640,
-   1080,
-   1600
-  ]
- },
- "yuzey/kirec-sir": {
-  "ad": "kirec-sir-kirik-beyaz-duvar-seramigi",
+ "yuzey/chalk-glaze": {
+  "ad": "chalk-glaze-off-white-ceramic-wall-tile",
   "boy": 1000,
   "en": 1600,
   "ozet": "d782faa5330f",
@@ -608,8 +560,8 @@
    1600
   ]
  },
- "yuzey/kobalt-sir": {
-  "ad": "kobalt-sir-mavi-duvar-seramigi",
+ "yuzey/cobalt-glaze": {
+  "ad": "cobalt-glaze-blue-ceramic-wall-tile",
   "boy": 1000,
   "en": 1600,
   "ozet": "417f9b706034",
@@ -620,20 +572,8 @@
    1600
   ]
  },
- "yuzey/micir-acik": {
-  "ad": "micir-acik-terrazzo-gorunumlu-porselen-karo",
-  "boy": 1000,
-  "en": 1600,
-  "ozet": "644dea183418",
-  "renk": "#DCD8CF",
-  "w": [
-   640,
-   1080,
-   1600
-  ]
- },
- "yuzey/pergel": {
-  "ad": "pergel-desenli-seramik-karo",
+ "yuzey/compass": {
+  "ad": "compass-patterned-ceramic-tile",
   "boy": 1000,
   "en": 1600,
   "ozet": "1881ff9857a6",
@@ -644,8 +584,68 @@
    1600
   ]
  },
- "yuzey/toprak": {
-  "ad": "toprak-pismis-toprak-karo",
+ "yuzey/concrete-grey": {
+  "ad": "concrete-grey-concrete-effect-porcelain-tile",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "9b43a7ba3168",
+  "renk": "#A0A19A",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/deep-blue": {
+  "ad": "deep-blue-blue-ceramic-mosaic",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "2057b37cf42c",
+  "renk": "#586BA2",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/emerald-glaze": {
+  "ad": "emerald-glaze-green-ceramic-wall-tile",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "48fef39e44c4",
+  "renk": "#467664",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/light-speckle": {
+  "ad": "light-speckle-terrazzo-effect-porcelain-tile",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "644dea183418",
+  "renk": "#DCD8CF",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/night-vein": {
+  "ad": "night-vein-black-marble-effect-tile",
+  "boy": 1000,
+  "en": 1600,
+  "ozet": "5098d1e2a397",
+  "renk": "#38393C",
+  "w": [
+   640,
+   1080,
+   1600
+  ]
+ },
+ "yuzey/terra": {
+  "ad": "terra-terracotta-floor-tile",
   "boy": 1000,
   "en": 1600,
   "ozet": "b6242663705d",
@@ -656,8 +656,8 @@
    1600
   ]
  },
- "yuzey/traverten-kum": {
-  "ad": "traverten-kum-traverten-gorunumlu-porselen-karo",
+ "yuzey/travertine-sand": {
+  "ad": "travertine-sand-travertine-effect-porcelain-tile",
   "boy": 1000,
   "en": 1600,
   "ozet": "ab3892174c3b",
@@ -668,12 +668,12 @@
    1600
   ]
  },
- "yuzey/zumrut-sir": {
-  "ad": "zumrut-sir-yesil-duvar-seramigi",
+ "yuzey/white-vein": {
+  "ad": "white-vein-marble-effect-porcelain-tile",
   "boy": 1000,
   "en": 1600,
-  "ozet": "48fef39e44c4",
-  "renk": "#467664",
+  "ozet": "5d2d01831ac0",
+  "renk": "#E4E4E0",
   "w": [
    640,
    1080,

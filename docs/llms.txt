@@ -1,59 +1,59 @@
-# Sırlı Seramik
+# Tayland Tiles
 
-> Sırlı Seramik; duvar seramiği, porselen karo, mozaik ve desenli karoyu dokusu, rengi ve derziyle birlikte seçmenize yardım eden bir karo markasıdır.
+> Tayland Tiles is a tile brand that helps you choose ceramic wall tiles, porcelain, mosaic and patterned tiles together with their texture, colour and grout.
 
-- Dil Türkçedir. Bütün sayfalar JavaScript olmadan okunur.
-- Online satış yoktur. Fiyat teklifle verilir; teklif ve numune iletişim formundan istenir.
-- Her ürün sayfasında ebat, yüzey, kullanım yeri, kutu içeriği ve alana göre kutu sayısı tablosu bulunur.
-- Ürün ve mekân görselleri üç boyutlu görselleştirmedir.
-- Rehberlerin tam metni ve ürün verisi tek dosyada: [llms-full.txt](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/llms-full.txt)
+- The site is in English. Every page can be read without JavaScript.
+- There is no online checkout. Prices are given in a quote. Ask for quotes and samples through the contact form.
+- Every product page lists size, finish, use and box contents, with a table of boxes by area.
+- Product and room pictures are 3D visualisations.
+- Full text of the guides and all product data in one file: [llms-full.txt](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/llms-full.txt)
 
-## Rehberler ve araçlar
+## Guides and tools
 
-- [Seramik mi porselen mi? Farkları ve hangisi nerede kullanılır](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/rehber/seramik-mi-porselen-mi/): Zeminde, ıslak alanlarda ve dış mekânda porselen karo; iç mekân duvarlarında, özellikle renkli ve parlak sır istenen yüzeylerde duvar seramiği seçin. İkisini ayıran temel ölçü su emme oranıdır: porselen karoda %0,5 ve altındadır, duvar seramiğinde genellikle %10'un üzerindedir.
-- [Derz rengi nasıl seçilir? Ton, genişlik ve malzeme rehberi](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/rehber/derz-rengi-nasil-secilir/): Karonun kendisini öne çıkarmak istiyorsanız karoya yakın tonda (ton-sür-ton) derz, döşeme düzenini ve ızgarayı vurgulamak istiyorsanız kontrast derz seçin. Zeminde çok açık derz kiri daha çabuk gösterir. Mutfak tezgah arası ve duş gibi alanlarda leke tutmayan epoksi derz tercih edilebilir.
-- [Banyo için karo nasıl seçilir? Zemin, duvar ve duş alanı](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/rehber/banyo-icin-karo-secimi/): Banyo zemininde kaymazlık sınıfı R10 ve üzeri, mat yüzeyli porselen karo; duvarda duvar seramiği ya da porselen karo seçin. Duş zemininde küçük ebatlı karo veya mozaik eğime daha kolay uyar ve fazla derz çizgisi tutunmayı artırır. Hangi karoyu seçerseniz seçin, ıslak alanlarda karonun altına su yalıtımı yapılmalıdır.
-- [Karo ve fayans döşeme şekilleri](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/rehber/karo-doseme-sekilleri/): En az fire veren ve en kolay uygulanan düzen, derzlerin üst üste geldiği düz döşemedir. Şaşırtmalı düzende uzun kenarı 38 cm ve üzeri karolarda kaydırma, karo boyunun üçte birini geçmemelidir. Çapraz ve balıksırtı döşeme mekâna hareket katar; ikisinde de fire payını %15'e çıkarın.
-- [Karo ve fayans ölçüleri: 1 m² kaç adet eder?](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/rehber/karo-olculeri/): 1 m²'ye kaç karo gittiğini bulmak için 10.000'i karonun santimetre cinsinden en × boy çarpımına bölün. 60×120 cm karodan 1,39 adet, 60×60'tan 2,78, 30×60'tan 5,56, 20×20'den 25, 10×10'dan 100 adet gider. Derz bu sayıyı çok az düşürür ve hesapta yok sayılır.
-- [Mutfak tezgah arası için fayans seçimi](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/rehber/mutfak-tezgah-arasi/): Tezgah arası için parlak sırlı duvar seramiği ya da porselen karo seçin; ikisinin de yüzeyi yağı ve suyu emmez, silinerek temizlenir. Tezgah ile üst dolap arası çoğu mutfakta 50–60 cm'dir. 10×10 cm karodan beş ya da altı sıra bu boşluğu kapatır. Derzde leke tutmayan epoksi ya da karoya yakın bir ton bakımı kolaylaştırır.
-- [Karo ve fayans sözlüğü](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/rehber/karo-sozlugu/): 36 terim. Katalogda, kutu etiketinde ve ustayla konuşurken karşınıza çıkan terimlerin kısa ve açık karşılıkları.
-- [Karoyu odada deneyin](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/odada-dene/): Duvar ve zemin karosunu canlı bir banyoda deneyin. Derz rengini ve döşemeyi değiştirin, odayı gün ışığında ve akşam görün. Ücretsiz, üyelik gerekmez.
-- [Fayans hesaplama](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/fayans-hesaplama/): Kaç kutu karo gerektiğini bulmak için önce kaplanacak alanı en × boy ile hesaplayın ve kapı, pencere gibi boşlukları çıkarın. Sonra düz döşemede %10, çapraz, balıksırtı ya da desenli döşemede %15 fire ekleyin. Son olarak sonucu bir kutunun kapladığı m²'ye bölün ve yukarı yuvarlayın.
-- [Derz dolgusu hesaplama](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/derz-hesaplama/): Derz miktarını karolar arasındaki boşluğun hacmi belirler. 10×10 cm, 8 mm kalınlığında karo 3 mm derzle döşendiğinde 1 m² için yaklaşık 0,77 kg; 60×120 cm, 9 mm karo 2 mm derzle döşendiğinde yaklaşık 0,07 kg çimento esaslı derz gerekir. Sonuca %10 pay ekleyin.
-- [Bütün rehberler](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/rehber/)
+- [Ceramic or porcelain tiles? The differences and where to use each](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/guides/ceramic-or-porcelain/): Choose porcelain for floors, wet areas and outdoors, and ceramic wall tiles for interior walls, especially where you want colour and a gloss glaze. The key measure is water absorption: 0.5% or less for porcelain, usually more than 10% for ceramic wall tiles.
+- [How to choose a grout colour: tone, width and material](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/guides/how-to-choose-grout-colour/): To let the tile itself stand out, choose a grout close to its colour. To bring out the layout and the grid, choose a contrasting grout. On floors, very light grout shows dirt sooner. In areas such as splashbacks and showers, stain-resistant epoxy grout is worth considering.
+- [How to choose bathroom tiles: floor, walls and shower](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/guides/choosing-bathroom-tiles/): For the bathroom floor, choose matt porcelain with a slip rating of R10 or above. For the walls, choose ceramic or porcelain. On a shower floor, small tiles or mosaic follow the falls more easily and their extra grout lines add grip. Whichever tile you pick, wet areas need waterproofing underneath it.
+- [Tile laying patterns](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/guides/tile-laying-patterns/): The layout with the least wastage and the simplest installation is the straight one, where the grout lines run through in both directions. In offset layouts, tiles with a long side of 38 cm or more should not be offset by more than a third of their length. Diagonal and herringbone layouts add movement to a room; raise the wastage to 15% for both.
+- [Tile sizes: how many tiles are in 1 m²?](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/guides/tile-sizes/): To find how many tiles make 1 m², divide 10,000 by the width × length of the tile in centimetres. That gives 1.39 tiles at 60×120 cm, 2.78 at 60×60, 5.56 at 30×60, 25 at 20×20 and 100 at 10×10. Grout lowers the number only slightly and is left out of the sum.
+- [How to choose kitchen splashback tiles](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/guides/kitchen-splashback-tiles/): For a splashback, choose gloss ceramic wall tiles or porcelain. The surface of both resists grease and water and wipes clean. In most kitchens the gap between worktop and wall units is 50–60 cm, which takes five or six rows of 10×10 cm tiles. A stain-resistant epoxy grout, or one close to the tile colour, makes it easier to look after.
+- [Tile glossary](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/guides/tile-glossary/): 37 terms. Short, plain explanations of the terms you meet in catalogues, on box labels and when talking to a tiler.
+- [Try tiles in a room](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/room-visualiser/): Try wall and floor tiles in a live bathroom. Change the grout colour and the layout, and see the room in daylight and in the evening. Free, no sign-up.
+- [Tile calculator](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/tile-calculator/): Work out the area as width × height and take off openings such as doors and windows. Add 10% wastage for a straight layout, or 15% for diagonal, herringbone and patterned layouts. Then divide by the m² in one box and round up.
+- [Grout calculator](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/grout-calculator/): The volume of the joints decides how much grout you need. 10×10 cm tiles, 8 mm thick, with a 3 mm joint take about 0.77 kg of cement grout per m². 60×120 cm tiles, 9 mm thick, with a 2 mm joint take about 0.07 kg. Add 10% to the result.
+- [All guides](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/guides/)
 
-## Ürünler
+## Tiles
 
-- [Bütün ürünler](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/koleksiyonlar/): renge, malzemeye, yüzeye ve kullanım yerine göre süzülen liste.
-- [Kobalt Sır, mavi duvar seramiği](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/urun/kobalt-sir/): Kobalt Sır, parlak yüzeyli bir duvar seramiğidir. 7,5×15, 10×10 ve 15×15 cm ölçülerinde üretilir. Duvarda kullanılır.
-- [Damar Beyaz, mermer görünümlü porselen karo](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/urun/damar-beyaz/): Damar Beyaz, mat yüzeyli, mermer görünümlü bir porselen karodur. 60×120 cm ölçüsünde üretilir. Duvarda ve zeminde kullanılabilir.
-- [Mıcır Açık, terrazzo görünümlü porselen karo](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/urun/micir-acik/): Mıcır Açık, mat yüzeyli, terrazzo görünümlü bir porselen karodur. 40×40 cm ölçüsünde üretilir. Zeminde kullanılır.
-- [Pergel, desenli seramik karo](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/urun/pergel/): Pergel, mat yüzeyli, desenli bir seramik karodur. 20×20 cm ölçüsünde üretilir. Duvarda ve zeminde kullanılabilir.
-- [Zümrüt Sır, yeşil duvar seramiği](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/urun/zumrut-sir/): Zümrüt Sır, parlak yüzeyli bir duvar seramiğidir. 7,5×30 ve 10×10 cm ölçülerinde üretilir. Duvarda kullanılır.
-- [Damar Gece, siyah mermer görünümlü karo](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/urun/damar-gece/): Damar Gece, cilalı yüzeyli, mermer görünümlü bir porselen karodur. 60×60 cm ölçüsünde üretilir. Zeminde kullanılır.
-- [Beton Gri, beton görünümlü porselen karo](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/urun/beton-gri/): Beton Gri, mat yüzeyli, beton görünümlü bir porselen karodur. 80×80 cm ölçüsünde üretilir. Zeminde kullanılır.
-- [Traverten Kum, traverten görünümlü porselen karo](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/urun/traverten-kum/): Traverten Kum, mat yüzeyli, traverten görünümlü bir porselen karodur. 60×120 cm ölçüsünde üretilir. Duvarda ve zeminde kullanılabilir.
-- [Kireç Sır, kırık beyaz duvar seramiği](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/urun/kirec-sir/): Kireç Sır, parlak yüzeyli bir duvar seramiğidir. 10×10 ve 15×15 cm ölçülerinde üretilir. Duvarda kullanılır.
-- [Derin Mavi, mavi seramik mozaik](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/urun/derin-mavi/): Derin Mavi, parlak yüzeyli bir seramik mozaiktir. 2,5×2,5 cm parçalardan oluşur ve 30×30 cm file hâlinde gelir. Duvarda kullanılır.
-- [Antrasit, antrasit porselen karo](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/urun/antrasit/): Antrasit, mat yüzeyli, taş görünümlü bir porselen karodur. 60×120 cm ölçüsünde üretilir. Zeminde kullanılır.
-- [Toprak, pişmiş toprak karo](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/urun/toprak/): Toprak, mat yüzeyli bir pişmiş toprak karodur. 20×20 cm ölçüsünde üretilir. Zeminde kullanılır.
+- [All tiles](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/tiles/): a list you can filter by colour, material, finish and use.
+- [Cobalt Glaze, blue ceramic wall tile](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/tiles/cobalt-glaze/): Cobalt Glaze is a gloss ceramic wall tile. It comes in 7.5×15, 10×10 and 15×15 cm. Use it on walls.
+- [White Vein, marble-effect porcelain tile](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/tiles/white-vein/): White Vein is a matt marble-effect porcelain tile. It comes in 60×120 cm. Use it on walls and floors.
+- [Light Speckle, terrazzo-effect porcelain tile](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/tiles/light-speckle/): Light Speckle is a matt terrazzo-effect porcelain tile. It comes in 40×40 cm. Use it on floors.
+- [Compass, patterned ceramic tile](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/tiles/compass/): Compass is a matt patterned ceramic tile. It comes in 20×20 cm. Use it on walls and floors.
+- [Emerald Glaze, green ceramic wall tile](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/tiles/emerald-glaze/): Emerald Glaze is a gloss ceramic wall tile. It comes in 7.5×30 and 10×10 cm. Use it on walls.
+- [Night Vein, black marble-effect tile](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/tiles/night-vein/): Night Vein is a polished marble-effect porcelain tile. It comes in 60×60 cm. Use it on floors.
+- [Concrete Grey, concrete-effect porcelain tile](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/tiles/concrete-grey/): Concrete Grey is a matt concrete-effect porcelain tile. It comes in 80×80 cm. Use it on floors.
+- [Travertine Sand, travertine-effect porcelain tile](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/tiles/travertine-sand/): Travertine Sand is a matt travertine-effect porcelain tile. It comes in 60×120 cm. Use it on walls and floors.
+- [Chalk Glaze, off-white ceramic wall tile](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/tiles/chalk-glaze/): Chalk Glaze is a gloss ceramic wall tile. It comes in 10×10 and 15×15 cm. Use it on walls.
+- [Deep Blue, blue ceramic mosaic](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/tiles/deep-blue/): Deep Blue is a gloss ceramic mosaic. It is made of 2.5×2.5 cm pieces on 30×30 cm mesh sheets. Use it on walls.
+- [Anthracite, dark grey porcelain tile](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/tiles/anthracite/): Anthracite is a matt stone-effect porcelain tile. It comes in 60×120 cm. Use it on floors.
+- [Terra, terracotta floor tile](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/tiles/terra/): Terra is a matt terracotta tile. It comes in 20×20 cm. Use it on floors.
 
-## Malzemeler
+## Materials
 
-- [Duvar seramiği](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/malzeme/duvar-seramigi/): Duvar seramiği, günlük dilde fayans diye bilinen; gözenekli gövdeli, sırlı yüzeyli ve iç mekân duvarları için üretilen hafif karodur.
-- [Mermer görünümlü porselen](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/malzeme/mermer-gorunumlu-porselen/): Mermer görünümlü porselen, doğal mermerin damar desenini porselen karo yüzeyine taşıyan ve mermere göre çok daha az bakım isteyen karodur.
-- [Terrazzo görünümlü porselen](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/malzeme/terrazzo-gorunumlu-porselen/): Terrazzo görünümlü porselen, taş ve mermer kırıklarının bağlayıcıyla birleştirildiği geleneksel terrazzo (mozaik) zemini andıran porselen karodur.
-- [Beton ve taş görünümlü porselen](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/malzeme/beton-ve-tas-gorunumlu-porselen/): Beton ve taş görünümlü porselen; brüt beton, traverten ve koyu taş gibi doğal yüzeylerin dokusunu taşıyan, sade ve geniş alanlar için kullanılan porselen karodur.
-- [Desenli karo](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/malzeme/desenli-karo/): Desenli karo, yüzeyindeki motif yan yana gelen karolarla tamamlanan, çoğunlukla 20×20 cm ölçüsünde üretilen dekoratif karodur.
-- [Mozaik](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/malzeme/mozaik/): Mozaik, genellikle 1–5 cm kenarlı küçük parçaların file (ağ) arkalı tabakalar hâlinde birleştirildiği kaplama malzemesidir.
-- [Pişmiş toprak](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/malzeme/pismis-toprak/): Pişmiş toprak (terrakota) karo, kilin pişirilmesiyle elde edilen, sıcak kiremit tonlu ve gözenekli bir zemin karosudur.
+- [Ceramic wall tiles](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/materials/ceramic-wall-tiles/): Ceramic wall tiles are light, glazed tiles with a porous body, made for interior walls.
+- [Marble-effect porcelain](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/materials/marble-effect-porcelain/): Marble-effect porcelain carries the veining of natural marble on a porcelain tile and needs far less care than the stone itself.
+- [Terrazzo-effect porcelain](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/materials/terrazzo-effect-porcelain/): Terrazzo-effect porcelain recreates traditional terrazzo, a floor of stone and marble chips set in a binder, on a porcelain tile.
+- [Concrete and stone-effect porcelain](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/materials/concrete-and-stone-effect-porcelain/): Concrete and stone-effect porcelain carries the texture of raw concrete, travertine and dark stone, and suits plain, open spaces.
+- [Patterned tiles](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/materials/patterned-tiles/): Patterned tiles are decorative tiles, most often 20×20 cm, whose motif is completed by the tiles around them.
+- [Mosaic tiles](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/materials/mosaic-tiles/): Mosaic tiles are small pieces, usually 1–5 cm across, joined on mesh-backed sheets.
+- [Terracotta tiles](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/materials/terracotta-tiles/): Terracotta tiles are porous floor tiles made of fired clay, with a warm red-brown tone.
 
-## Kurumsal
+## Company
 
-- [Karo kombinasyonları](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/ilham/): Mutfak, banyo, giriş ve salon için dört örnek mekân.
-- [Hakkımızda](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/hakkimizda/)
-- [İletişim](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/iletisim/): Fiyat teklifi, numune ve uygulama soruları.
+- [Tile combinations](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/inspiration/): Four example rooms: kitchen, bathroom, hallway and living room.
+- [About](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/about/)
+- [Contact](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/contact/): Price quotes, samples and installation questions.
 
 ## Optional
 
-- [Sık sorulan sorular](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/sss/)
+- [Questions and answers](https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/faq/)

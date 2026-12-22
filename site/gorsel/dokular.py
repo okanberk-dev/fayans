@@ -307,11 +307,11 @@ def mozaik():
 
 
 DOKULAR = {
-    "damar-beyaz": damar_beyaz, "damar-gece": damar_gece, "micir": micir, "beton": beton, "antrasit": antrasit,
-    "traverten": traverten, "terrakota": terrakota, "pergel": pergel, "mozaik": mozaik,
-    "kobalt-sir": sir(131, (33, 62, 172), (17, 36, 118), (62, 98, 212)),
-    "zumrut-sir": sir(141, (16, 92, 68), (7, 54, 42), (44, 134, 100)),
-    "kirec-sir": sir(151, (240, 237, 230), (232, 229, 223), (247, 245, 240)),
+    "white-vein": damar_beyaz, "night-vein": damar_gece, "speckle": micir, "concrete": beton, "anthracite": antrasit,
+    "travertine": traverten, "terracotta": terrakota, "compass": pergel, "mosaic": mozaik,
+    "cobalt-glaze": sir(131, (33, 62, 172), (17, 36, 118), (62, 98, 212)),
+    "emerald-glaze": sir(141, (16, 92, 68), (7, 54, 42), (44, 134, 100)),
+    "chalk-glaze": sir(151, (240, 237, 230), (232, 229, 223), (247, 245, 240)),
 }
 
 

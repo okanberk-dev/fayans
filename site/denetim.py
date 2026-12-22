@@ -3,7 +3,7 @@
 """docs/ klasörünü yayından önce denetler: python3 site/denetim.py
 
 build.py her üretimin sonunda çalıştırır; hata varsa çıkış kodu 1 olur. Dış bağımlılığı yoktur, ağa çıkmaz.
-Baktıkları: başlık ve açıklamalar, başlık sırası, canonical ve robots, iç bağlantılar ve çapalar, görseller,
+Baktıkları: dil, başlık ve açıklamalar, başlık sırası, canonical ve robots, iç bağlantılar ve çapalar, görseller,
 paylaşım etiketleri, JSON-LD, site haritası, llms.txt, unutulmuş yer tutucular.
 """
 import json
@@ -24,6 +24,8 @@ GEREKLI = {  # Google'ın ilgili sonuç türü için beklediği alanlar ve bizim
 }
 DOGRULAMA_DOSYASI = re.compile(r"(google\w+|yandex_\w+)\.html|BingSiteAuth\.xml")  # arama motorlarının sahiplik dosyaları; sayfa değildir
 YER_TUTUCU = re.compile(r"\[[A-ZÇĞİÖŞÜ][^\]]{2,}\](?!\()|\{(?!search_term_string)[A-Za-zçğıöşü_:]+\}|\b(?:undefined|NaN|None|Lorem ipsum)\b")
+TURKCE = re.compile(r"\w*[çğıöşüÇĞİÖŞÜ]\w*")  # site İngilizcedir; Türkçe harf çevrilmemiş metin demektir
+OZEL_AD = set(TURKCE.findall((Path(__file__).resolve().parent / "veri" / "site.json").read_text(encoding="utf-8")))  # adres ve şirket adı Türkçe kalır
 
 
 SATIR_ICI = {"a", "span", "strong", "em", "b", "i", "small", "sup", "sub"}  # metni bölmeyen etiketler
@@ -152,8 +154,8 @@ def denetle(docs=DOCS):
         title, acik, robots = duz("".join(s.title)), duz((s.meta["description"] or [""])[0]), (s.meta["robots"] or [""])[0]
         kapali = "noindex" in robots
 
-        if s.lang != "tr":
-            h("<html lang=\"tr\"> yok")
+        if s.lang != "en":
+            h("<html lang=\"en\"> yok")
         if not s.meta["viewport"] or not s.meta["charset"]:
             h("viewport ya da charset yok")
         if not 10 <= len(title) <= 62:
@@ -202,9 +204,9 @@ def denetle(docs=DOCS):
                 h(f"kırık bağlantı: {b}")
                 continue
             hedef = "index.html" if yol == "" else yol + "index.html" if yol.endswith("/") else yol
-            if "=" in capa:  # odaya yüklenecek karolar: odada-dene/#duvar=…&zemin=…
+            if "=" in capa:  # odaya yüklenecek karolar: room-visualiser/#wall=…&floor=…
                 for yer, karo in parse_qsl(capa):
-                    if yer in ("duvar", "zemin") and not var_mi(f"urun/{karo}/"):
+                    if yer in ("wall", "floor") and not var_mi(f"tiles/{karo}/"):
                         h(f"odada olmayan karo: {b}")
             elif capa and hedef in sayfalar and capa not in sayfalar[hedef].idler:
                 h(f"olmayan çapa: {b}")
@@ -224,6 +226,8 @@ def denetle(docs=DOCS):
         metin = duz("".join(s.metin))
         for m in set(YER_TUTUCU.findall(metin + " " + title + " " + acik)):
             h(f"yer tutucu kalmış: {m}")
+        for m in set(TURKCE.findall(" ".join([metin, title, acik, *(g.get("alt") or "" for g in s.gorseller)]))) - OZEL_AD:
+            h(f"çevrilmemiş söz: {m}")
         if len(s.ham) > 160_000:
             w(f"HTML {len(s.ham) // 1024} KB")
 
@@ -240,7 +244,7 @@ def denetle(docs=DOCS):
             continue
         if YER_TUTUCU.search(s.ld[0]):
             h(f"JSON-LD'de yer tutucu: {YER_TUTUCU.search(s.ld[0])[0]}")
-        ana = next((d["contentUrl"] for d in graf["@graph"] if d.get("@id") == adres[ad] + "#gorsel"), None)
+        ana = next((d["contentUrl"] for d in graf["@graph"] if d.get("@id") == adres[ad] + "#image"), None)
         if ana and coz(None, ana)[0] not in s.ham[s.ham.index("</head>"):]:
             h(f"sayfanın ana görseli sayfada yok: {ana}")
         for d in dugumler(graf):
@@ -258,7 +262,7 @@ def denetle(docs=DOCS):
                         c = coz(None, v)
                         if c and not var_mi(c[0]):
                             h(f"JSON-LD {alan} bulunamadı: {v}")
-            if d.get("@id") == adres[ad] + "#urun" and ana not in d["image"]:
+            if d.get("@id") == adres[ad] + "#product" and ana not in d["image"]:
                 h(f"sayfanın ana görseli başka bir ürüne ait: {ana}")
             if d.get("@type") == "Question":
                 if duz(d["name"]) not in metin or duz(d["acceptedAnswer"]["text"]) not in metin:
@@ -294,9 +298,9 @@ def denetle(docs=DOCS):
             hata.append(f"{ad}: yer tutucu {YER_TUTUCU.search(t)[0]}")
     dizin = (docs / "llms.txt").read_text(encoding="utf-8")
     uyari += [f"llms.txt içinde yok: {u}" for u in sorted(acik_sayfa) if f"({u})" not in dizin and ters[u] != "index.html"]
-    for d in json.loads((docs / "arama.json").read_text(encoding="utf-8")):
+    for d in json.loads((docs / "search.json").read_text(encoding="utf-8")):
         if not var_mi(d["u"].split("#")[0]):
-            hata.append(f"arama.json: kırık bağlantı {d['u']}")
+            hata.append(f"search.json: kırık bağlantı {d['u']}")
     return hata, uyari, len(sayfalar)
 
 

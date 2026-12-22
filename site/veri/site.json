@@ -1,10 +1,10 @@
 {
-  "_not": "Köşeli parantezli değerler yer tutucudur. Gerçek bilgilerle değiştirip `python3 site/build.py` çalıştırın. Yer tutucu kalan alanlar ziyaretçiye gösterilmez ve yapılandırılmış veriye (JSON-LD) eklenmez; üretim betiği eksikleri listeler.",
-  "ad": "Sırlı Seramik",
-  "kisa_ad": "Sırlı",
+  "_not": "Köşeli parantezli değerler yer tutucudur. Gerçek bilgilerle değiştirip `python3 site/build.py` çalıştırın. Site İngilizcedir: ziyaretçiye görünecek metinleri (çalışma günleri, koşullar) İngilizce yazın. Yer tutucu kalan alanlar ziyaretçiye gösterilmez ve yapılandırılmış veriye (JSON-LD) eklenmez; üretim betiği eksikleri listeler.",
+  "ad": "Tayland Tiles",
+  "kisa_ad": "Tayland Tiles",
   "site_url": "https://88uzyj0srdt3hjxugejrtwav.199.247.6.54.sslip.io/",
-  "slogan": "Sırrı yüzeyinde.",
-  "aciklama": "Sırlı Seramik; duvar seramiği, porselen karo, mozaik ve desenli karoyu dokusu, rengi ve derziyle birlikte seçmenize yardım eden bir karo markasıdır.",
+  "slogan": "See it on the wall.",
+  "aciklama": "Tayland Tiles is a tile brand that helps you choose ceramic wall tiles, porcelain, mosaic and patterned tiles together with their texture, colour and grout.",
   "telefon": "[TELEFON]",
   "whatsapp": "[WHATSAPP NUMARASI]",
   "eposta": "[E-POSTA]",
@@ -17,22 +17,22 @@
   },
   "konum": { "enlem": null, "boylam": null },
   "calisma_saatleri": [
-    { "gunler": "Pazartesi–Cuma", "saat": "[SAAT]", "schema_gunler": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "acilis": "", "kapanis": "" },
-    { "gunler": "Cumartesi", "saat": "[SAAT]", "schema_gunler": ["Saturday"], "acilis": "", "kapanis": "" }
+    { "gunler": "Monday–Friday", "saat": "[SAAT]", "schema_gunler": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "acilis": "", "kapanis": "" },
+    { "gunler": "Saturday", "saat": "[SAAT]", "schema_gunler": ["Saturday"], "acilis": "", "kapanis": "" }
   ],
   "sosyal": { "instagram": "", "pinterest": "" },
   "dogrulama": { "google": "", "bing": "", "yandex": "" },
   "veri_sorumlusu": "[ŞİRKET UNVANI]",
   "mersis": "[MERSİS NO]",
   "kosullar": {
-    "_not": "Teslimat, iade ve KVKK sayfalarıyla sık sorulan sorularda kullanılır. Eksik olan sayfa arama motorlarına kapalı kalır (noindex). Metinleri yayımlamadan önce bir hukukçuya gösterin.",
-    "teslimat_bolgeleri": "[TESLİMAT BÖLGELERİ, örneğin: Marmara ve Ege]",
+    "_not": "Delivery, Returns ve Privacy sayfalarıyla sık sorulan sorularda kullanılır; İngilizce yazın. Eksik olan sayfa arama motorlarına kapalı kalır (noindex). Metinleri yayımlamadan önce bir hukukçuya gösterin.",
+    "teslimat_bolgeleri": "[TESLİMAT BÖLGELERİ, örneğin: the Marmara and Aegean regions]",
     "teslimat_suresi": "[TESLİMAT SÜRESİ, iş günü olarak, örneğin: 3–5]",
-    "teslimat_ucreti": "[TESLİMAT ÜCRETİ, tam cümle]",
+    "teslimat_ucreti": "[TESLİMAT ÜCRETİ, tam İngilizce cümle]",
     "iade_suresi": "[İADE SÜRESİ, gün olarak, yalnızca sayı]",
-    "iade_kosullari": "[İADE KOŞULLARI, tam cümle]",
-    "bildirim_suresi": "[HASAR BİLDİRİM SÜRESİ, birimiyle, örneğin: 3 gün]",
-    "hukuki_sebep": "[KVKK HUKUKİ SEBEP]",
-    "aktarim": "[KVKK AKTARIM BİLGİSİ]"
+    "iade_kosullari": "[İADE KOŞULLARI, tam İngilizce cümle]",
+    "bildirim_suresi": "[HASAR BİLDİRİM SÜRESİ, birimiyle, örneğin: 3 days]",
+    "hukuki_sebep": "[KVKK HUKUKİ SEBEP, İngilizce]",
+    "aktarim": "[KVKK AKTARIM BİLGİSİ, tam İngilizce cümle]"
   }
 }

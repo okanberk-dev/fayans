@@ -1,6 +1,6 @@
-# Sırlı Seramik web sitesi
+# Tayland Tiles web sitesi
 
-`site/` klasörü sitenin kaynağıdır. `docs/` üretilen, yayına hazır sitedir; elle değiştirmeyin, her üretimde yeniden yazılır.
+Sitenin dili İngilizcedir (`en`, İngiliz yazımı); kod açıklamaları ve bu dosya Türkçedir. `site/` klasörü sitenin kaynağıdır. `docs/` üretilen, yayına hazır sitedir; elle değiştirmeyin, her üretimde yeniden yazılır.
 
 ```bash
 python3 site/build.py
@@ -14,15 +14,15 @@ Yerelde bakmak için: `python3 -m http.server 8000 -d docs`, sonra tarayıcıda 
 
 ## Yayınlama
 
-Site Coolify'daki **Sırlı Seramik › sirli-site** uygulamasından yayınlanır: dal `main`, klasör `/docs`, `static` (nginx). `main`'e göndermek tek başına yayınlamaz; gönderdikten sonra uygulamada **Redeploy** düğmesine basın.
+Site Coolify'dan yayınlanır: dal `main`, klasör `/docs`, `static` (nginx). **`main`'e gönderilen her değişiklik kendiliğinden yayınlanır**; gönderdikten sonra bir şey yapmanız gerekmez. Coolify yalnızca `docs/` içindekini yayınlar, bu yüzden göndermeden önce siteyi üretin.
 
-Önbellek süreleri, Türkçe karakter kodlaması ve `/sss` → `/sss/` yönlendirmesi `site/nginx.conf` dosyasındadır. Coolify bu dosyayı kendisi okumaz; değiştirirseniz uygulamanın **Custom Nginx Configuration** alanına da yapıştırın.
+Önbellek süreleri, karakter kodlaması, `/faq` → `/faq/` ve eski Türkçe adreslerden yenilerine yönlendirmeler `site/nginx.conf` dosyasındadır. Coolify bu dosyayı kendisi okumaz; değiştirirseniz uygulamanın **Custom Nginx Configuration** alanına da yapıştırıp **Redeploy** düğmesine basın.
 
 Kendi alan adınıza geçerken:
 
 1. Alan adının DNS kaydını sunucuya yönlendirin, uygulamanın **Domains** alanına `https://` ile yazın.
 2. `site/veri/site.json` içindeki `site_url` değerini aynı adres yapıp siteyi yeniden üretin. Bütün canonical adresler, site haritası ve paylaşım etiketleri buradan gelir.
-3. `main`'e gönderip yeniden yayınlayın.
+3. `main`'e gönderin.
 
 ## Doldurulacak bilgiler
 
@@ -46,13 +46,13 @@ Köşeli parantezli değerler yer tutucudur. Boş kalan bilgi ziyaretçiye göst
 | `sayfalar.py`, `ortak.py`, `cizim.py` | Sayfa şablonları, iskelet, tablolar ve çizimler |
 | `sema.py`, `seo.py`, `denetim.py` | JSON-LD, site haritası ve llms.txt, denetim |
 | `gorseller.py`, `paylasim.py` | AVIF/WebP türevleri, paylaşım görsellerinin listesi |
-| `gorsel/` | Görsel üretimi: doku, Blender render'ı, oda, duvar ve paylaşım görselleri |
+| `gorsel/` | Görsel üretimi: doku, Blender render'ı, oda, duvar, logo ve paylaşım görselleri |
 | `static/` | CSS, JavaScript, yazı tipleri |
 
 Canlı çizimler (WebGL) yalnızca gerektiğinde yüklenir. WebGL ya da JavaScript yoksa aynı yerde sabit görsel durur.
 
-- `static/js/yuzey.js`: ana sayfadaki sırlı duvar, ürün sayfasındaki derz ve döşeme önizleyicisi. Telefonda ekran eğildikçe ışık yer değiştirir.
-- `static/js/oda.js`: "Karoyu odada deneyin" odası. Duvarın ve zeminin karosu, derzi, döşemesi ve gündüz–akşam ışığı değişir. Seçim adresin `#` bölümünde durur, bu yüzden bağlantı paylaşılabilir ve arama motorları tek bir sayfa görür. Hangi ürünün hangisiyle eşleştiği `icerik.py` içindeki `ODADA` listesindedir.
+- `static/js/surface.js`: ana sayfadaki sırlı duvar, ürün sayfasındaki derz ve döşeme önizleyicisi. Telefonda ekran eğildikçe ışık yer değiştirir.
+- `static/js/room.js`: "Try tiles in a room" odası. Duvarın ve zeminin karosu, derzi, döşemesi ve gündüz–akşam ışığı değişir. Seçim adresin `#` bölümünde durur, bu yüzden bağlantı paylaşılabilir ve arama motorları tek bir sayfa görür. Hangi ürünün hangisiyle eşleştiği `icerik.py` içindeki `ODADA` listesindedir.
 
 ## Görseller
 
@@ -73,11 +73,16 @@ Canlı çizimler (WebGL) yalnızca gerektiğinde yüklenir. WebGL ya da JavaScri
 
 Render'ları yeniden almak için gereken kurulum `gorsel/render.py` dosyasının başında yazar.
 
+## Logo
+
+İşaret beş karodan kurulmuş bir "T"dir, sağ üst karosu kobalttır. Çizimi tek yerde, `ortak.py` içindeki `LOGO_KARO` listesindedir; üst menü, `favicon.svg` ve paylaşım görselleri oradan çizilir. Değiştirirseniz siteyi üretip `node site/gorsel/logo.js` ile `logo-512.png` ve `apple-touch-icon.png` dosyalarını yenileyin.
+
 ## Arama ve yanıt motorları
 
 - Her sayfada özgün başlık ve açıklama, canonical, paylaşım görseli ve tek bir JSON-LD grafiği var. Grafikte yalnızca sayfada görünen bilgi bulunur.
-- "Karoyu odada deneyin" ve hesaplama sayfaları `WebApplication` olarak tanımlıdır; araç çalışmasa da sayfanın metni ve görselleri okunur.
-- Rehberler "Kısa cevap" ile başlar; tablolar, sorular ve hesap örnekleri düz HTML'dir. Böylece JavaScript çalıştırmayan tarayıcılar da hepsini okur.
+- "Try tiles in a room" ve hesaplama sayfaları `WebApplication` olarak tanımlıdır; araç çalışmasa da sayfanın metni ve görselleri okunur.
+- Rehberler "Short answer" ile başlar; tablolar, sorular ve hesap örnekleri düz HTML'dir. Böylece JavaScript çalıştırmayan tarayıcılar da hepsini okur.
+- Denetim, sayfalarda Türkçe harf kalırsa hata verir; `site.json` içindeki adres ve şirket adı bunun dışındadır.
 - `sitemap.xml` görselleri de içerir. `lastmod` yalnızca sayfanın metni gerçekten değiştiğinde güncellenir (`veri/tarihler.json`).
 - `llms.txt` sitenin özetini, `llms-full.txt` rehberlerin ve ürün verisinin tamamını taşır.
 - `robots.txt` arama ve yapay zekâ tarayıcılarına açıktır. Birini kapatmak için `seo.py` içindeki listeden çıkarıp altına `Disallow: /` ekleyin.

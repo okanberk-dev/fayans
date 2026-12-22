@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Makineler için dosyalar: sitemap.xml, robots.txt, llms.txt, llms-full.txt, arama.json, site.webmanifest."""
+"""Makineler için dosyalar: sitemap.xml, robots.txt, llms.txt, llms-full.txt, search.json, site.webmanifest."""
 import json
 import re
 from html.parser import HTMLParser
 
 import icerik as I
 from cizim import yerlestir
-from ortak import (AYAR, CIKTI, FIYAT_VAR, SAYFALAR, URUN,adres_metni, bos, e, ebat_metni, kisa_bilgi, kutu_m2, m2_tr, mutlak, sirali_urunler, sorular_dolu, temel, tur_ad)
+from ortak import (AYAR, CIKTI, FIYAT_VAR, SAYFALAR, URUN, adres_metni, bos, e, ebat_metni, kisa_bilgi, kutu_m2, m2_yaz, mutlak, sirali_urunler, sorular_dolu, temel, tur_ad)
 
 # Arama ve yanıt motorlarının tarayıcıları. Hepsi zaten "*" grubuyla açıktır; ayrı yazılması
 # birini kapatmak istediğinizde satırını silip altına "Disallow: /" eklemeniz için.
@@ -109,7 +109,7 @@ def site_haritasi(dizinli):
 def robots():
     ajan = "\n".join(f"User-agent: {b}" for b in YAPAY_ZEKA)
     (CIKTI / "robots.txt").write_text(f"""# {AYAR['ad']}
-# Arama motorlarına ve yapay zekâ yanıt motorlarına açıktır.
+# Open to search engines and AI answer engines.
 User-agent: *
 Allow: {temel()}
 
@@ -123,48 +123,48 @@ Sitemap: {mutlak('sitemap.xml')}
 def llms(dizinli):
     acik = {s["yol"] for s in dizinli}
     s = [f"# {AYAR['ad']}", "", f"> {AYAR['aciklama']}", "",
-         "- Dil Türkçedir. Bütün sayfalar JavaScript olmadan okunur.",
-         "- Online satış yoktur. " + ("Ürün sayfasındaki fiyat 1 m² içindir, kesin tutar teklifte yazar" if FIYAT_VAR else "Fiyat teklifle verilir") + "; teklif ve numune iletişim formundan istenir.",
-         "- Her ürün sayfasında ebat, yüzey, kullanım yeri, kutu içeriği ve alana göre kutu sayısı tablosu bulunur.",
-         "- Ürün ve mekân görselleri üç boyutlu görselleştirmedir.",
-         f"- Rehberlerin tam metni ve ürün verisi tek dosyada: [llms-full.txt]({mutlak('llms-full.txt')})", "", "## Rehberler ve araçlar", ""]
+         "- The site is in English. Every page can be read without JavaScript.",
+         "- There is no online checkout. " + ("Prices on product pages are per m²; the quote states the final amount." if FIYAT_VAR else "Prices are given in a quote.") + " Ask for quotes and samples through the contact form.",
+         "- Every product page lists size, finish, use and box contents, with a table of boxes by area.",
+         "- Product and room pictures are 3D visualisations.",
+         f"- Full text of the guides and all product data in one file: [llms-full.txt]({mutlak('llms-full.txt')})", "", "## Guides and tools", ""]
     for r in I.REHBERLER:
-        s.append(f"- [{r['baslik']}]({mutlak('rehber/' + r['slug'] + '/')}): {r['ozet']}")
-    s.append(f"- [{I.SOZLUK['baslik']}]({mutlak('rehber/' + I.SOZLUK['slug'] + '/')}): {len(I.SOZLUK['terimler'])} terim. {I.SOZLUK['aciklama']}")
-    s.append(f"- [{I.ODADA_DENE['h1']}]({mutlak('odada-dene/')}): {I.ODADA_DENE['aciklama']}")
-    s.append(f"- [{I.HESAP['baslik']}]({mutlak('fayans-hesaplama/')}): {I.HESAP['ozet']}")
-    s.append(f"- [{I.DERZ_HESAP['baslik']}]({mutlak('derz-hesaplama/')}): {I.DERZ_HESAP['ozet']}")
-    s.append(f"- [Bütün rehberler]({mutlak('rehber/')})")
-    s += ["", "## Ürünler", "", f"- [Bütün ürünler]({mutlak('koleksiyonlar/')}): renge, malzemeye, yüzeye ve kullanım yerine göre süzülen liste."] + [f"- [{u['ad']}, {tur_ad(u)}]({mutlak('urun/' + u['slug'] + '/')}): {kisa_bilgi(u)}" for u in sirali_urunler()]
-    s += ["", "## Malzemeler", ""] + [f"- [{k['ad']}]({mutlak('malzeme/' + k['slug'] + '/')}): {k['tanim']}" for k in I.KATEGORILER]
-    s += ["", "## Kurumsal", "", f"- [Karo kombinasyonları]({mutlak('ilham/')}): Mutfak, banyo, giriş ve salon için dört örnek mekân.", f"- [Hakkımızda]({mutlak('hakkimizda/')})",
-          f"- [İletişim]({mutlak('iletisim/')}): Fiyat teklifi, numune ve uygulama soruları."]
-    s += ["", "## Optional", "", f"- [Sık sorulan sorular]({mutlak('sss/')})"]
-    s += [f"- [{ad}]({mutlak(y)})" for ad, y in (("Teslimat", "teslimat/"), ("İade ve değişim", "iade-ve-degisim/"), ("KVKK aydınlatma metni", "kvkk/")) if y in acik]
+        s.append(f"- [{r['baslik']}]({mutlak('guides/' + r['slug'] + '/')}): {r['ozet']}")
+    s.append(f"- [{I.SOZLUK['baslik']}]({mutlak('guides/' + I.SOZLUK['slug'] + '/')}): {len(I.SOZLUK['terimler'])} terms. {I.SOZLUK['aciklama']}")
+    s.append(f"- [{I.ODADA_DENE['h1']}]({mutlak('room-visualiser/')}): {I.ODADA_DENE['aciklama']}")
+    s.append(f"- [{I.HESAP['baslik']}]({mutlak('tile-calculator/')}): {I.HESAP['ozet']}")
+    s.append(f"- [{I.DERZ_HESAP['baslik']}]({mutlak('grout-calculator/')}): {I.DERZ_HESAP['ozet']}")
+    s.append(f"- [All guides]({mutlak('guides/')})")
+    s += ["", "## Tiles", "", f"- [All tiles]({mutlak('tiles/')}): a list you can filter by colour, material, finish and use."] + [f"- [{u['ad']}, {tur_ad(u)}]({mutlak('tiles/' + u['slug'] + '/')}): {kisa_bilgi(u)}" for u in sirali_urunler()]
+    s += ["", "## Materials", ""] + [f"- [{k['ad']}]({mutlak('materials/' + k['slug'] + '/')}): {k['tanim']}" for k in I.KATEGORILER]
+    s += ["", "## Company", "", f"- [Tile combinations]({mutlak('inspiration/')}): Four example rooms: kitchen, bathroom, hallway and living room.", f"- [About]({mutlak('about/')})",
+          f"- [Contact]({mutlak('contact/')}): Price quotes, samples and installation questions."]
+    s += ["", "## Optional", "", f"- [Questions and answers]({mutlak('faq/')})"]
+    s += [f"- [{ad}]({mutlak(y)})" for ad, y in (("Delivery", "delivery/"), ("Returns and exchanges", "returns/"), ("Privacy notice", "privacy/")) if y in acik]
     (CIKTI / "llms.txt").write_text("\n".join(s) + "\n", encoding="utf-8")
 
     kok = AYAR["site_url"]
-    t = [f"# {AYAR['ad']}: rehberler, sözlük ve ürün verisi", "", f"> {AYAR['aciklama']}", "", f"Kaynak: {AYAR['site_url']}"]
+    t = [f"# {AYAR['ad']}: guides, glossary and product data", "", f"> {AYAR['aciklama']}", "", f"Source: {AYAR['site_url']}"]
     if not bos(AYAR["telefon"]) or not bos(AYAR["eposta"]) or adres_metni():
-        t.append("İletişim: " + ", ".join(x for x in (AYAR["telefon"], AYAR["eposta"], adres_metni()) if x and not bos(x)))
+        t.append("Contact: " + ", ".join(x for x in (AYAR["telefon"], AYAR["eposta"], adres_metni()) if x and not bos(x)))
     for r in I.REHBERLER:
-        t += ["", f"## {r['baslik']}", "", mutlak(f"rehber/{r['slug']}/"), "", f"Kısa cevap: {r['ozet']}", "", md(yerlestir(r["govde"], kok)), "", soru_md(r["sss"])]
+        t += ["", f"## {r['baslik']}", "", mutlak(f"guides/{r['slug']}/"), "", f"Short answer: {r['ozet']}", "", md(yerlestir(r["govde"], kok)), "", soru_md(r["sss"])]
         if r.get("kaynak"):
-            t += ["", "Kaynaklar: " + ", ".join(f"[{a}]({u})" for a, u in r["kaynak"])]
-    for h, y in ((I.HESAP, "fayans-hesaplama/"), (I.DERZ_HESAP, "derz-hesaplama/")):
-        t += ["", f"## {h['baslik']}", "", mutlak(y), "", f"Kısa cevap: {h['ozet']}", "", md(yerlestir(h["govde"], kok)), "", soru_md(h["sss"])]
+            t += ["", "Sources: " + ", ".join(f"[{a}]({u})" for a, u in r["kaynak"])]
+    for h, y in ((I.HESAP, "tile-calculator/"), (I.DERZ_HESAP, "grout-calculator/")):
+        t += ["", f"## {h['baslik']}", "", mutlak(y), "", f"Short answer: {h['ozet']}", "", md(yerlestir(h["govde"], kok)), "", soru_md(h["sss"])]
     o = I.ODADA_DENE
-    t += ["", f"## {o['h1']}", "", mutlak("odada-dene/"), "", o["aciklama"], ""] + [f"- **{a}:** {b}" for a, b in o["bakis"]] + ["", soru_md(o["sss"])]
-    t += ["", f"## {I.SOZLUK['baslik']}", "", mutlak(f"rehber/{I.SOZLUK['slug']}/"), ""] + [f"- **{ad}:** {tanim}" for _, ad, tanim, _ in I.SOZLUK["terimler"]]
-    t += ["", "## Malzemeler"]
+    t += ["", f"## {o['h1']}", "", mutlak("room-visualiser/"), "", o["aciklama"], ""] + [f"- **{a}:** {b}" for a, b in o["bakis"]] + ["", soru_md(o["sss"])]
+    t += ["", f"## {I.SOZLUK['baslik']}", "", mutlak(f"guides/{I.SOZLUK['slug']}/"), ""] + [f"- **{ad}:** {tanim}" for _, ad, tanim, _ in I.SOZLUK["terimler"]]
+    t += ["", "## Materials"]
     for k in I.KATEGORILER:
-        t += ["", f"### {k['ad']}", "", mutlak(f"malzeme/{k['slug']}/"), "", f"{k['tanim']} {k['giris']}", ""] + [f"- {a}: {b}" for a, b in k["kunye"]] + [f"- Nerede kullanılır: {', '.join(k['nerede'])}", "", soru_md(k["sss"])]
-    t += ["", "## Ürünler", "", "| Ürün | Tür | Yüzey | Kullanım | Ebat (cm) | Kutu |", "| --- | --- | --- | --- | --- | --- |"]
+        t += ["", f"### {k['ad']}", "", mutlak(f"materials/{k['slug']}/"), "", f"{k['tanim']} {k['giris']}", ""] + [f"- {a}: {b}" for a, b in k["kunye"]] + [f"- Where to use it: {', '.join(k['nerede'])}", "", soru_md(k["sss"])]
+    t += ["", "## Tiles", "", "| Tile | Type | Finish | Use | Size (cm) | Box |", "| --- | --- | --- | --- | --- | --- |"]
     for u in sirali_urunler():
-        kutu = "; ".join(f"{x['ebat']}: {x['kutu_adet']} adet, {m2_tr(kutu_m2(x['ebat'], x['kutu_adet']))} m²" for x in u["ebatlar"])
-        t.append(f"| [{u['ad']}]({mutlak('urun/' + u['slug'] + '/')}) | {tur_ad(u)} | {u['yuzey']} | {', '.join(u['alan'])} | {ebat_metni(u)} | {kutu} |")
-    t += ["", "### Birlikte kullanılan karolar", ""] + [f"- {URUN[a]['ad']} ile {URUN[b]['ad']}: {n}" for a, ek in I.URUN_EK.items() if a in URUN for b, n in ek["esler"] if b in URUN]
-    t += ["", "## Sık sorulan sorular", ""] + [soru_md(sorular_dolu(q)) + "\n" for _, q in I.GENEL_SSS]
+        kutu = "; ".join(f"{x['ebat']}: {x['kutu_adet']} {'sheets' if u.get('parca') else 'tiles'}, {m2_yaz(kutu_m2(x['ebat'], x['kutu_adet']))} m²" for x in u["ebatlar"])
+        t.append(f"| [{u['ad']}]({mutlak('tiles/' + u['slug'] + '/')}) | {tur_ad(u)} | {u['yuzey']} | {', '.join(u['alan'])} | {ebat_metni(u)} | {kutu} |")
+    t += ["", "### Tiles that go together", ""] + [f"- {URUN[a]['ad']} with {URUN[b]['ad']}: {n}" for a, ek in I.URUN_EK.items() if a in URUN for b, n in ek["esler"] if b in URUN]
+    t += ["", "## Questions and answers", ""] + [soru_md(sorular_dolu(q)) + "\n" for _, q in I.GENEL_SSS]
     (CIKTI / "llms-full.txt").write_text(re.sub(r"\n{3,}", "\n\n", "\n".join(t)) + "\n", encoding="utf-8")
 
 
@@ -174,9 +174,9 @@ def yaz():
     robots()
     llms(dizinli)
     dizin = [{"t": s["ara"]["t"], "b": s["baslik"], "a": s["aciklama"], "k": re.sub(r"\s+", " ", re.sub(r"<[^>]+>|\{[^}]*\}", " ", s["ara"].get("k", ""))).strip(), "u": s["yol"]} for s in SAYFALAR if s.get("ara")]
-    (CIKTI / "arama.json").write_text(json.dumps(dizin, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (CIKTI / "search.json").write_text(json.dumps(dizin, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (CIKTI / "site.webmanifest").write_text(json.dumps({
-        "name": AYAR["ad"], "short_name": AYAR["kisa_ad"], "description": AYAR["aciklama"], "lang": "tr", "dir": "ltr", "id": "./", "start_url": "./", "scope": "./", "display": "browser",
+        "name": AYAR["ad"], "short_name": AYAR["kisa_ad"], "description": AYAR["aciklama"], "lang": "en", "dir": "ltr", "id": "./", "start_url": "./", "scope": "./", "display": "browser",
         "background_color": "#F4F4F1", "theme_color": "#F4F4F1",
         "icons": [{"src": "assets/logo-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (CIKTI / ".nojekyll").write_text("", encoding="utf-8")

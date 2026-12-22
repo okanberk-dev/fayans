@@ -14,11 +14,11 @@ def org_kisa():
 
 def org_tam():
     org = org_kisa()
-    org.update({"alternateName": AYAR["kisa_ad"], "image": {"@id": mutlak("#logo")}, "description": AYAR["aciklama"], "slogan": AYAR["slogan"],
-                "knowsAbout": ["Fayans", "Duvar seramiği", "Porselen karo", "Seramik mozaik", "Desenli karo", "Terrazzo", "Derz", "Karo döşeme"]})
+    org.update({"image": {"@id": mutlak("#logo")}, "description": AYAR["aciklama"], "slogan": AYAR["slogan"],
+                "knowsAbout": ["Ceramic wall tiles", "Porcelain tiles", "Ceramic mosaic", "Patterned tiles", "Terracotta tiles", "Terrazzo", "Grout", "Tile laying"]})
     if not bos(AYAR["veri_sorumlusu"]):
         org["legalName"] = AYAR["veri_sorumlusu"]
-    iletisim = {"@type": "ContactPoint", "contactType": "sales", "availableLanguage": "tr", "areaServed": "TR"}
+    iletisim = {"@type": "ContactPoint", "contactType": "sales", "availableLanguage": ["en", "tr"], "areaServed": "TR"}
     if not bos(AYAR["eposta"]):
         org["email"] = iletisim["email"] = AYAR["eposta"]
     if not bos(AYAR["telefon"]):
@@ -49,8 +49,8 @@ def magaza():
     """Adres girildiğinde yerel işletme kaydı."""
     if not adres():
         return []
-    m = {"@type": "HomeGoodsStore", "@id": mutlak("#magaza"), "name": AYAR["ad"], "url": mutlak("iletisim/"), "address": adres(),
-         "image": mutlak(gorsel_url("mekan", "mutfak", 1600)), "parentOrganization": {"@id": mutlak("#org")}}
+    m = {"@type": "HomeGoodsStore", "@id": mutlak("#store"), "name": AYAR["ad"], "url": mutlak("contact/"), "address": adres(),
+         "image": mutlak(gorsel_url("mekan", "kitchen", 1600)), "parentOrganization": {"@id": mutlak("#org")}}
     if not bos(AYAR["telefon"]):
         m["telephone"] = AYAR["telefon"]
     if AYAR["konum"].get("enlem") is not None:
@@ -63,7 +63,7 @@ def magaza():
 
 
 def sss(url, sorular):
-    return {"@type": "FAQPage", "@id": url + "#sss", "url": url, "inLanguage": "tr-TR", "isPartOf": {"@id": url + "#sayfa"}, "mainEntity": soru_listesi(sorular)}
+    return {"@type": "FAQPage", "@id": url + "#faq", "url": url, "inLanguage": "en", "isPartOf": {"@id": url + "#page"}, "mainEntity": soru_listesi(sorular)}
 
 
 def soru_listesi(sorular):
@@ -72,21 +72,20 @@ def soru_listesi(sorular):
 
 def graf(*, yol, url, title, aciklama, konum, tur, tarih, gorseller, ek, kelime):
     """Sayfanın bütün düğümleri: kuruluş, site, sayfa, konum ve sayfaya özel düğümler."""
-    site = {"@type": "WebSite", "@id": mutlak("#site"), "url": AYAR["site_url"], "name": AYAR["ad"], "inLanguage": "tr-TR", "publisher": {"@id": mutlak("#org")}}
+    site = {"@type": "WebSite", "@id": mutlak("#site"), "url": AYAR["site_url"], "name": AYAR["ad"], "inLanguage": "en", "publisher": {"@id": mutlak("#org")}}
     if yol == "":
-        site["alternateName"] = AYAR["kisa_ad"]
         site["description"] = AYAR["aciklama"]
-        site["potentialAction"] = {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": mutlak("ara/") + "?q={search_term_string}"},
+        site["potentialAction"] = {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": mutlak("search/") + "?q={search_term_string}"},
                                    "query-input": "required name=search_term_string"}
-    s = {"@type": tur, "@id": url + "#sayfa", "url": url, "name": title, "description": aciklama, "inLanguage": "tr-TR",
+    s = {"@type": tur, "@id": url + "#page", "url": url, "name": title, "description": aciklama, "inLanguage": "en",
          "isPartOf": {"@id": mutlak("#site")}, "publisher": {"@id": mutlak("#org")}, "datePublished": tarih["ilk"], "dateModified": tarih["son"]}
-    dugumler = [org_tam() if yol in ("", "hakkimizda/", "iletisim/") else org_kisa(), site, s]
+    dugumler = [org_tam() if yol in ("", "about/", "contact/") else org_kisa(), site, s]
     if gorseller:
-        s["primaryImageOfPage"] = {"@id": url + "#gorsel"}
-        dugumler.append({"@type": "ImageObject", "@id": url + "#gorsel", "url": mutlak(gorseller[0][0]), "contentUrl": mutlak(gorseller[0][0]), "caption": gorseller[0][1]})
+        s["primaryImageOfPage"] = {"@id": url + "#image"}
+        dugumler.append({"@type": "ImageObject", "@id": url + "#image", "url": mutlak(gorseller[0][0]), "contentUrl": mutlak(gorseller[0][0]), "caption": gorseller[0][1]})
     if konum:
-        s["breadcrumb"] = {"@id": url + "#konum"}
-        dugumler.append({"@type": "BreadcrumbList", "@id": url + "#konum", "itemListElement": [
+        s["breadcrumb"] = {"@id": url + "#breadcrumb"}
+        dugumler.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": ad, "item": mutlak(y)} for i, (ad, y) in enumerate(konum)]})
     if ek:
         ek(url, s, dugumler, tarih, kelime)
@@ -124,7 +123,7 @@ def ek_soru_sayfasi(sorular):
 def urun_bag(slug):
     """Başka sayfadaki bir ürüne bağ. Tür yazılmaz: fiyatsız ikinci bir Product, Search Console'da eksik ürün sayılır."""
     u = URUN[slug]
-    return {"@id": mutlak(f"urun/{slug}/#urun"), "name": f"{u['ad']} {tur_ad(u)}", "url": mutlak(f"urun/{slug}/")}
+    return {"@id": mutlak(f"tiles/{slug}/#product"), "name": f"{u['ad']} {tur_ad(u)}", "url": mutlak(f"tiles/{slug}/")}
 
 
 def ek_urun(u):
@@ -132,11 +131,11 @@ def ek_urun(u):
         ebatlar = [(x["ebat"], kutu_m2(x["ebat"], x["kutu_adet"]), x["kutu_adet"]) for x in u["ebatlar"]]
         gorseller = [mutlak(gorsel_url("kart", u["slug"])), mutlak(gorsel_url("yuzey", u["slug"], 1600))]
         gorseller += [mutlak(gorsel_url("mekan", m["slug"], 1600)) for m in I.MEKANLAR if u["slug"] in m["urunler"]]
-        p = {"@type": "Product", "@id": url + "#urun", "name": f"{u['ad']} {tur_ad(u)}", "alternateName": u["ad"], "description": u["aciklama"], "url": url,
+        p = {"@type": "Product", "@id": url + "#product", "name": f"{u['ad']} {tur_ad(u)}", "alternateName": u["ad"], "description": u["aciklama"], "url": url,
              "image": list(dict.fromkeys(gorseller)), "sku": u["slug"], "brand": {"@type": "Brand", "name": AYAR["ad"]}, "category": KATEGORI[u["kategori"]]["ad"],
-             "material": u["malzeme"], "color": u["renk"], "size": ", ".join(f"{x[0]} cm" for x in ebatlar), "mainEntityOfPage": {"@id": url + "#sayfa"},
-             "additionalProperty": [{"@type": "PropertyValue", "name": "Yüzey", "value": u["yuzey"]}, {"@type": "PropertyValue", "name": "Kullanım alanı", "value": ", ".join(u["alan"])}]
-             + [{"@type": "PropertyValue", "name": f"Bir kutu, {eb} cm", "value": m2, "unitCode": "MTK", "unitText": "m²"} for eb, m2, _ in ebatlar]}
+             "material": u["malzeme"], "color": u["renk"], "size": ", ".join(f"{x[0]} cm" for x in ebatlar), "mainEntityOfPage": {"@id": url + "#page"},
+             "additionalProperty": [{"@type": "PropertyValue", "name": "Finish", "value": u["yuzey"]}, {"@type": "PropertyValue", "name": "Use", "value": ", ".join(u["alan"])}]
+             + [{"@type": "PropertyValue", "name": f"One box, {eb} cm", "value": m2, "unitCode": "MTK", "unitText": "m²"} for eb, m2, _ in ebatlar]}
         if len(ebatlar) == 1:
             w, h = ebat_sayi(ebatlar[0][0])
             p["width"] = {"@type": "QuantitativeValue", "value": w, "unitCode": "CMT"}
@@ -144,7 +143,7 @@ def ek_urun(u):
         if u.get("kalinlik"):
             p["depth"] = {"@type": "QuantitativeValue", "value": u["kalinlik"], "unitCode": "MMT"}
         if u.get("kaymazlik"):
-            p["additionalProperty"].append({"@type": "PropertyValue", "name": "Kaymazlık", "value": u["kaymazlik"]})
+            p["additionalProperty"].append({"@type": "PropertyValue", "name": "Slip rating", "value": u["kaymazlik"]})
         if isinstance(u.get("fiyat"), (int, float)):
             p["offers"] = {"@type": "Offer", "url": url, "priceCurrency": "TRY", "price": u["fiyat"], "itemCondition": "https://schema.org/NewCondition",
                            "priceSpecification": {"@type": "UnitPriceSpecification", "price": u["fiyat"], "priceCurrency": "TRY", "unitCode": "MTK",
@@ -153,62 +152,62 @@ def ek_urun(u):
         esler = I.URUN_EK.get(u["slug"], {}).get("esler", [])
         if esler:
             p["isRelatedTo"] = [urun_bag(x) for x, _ in esler if x in URUN]
-        s["mainEntity"] = {"@id": url + "#urun"}
+        s["mainEntity"] = {"@id": url + "#product"}
         d.append(p)
     return f
 
 
 def ek_urun_listesi(urunler, ad):
     def f(url, s, d, t, k):
-        s["mainEntity"] = {"@id": url + "#liste"}
-        d.append({"@type": "ItemList", "@id": url + "#liste", "name": ad, "numberOfItems": len(urunler), "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "url": mutlak(f"urun/{u['slug']}/"), "name": f"{u['ad']} {tur_ad(u)}", "image": mutlak(gorsel_url("kart", u["slug"]))} for i, u in enumerate(urunler)]})
+        s["mainEntity"] = {"@id": url + "#list"}
+        d.append({"@type": "ItemList", "@id": url + "#list", "name": ad, "numberOfItems": len(urunler), "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": mutlak(f"tiles/{u['slug']}/"), "name": f"{u['ad']} {tur_ad(u)}", "image": mutlak(gorsel_url("kart", u["slug"]))} for i, u in enumerate(urunler)]})
     return f
 
 
 def ek_sayfa_listesi(ogeler, ad):
     def f(url, s, d, t, k):
-        s["mainEntity"] = {"@id": url + "#liste"}
-        d.append({"@type": "ItemList", "@id": url + "#liste", "name": ad, "numberOfItems": len(ogeler), "itemListElement": [
+        s["mainEntity"] = {"@id": url + "#list"}
+        d.append({"@type": "ItemList", "@id": url + "#list", "name": ad, "numberOfItems": len(ogeler), "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "url": mutlak(y), "name": a} for i, (a, y) in enumerate(ogeler)]})
     return f
 
 
 def ek_makale(r):
     def f(url, s, d, t, k):
-        m = {"@type": "Article", "@id": url + "#makale", "headline": r["baslik"], "description": r["aciklama"], "inLanguage": "tr-TR", "wordCount": k,
-             "articleSection": "Rehber", "datePublished": t["ilk"], "dateModified": t["son"], "author": {"@id": mutlak("#org")}, "publisher": {"@id": mutlak("#org")},
-             "mainEntityOfPage": {"@id": url + "#sayfa"}, "image": [mutlak(gorsel_url(r["gorsel"][0], r["gorsel"][1], 1600)), mutlak(f"assets/og/rehber-{r['slug']}.jpg")]}
+        m = {"@type": "Article", "@id": url + "#article", "headline": r["baslik"], "description": r["aciklama"], "inLanguage": "en", "wordCount": k,
+             "articleSection": "Guides", "datePublished": t["ilk"], "dateModified": t["son"], "author": {"@id": mutlak("#org")}, "publisher": {"@id": mutlak("#org")},
+             "mainEntityOfPage": {"@id": url + "#page"}, "image": [mutlak(gorsel_url(r["gorsel"][0], r["gorsel"][1], 1600)), mutlak(f"assets/og/guide-{r['slug']}.jpg")]}
         if r.get("ozet"):
             m["abstract"] = r["ozet"]
         if r.get("kaynak"):
             m["citation"] = [{"@type": "CreativeWork", "name": a, "url": u} for a, u in r["kaynak"]]
-        s["mainEntity"] = {"@id": url + "#makale"}
+        s["mainEntity"] = {"@id": url + "#article"}
         d.append(m)
     return f
 
 
 def ek_sozluk(sz):
     def f(url, s, d, t, k):
-        s["mainEntity"] = {"@id": url + "#sozluk"}
-        d.append({"@type": "DefinedTermSet", "@id": url + "#sozluk", "name": sz["baslik"], "description": sz["aciklama"], "inLanguage": "tr-TR", "url": url,
-                  "hasDefinedTerm": [{"@type": "DefinedTerm", "@id": f"{url}#{i}", "name": ad, "description": tanim, "url": f"{url}#{i}", "inDefinedTermSet": {"@id": url + "#sozluk"}}
+        s["mainEntity"] = {"@id": url + "#glossary"}
+        d.append({"@type": "DefinedTermSet", "@id": url + "#glossary", "name": sz["baslik"], "description": sz["aciklama"], "inLanguage": "en", "url": url,
+                  "hasDefinedTerm": [{"@type": "DefinedTerm", "@id": f"{url}#{i}", "name": ad, "description": tanim, "url": f"{url}#{i}", "inDefinedTermSet": {"@id": url + "#glossary"}}
                                      for i, ad, tanim, _ in sz["terimler"]]})
     return f
 
 
 def ek_arac(ad, aciklama, ozellikler):
     def f(url, s, d, t, k):
-        s["mainEntity"] = {"@id": url + "#arac"}
-        d.append({"@type": "WebApplication", "@id": url + "#arac", "name": ad, "url": url, "description": aciklama, "applicationCategory": "UtilitiesApplication",
-                  "operatingSystem": "Web", "browserRequirements": "JavaScript", "inLanguage": "tr-TR", "isAccessibleForFree": True, "featureList": ozellikler,
+        s["mainEntity"] = {"@id": url + "#tool"}
+        d.append({"@type": "WebApplication", "@id": url + "#tool", "name": ad, "url": url, "description": aciklama, "applicationCategory": "UtilitiesApplication",
+                  "operatingSystem": "Web", "browserRequirements": "JavaScript", "inLanguage": "en", "isAccessibleForFree": True, "featureList": ozellikler,
                   "offers": {"@type": "Offer", "price": 0, "priceCurrency": "TRY"}, "publisher": {"@id": mutlak("#org")}})
     return f
 
 
 def ek_mekanlar(url, s, d, t, k):
-    s["mainEntity"] = {"@id": url + "#liste"}
-    d.append({"@type": "ItemList", "@id": url + "#liste", "name": "Karo kombinasyonları", "numberOfItems": len(I.MEKANLAR), "itemListElement": [
+    s["mainEntity"] = {"@id": url + "#list"}
+    d.append({"@type": "ItemList", "@id": url + "#list", "name": "Tile combinations", "numberOfItems": len(I.MEKANLAR), "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "item": {"@type": "ImageObject", "@id": f"{url}#{m['slug']}", "name": m["baslik"], "caption": m["alt"], "description": m["metin"],
                                                           "contentUrl": mutlak(gorsel_url("mekan", m["slug"], 1600)), "url": f"{url}#{m['slug']}",
                                                           "about": [urun_bag(x) for x in m["urunler"]]}}

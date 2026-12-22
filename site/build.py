@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Sırlı Seramik statik site üreticisi.
+"""Tayland Tiles statik site üreticisi.
 
 Kullanım:
     python3 site/build.py                            # docs/ klasörüne üretir, sonra denetler (denetim.py)
@@ -29,7 +29,7 @@ import seo  # noqa: E402
 from ortak import AYAR, CIKTI, EKSIK, KOK_DIZIN, SAYFALAR, SITE, bos  # noqa: E402
 
 LOGO_SVG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#F4F4F1"/>'
-            '<path fill="#121417" d="M12 12h19v19H12zM12 33h19v19H12zM33 33h19v19H33z"/><path fill="#2140B0" d="M33 12h19v19H33z"/></svg>\n')
+            f'<path fill="#121417" d="{ortak.logo_yol(0, 8, 8, 1.2)}"/><path fill="#2140B0" d="{ortak.logo_yol(1, 8, 8, 1.2)}"/></svg>\n')
 
 
 def kucult(metin):
@@ -38,8 +38,8 @@ def kucult(metin):
     return "".join(s.strip() + "\n" for s in metin.splitlines() if s.strip() and not s.strip().startswith("//"))
 
 
-SABIT = {"favicon.svg", "sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "arama.json", "site.webmanifest", ".nojekyll", "CNAME",
-         "assets/sirli.css", "assets/sirli.js", "assets/yuzey.js", "assets/oda.js", "assets/logo-512.png", "assets/apple-touch-icon.png"}
+SABIT = {"favicon.svg", "sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "search.json", "site.webmanifest", ".nojekyll", "CNAME",
+         "assets/site.css", "assets/site.js", "assets/surface.js", "assets/room.js", "assets/logo-512.png", "assets/apple-touch-icon.png"}
 
 
 def artiklar():
@@ -80,7 +80,7 @@ def main():
     ortak.GORSEL.update(gorseller.uret(a.gorseller))
 
     ozet = hashlib.sha1()
-    for f in (SITE / "static" / "css" / "sirli.css", *(SITE / "static" / "js" / f"{x}.js" for x in ("sirli", "yuzey", "oda"))):
+    for f in (SITE / "static" / "css" / "site.css", *(SITE / "static" / "js" / f"{x}.js" for x in ("site", "surface", "room"))):
         (assets / f.name).write_text(kucult(f.read_text(encoding="utf-8")), encoding="utf-8")
         ozet.update(f.read_bytes())
     ortak.SURUM["v"] = ozet.hexdigest()[:8]
@@ -105,7 +105,7 @@ def main():
         print("\nDoldurulmayı bekleyen bilgiler (site/veri/site.json). Bunlar ziyaretçiye gösterilmiyor:")
         for x in eksikler():
             print("  -", x)
-    kapali = [s["yol"] for s in SAYFALAR if s["noindex"] and s["yol"] not in ("ara/", "404.html")]
+    kapali = [s["yol"] for s in SAYFALAR if s["noindex"] and s["yol"] not in ("search/", "404.html")]
     if kapali:
         print("Bilgisi eksik olduğu için arama motorlarına kapalı sayfalar:", ", ".join(kapali))
     print()
