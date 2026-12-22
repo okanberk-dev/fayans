@@ -1,47 +1,83 @@
-# Sırlı Seramik — web sitesi
+# Sırlı Seramik web sitesi
 
-`site/` klasörü sitenin kaynağıdır; `docs/` klasörü üretilen, yayına hazır sitedir.
-Bağımlılık yoktur: Python 3.8+ yeter. Görseller (WebP, paylaşım görselleri, simgeler) için ImageMagick kullanılır.
+`site/` klasörü sitenin kaynağıdır. `docs/` üretilen, yayına hazır sitedir; elle değiştirmeyin, her üretimde yeniden yazılır.
 
 ```bash
 python3 site/build.py
 ```
 
-Yerelde bakmak için `docs/` klasörünü bir HTTP sunucusuyla açın. Bağlantılar göreli olduğu için alt klasörde de çalışır.
+Python 3.9 ya da üzeri yeter, başka bir şey kurmanız gerekmez. Komut siteyi üretir, doldurulmayı bekleyen bilgileri listeler ve sonucu denetler. Denetimde hata çıkarsa çıkış kodu 1 olur.
 
-## Yazı tipleri
+Üretim hiçbir dosyayı silmez. Bir sayfanın ya da görselin adı değişirse eskisi `docs/` içinde kalır; komut bunları listeler, gerek kalmayanları siz silersiniz.
 
-- **General Sans** (başlık ve metin) ve **IBM Plex Mono** (etiketler) `site/static/fonts/` klasöründen, sitenin kendi sunucusundan yüklenir; Google Fonts ya da başka bir üçüncü taraf kullanılmaz. Lisanslar: `site/static/fonts/LICENSES.md`.
-- Paylaşım görsellerinde de General Sans kullanmak için yazı tipinin TrueType (`.ttf`) sürümü `site/.og-fontlari/` klasörüne konur. Bu klasör herkese açık repoya gönderilmez (`.gitignore`); yoksa görseller Arial ile üretilir.
+Yerelde bakmak için: `python3 -m http.server 8000 -d docs`, sonra tarayıcıda `http://localhost:8000`.
+
+## Yayınlama
+
+GitHub Pages için repo ayarlarında **Settings › Pages › Deploy from a branch** seçin; dal `main`, klasör `/docs`. Site `https://okanberk-dev.github.io/fayans/` adresinde açılır.
+
+Kendi alan adınıza geçerken `site/veri/site.json` içindeki `site_url` değerini değiştirip siteyi yeniden üretin. Bütün canonical adresler, site haritası ve paylaşım etiketleri buradan gelir.
 
 ## Doldurulacak bilgiler
 
-Köşeli parantezli her değer bir yer tutucudur. Doldurulmayan değerler sayfada görünür ama yapılandırılmış veriye (JSON-LD) eklenmez.
+Köşeli parantezli değerler yer tutucudur. Boş kalan bilgi ziyaretçiye gösterilmez, yapılandırılmış veriye de yazılmaz.
 
-| Dosya | Alanlar |
+| Dosya | Alanlar | Doldurunca ne olur |
+|---|---|---|
+| `veri/site.json` | `telefon`, `whatsapp`, `eposta` | Üst menüde, altlıkta ve iletişim sayfasında görünür. **E-posta girilene kadar iletişim formu gönderemez**, yalnızca mesajı kopyalatır. |
+| `veri/site.json` | `adres`, `konum`, `calisma_saatleri` | İletişim sayfası ve yerel işletme şeması (`HomeGoodsStore`) |
+| `veri/site.json` | `kosullar`, `veri_sorumlusu`, `mersis` | Teslimat, iade ve KVKK sayfaları. Eksikken bu sayfalar arama motorlarına kapalıdır (`noindex`). Yayımlamadan önce bir hukukçuya gösterin. |
+| `veri/site.json` | `sosyal` | Altlıktaki bağlantılar ve `sameAs` |
+| `veri/site.json` | `dogrulama` | Google Search Console, Bing ve Yandex'in verdiği doğrulama kodları. Yalnızca kodu yazın, etiketi değil. |
+| `veri/urunler.json` | `fiyat` (TL/m²), `kalinlik` (mm), `kaymazlik` (ör. `R10`) | Ürün sayfası ve `Product` şeması. Google'ın ürün zengin sonuçları için fiyat gerekir. |
+
+## Klasörler
+
+| Yol | İçerik |
 |---|---|
-| `site/veri/site.json` | `site_url`, telefon, WhatsApp, e-posta, adres, konum (enlem/boylam), çalışma saatleri (`acilis`/`kapanis` 24 saat biçiminde), sosyal medya, şirket unvanı, MERSİS |
-| `site/veri/urunler.json` | Ürün adları, ebatlar, kutu içi adet, açıklamalar, `fiyat` (TL/m²), `kalinlik` (mm), `kaymazlik` (ör. `R10`) |
-| `site/icerik.py` | Teslimat, iade ve KVKK metinlerindeki yer tutucular, SSS cevaplarındaki süreler |
+| `icerik.py` | Bütün metinler: malzemeler, rehberler, sözlük, mekânlar, sorular |
+| `veri/` | `site.json` ve `urunler.json` elle düzenlenir; diğer dosyaları betikler yazar |
+| `sayfalar.py`, `ortak.py`, `cizim.py` | Sayfa şablonları, iskelet, tablolar ve çizimler |
+| `sema.py`, `seo.py`, `denetim.py` | JSON-LD, site haritası ve llms.txt, denetim |
+| `gorseller.py`, `paylasim.py` | AVIF/WebP türevleri, paylaşım görsellerinin listesi |
+| `gorsel/` | Görsel üretimi: doku, Blender render'ı, oda, duvar ve paylaşım görselleri |
+| `static/` | CSS, JavaScript, yazı tipleri |
 
-- `fiyat` girildiğinde ürün şemasına teklif (`Offer`) eklenir. Google'ın ürün zengin sonuçları için fiyat gerekir.
-- Adres doldurulunca iletişim sayfasına yerel işletme (`HomeGoodsStore`) şeması eklenir.
-- Sitede sepet ve online satış yoktur; tek dönüşüm noktası iletişim formudur. E-posta doldurulunca form, ürün, ebat ve kutu sayısıyla hazırlanmış bir e-postayı açar.
-- Teslimat, iade ve KVKK sayfaları şablondur; yer tutucular kaldıkça sayfada "Taslak" uyarısı görünür. Yayından önce bir hukukçuya kontrol ettirin.
-- Doku görselleri `dokular/` klasöründedir. Gerçek ürün fotoğrafı eklerken aynı adla 640×640 JPG koyup `python3 site/build.py --gorseller` çalıştırın.
+Canlı çizimler (WebGL) yalnızca gerektiğinde yüklenir. WebGL ya da JavaScript yoksa aynı yerde sabit görsel durur.
 
-## Yayınlama (GitHub Pages)
+- `static/js/yuzey.js`: anasayfadaki sırlı duvar, ürün sayfasındaki derz ve döşeme önizleyicisi. Telefonda ekran eğildikçe ışık yer değiştirir.
+- `static/js/oda.js`: "Karoyu odada deneyin" odası. Duvarın ve zeminin karosu, derzi, döşemesi ve gündüz–akşam ışığı değişir. Seçim adresin `#` bölümünde durur, bu yüzden bağlantı paylaşılabilir ve arama motorları tek bir sayfa görür. Hangi ürünün hangisiyle eşleştiği `icerik.py` içindeki `ODADA` listesindedir.
 
-Repo ayarlarında **Settings › Pages › Deploy from a branch** seçip dal olarak `main`, klasör olarak `/docs` seçin.
-Site `https://okanberk-dev.github.io/fayans/` adresinde açılır.
+## Görseller
 
-Kendi alan adınızı kullanırsanız `site.json` içindeki `site_url` değerini değiştirip yeniden üretin
-(ya da `python3 site/build.py --url https://www.alanadiniz.com/`).
+Ürün ve mekân görselleri fotoğraf değil, üç boyutlu görselleştirmedir; site bunu altlıkta ve sık sorulan sorularda söyler.
 
-## SEO ve GEO
+| Klasör | İçerik | Üreten |
+|---|---|---|
+| `dokular/` | Karo yüzeyleri, 1600×1600 | `gorsel/dokular.py` |
+| `gorseller/kart`, `yuzey`, `mekan` | Döşenmiş karo, yakın çekim, odalar | `gorsel/render.py` (Blender) |
+| `gorseller/oda` | Canlı odanın ışık katmanları: gündüz, lamba, yansıma, maske | `gorsel/render.py oda` (Blender) |
+| `gorseller/odada` | Aynı odada her karonun sabit görseli | `gorsel/odada.js` |
+| `gorseller/duvar` | Anasayfa duvarının sabit hâli | `gorsel/duvar.js` |
+| `docs/assets/og` | Paylaşım görselleri, 1200×630 | `gorsel/paylasim.js` |
 
-- Her sayfada benzersiz başlık ve açıklama, canonical, Open Graph görseli ve `BreadcrumbList` var.
-- Ürünlerde `Product`, malzeme sayfalarında `CollectionPage` + `ItemList` + `FAQPage`, rehberlerde `Article` + `FAQPage`, hesaplamada `WebApplication` şeması bulunur.
-- Rehberler ve ürünler, yapay zekâ yanıt motorlarının alıntılayabileceği kısa bir "Kısa cevap / Kısa bilgi" paragrafıyla başlar; tablolar ve tarihler düz HTML'dir, JavaScript gerektirmez.
-- `sitemap.xml`, `robots.txt` (GPTBot, ClaudeBot, PerplexityBot, Google-Extended vb. açık) ve `llms.txt` üretilir.
-- **Not:** `robots.txt` ve `llms.txt` yalnızca alan adının kökünde okunur. `okanberk-dev.github.io/fayans/` gibi bir alt klasörde etkisizdir; kendi alan adınıza geçtiğinizde çalışır. Site haritasını Google Search Console'a elle gönderebilirsiniz.
+**Gerçek fotoğraf eklemek için** `gorseller/kart/<ürün>.jpg` (kare, en az 1080 px) ya da `gorseller/yuzey/<ürün>.jpg` (yatay, en az 1600 px) dosyasını değiştirip siteyi üretin. Bu adım Pillow ister: `pip install pillow`. Sonra `node site/gorsel/paylasim.js` ile paylaşım görsellerini yenileyin; bu da Playwright ister. Hangi görselin eskidiğini `build.py` söyler.
+
+**Yeni ürün eklerken** `veri/urunler.json`, `gorsel/olcu.py` ve `icerik.py` içindeki `ODADA` listesine satırını yazın. Siteyi üretin, `node site/gorsel/odada.js <ürün>` ile oda görselini çekin ve siteyi bir kez daha üretin.
+
+Render'ları yeniden almak için gereken kurulum `gorsel/render.py` dosyasının başında yazar.
+
+## Arama ve yanıt motorları
+
+- Her sayfada özgün başlık ve açıklama, canonical, paylaşım görseli ve tek bir JSON-LD grafiği var. Grafikte yalnızca sayfada görünen bilgi bulunur.
+- "Karoyu odada deneyin" ve hesaplama sayfaları `WebApplication` olarak tanımlıdır; araç çalışmasa da sayfanın metni ve görselleri okunur.
+- Rehberler "Kısa cevap" ile başlar; tablolar, sorular ve hesap örnekleri düz HTML'dir. Böylece JavaScript çalıştırmayan tarayıcılar da hepsini okur.
+- `sitemap.xml` görselleri de içerir. `lastmod` yalnızca sayfanın metni gerçekten değiştiğinde güncellenir (`veri/tarihler.json`).
+- `llms.txt` sitenin özetini, `llms-full.txt` rehberlerin ve ürün verisinin tamamını taşır.
+- `robots.txt` arama ve yapay zekâ tarayıcılarına açıktır. Birini kapatmak için `seo.py` içindeki listeden çıkarıp altına `Disallow: /` ekleyin.
+
+`robots.txt` ve `llms.txt` yalnızca alan adının kökünde okunur; `okanberk-dev.github.io/fayans/` gibi bir alt klasörde etkisizdir. Kendi alan adınıza geçene kadar site haritasını Search Console'a elle ekleyin.
+
+## Yazı tipleri
+
+General Sans (metin ve başlık) ve IBM Plex Mono (ölçüler) sitenin kendi sunucusundan yüklenir; üçüncü taraf istek yoktur. Lisanslar `static/fonts/LICENSES.md` dosyasındadır.

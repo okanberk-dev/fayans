@@ -1,5 +1,5 @@
 {
-  "_not": "Köşeli parantezli değerler yer tutucudur. Gerçek bilgilerle değiştirip `python3 site/build.py` çalıştırın. Yer tutucu kalan alanlar yapılandırılmış veriye (JSON-LD) eklenmez.",
+  "_not": "Köşeli parantezli değerler yer tutucudur. Gerçek bilgilerle değiştirip `python3 site/build.py` çalıştırın. Yer tutucu kalan alanlar ziyaretçiye gösterilmez ve yapılandırılmış veriye (JSON-LD) eklenmez; üretim betiği eksikleri listeler.",
   "ad": "Sırlı Seramik",
   "kisa_ad": "Sırlı",
   "site_url": "https://okanberk-dev.github.io/fayans/",
@@ -21,6 +21,18 @@
     { "gunler": "Cumartesi", "saat": "[SAAT]", "schema_gunler": ["Saturday"], "acilis": "", "kapanis": "" }
   ],
   "sosyal": { "instagram": "", "pinterest": "" },
+  "dogrulama": { "google": "", "bing": "", "yandex": "" },
   "veri_sorumlusu": "[ŞİRKET UNVANI]",
-  "mersis": "[MERSİS NO]"
+  "mersis": "[MERSİS NO]",
+  "kosullar": {
+    "_not": "Teslimat, iade ve KVKK sayfalarıyla sık sorulan sorularda kullanılır. Eksik olan sayfa arama motorlarına kapalı kalır (noindex). Metinleri yayımlamadan önce bir hukukçuya gösterin.",
+    "teslimat_bolgeleri": "[TESLİMAT BÖLGELERİ, örneğin: Marmara ve Ege]",
+    "teslimat_suresi": "[TESLİMAT SÜRESİ, iş günü olarak, örneğin: 3–5]",
+    "teslimat_ucreti": "[TESLİMAT ÜCRETİ, tam cümle]",
+    "iade_suresi": "[İADE SÜRESİ, gün olarak, yalnızca sayı]",
+    "iade_kosullari": "[İADE KOŞULLARI, tam cümle]",
+    "bildirim_suresi": "[HASAR BİLDİRİM SÜRESİ, birimiyle, örneğin: 3 gün]",
+    "hukuki_sebep": "[KVKK HUKUKİ SEBEP]",
+    "aktarim": "[KVKK AKTARIM BİLGİSİ]"
+  }
 }
